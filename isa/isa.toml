@@ -51,6 +51,10 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Duplicate X into Y, lift the stack, and discard the original T.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "preserve", stack_lift = "disable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["z", "y", "x", "x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ClearX"
@@ -59,6 +63,10 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with zero, leaving the other stack registers unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "preserve", stack_lift = "disable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "0"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "RollDown"
@@ -317,6 +325,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its reciprocal.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is zero."]
+stack_effect = { after = ["t", "z", "y", "1 / x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Abs"
@@ -325,6 +337,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its absolute value.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "abs(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Int"
@@ -333,6 +349,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its integer part, truncating toward zero.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "trunc(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Frac"
@@ -341,6 +361,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with the signed fractional part, equal to X minus its integer part.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "frac(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 keyboard = ["shift_f", "sto"]
 keycodes = [42, 44]
 
@@ -367,6 +391,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its nonnegative square root.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is negative."]
+stack_effect = { after = ["t", "z", "y", "sqrt(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Ln"
@@ -375,6 +403,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its natural logarithm.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is zero or negative."]
+stack_effect = { after = ["t", "z", "y", "ln(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Exp"
@@ -383,6 +415,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with the natural exponential of X.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "exp(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Log10"
@@ -391,6 +427,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its base-ten logarithm.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is zero or negative."]
+stack_effect = { after = ["t", "z", "y", "log10(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Exp10"
@@ -399,6 +439,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with ten raised to the power X.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "10^x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Power"
@@ -407,6 +451,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Raise the original Y to the power of the original X and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["Zero base with a negative exponent.", "Negative base with a noninteger exponent in real mode."]
+stack_effect = { after = ["t", "t", "z", "y^x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Deg"
@@ -439,6 +487,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its sine using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "sin(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Cos"
@@ -447,6 +499,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its cosine using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "cos(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Tan"
@@ -455,6 +511,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its tangent using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["The mathematical tangent is undefined at odd multiples of a right angle; numerical detection remains unspecified."]
+stack_effect = { after = ["t", "z", "y", "tan(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Asin"
@@ -463,6 +523,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its principal inverse sine in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is outside [-1, 1]."]
+stack_effect = { after = ["t", "z", "y", "asin(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Acos"
@@ -471,6 +535,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its principal inverse cosine in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is outside [-1, 1]."]
+stack_effect = { after = ["t", "z", "y", "acos(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Atan"
@@ -479,6 +547,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its principal inverse tangent in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "atan(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Sinh"
@@ -487,6 +559,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its hyperbolic sine, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "sinh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Cosh"
@@ -495,6 +571,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its hyperbolic cosine, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "cosh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Tanh"
@@ -503,6 +583,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its hyperbolic tangent, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "tanh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Asinh"
@@ -511,6 +595,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its inverse hyperbolic sine.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "asinh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Acosh"
@@ -519,6 +607,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its nonnegative inverse hyperbolic cosine.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["X is less than one."]
+stack_effect = { after = ["t", "z", "y", "acosh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Atanh"
@@ -527,6 +619,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Replace X with its inverse hyperbolic tangent.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["The real mathematical domain is -1 < X < 1."]
+stack_effect = { after = ["t", "z", "y", "atanh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ToHms"
