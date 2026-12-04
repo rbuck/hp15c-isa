@@ -90,9 +90,9 @@ One entry per instruction variant. Historical mappings are provisional; illustra
       *Numeric entry transitions*
 
       #entry.entry_transition.status
-      #table(columns: (auto, auto, auto, 1fr),
-        [Incoming], [Next], [Stack], [Action],
-        ..entry.entry_transition.cases.map(c => (c.when, c.next, c.stack.replace("_", " "), c.action)).flatten(),
+      #table(columns: (auto, auto, auto, auto, 1fr),
+        [Incoming], [Guard], [Next], [Stack], [Action],
+        ..entry.entry_transition.cases.map(c => (c.when, c.at("guard", default: "always").replace("_", " "), c.next, c.stack.replace("_", " "), c.action)).flatten(),
       )
     ] else [
       _Stack effects: pending specification._

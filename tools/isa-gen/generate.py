@@ -72,13 +72,24 @@ def load_catalog():
                     f"{variant}: invalid entry transition")
             require(transition["status"] in ("provisional", "verified"), f"{variant}: invalid entry status")
             cases = transition["cases"]
-            require(isinstance(cases, list) and len(cases) == 3 and all(
-                isinstance(case, dict) and set(case) == {"when", "next", "stack", "action"} for case in cases),
-                f"{variant}: invalid entry cases")
-            require([case["when"] for case in cases] == ["inactive", "mantissa", "exponent"],
+            required = {"when", "next", "stack", "action"}
+            require(isinstance(cases, list) and all(
+                isinstance(case, dict) and required <= set(case) <= required | {"guard"}
+                for case in cases), f"{variant}: invalid entry cases")
+            states = {"inactive", "mantissa", "exponent"}
+            require({case["when"] for case in cases} == states,
                     f"{variant}: entry cases must cover all three states")
+            guard_pairs = {
+                ("EnterExponent", "mantissa"): {"eex_eligible", "not_eex_eligible"},
+                ("Backspace", "exponent"): {"exponent_digits_present", "no_exponent_digits"},
+            }
+            for state in states:
+                guards = [case.get("guard", "always") for case in cases if case["when"] == state]
+                allowed = guard_pairs.get((variant, state), {"always"})
+                require(len(guards) == len(set(guards)) and set(guards) == allowed,
+                        f"{variant}: incomplete or overlapping guards for {state}")
             for case in cases:
-                require(case["next"] in ("inactive", "mantissa", "exponent", "conditional", "pending"),
+                require(case["next"] in ("inactive", "mantissa", "exponent", "pending"),
                         f"{variant}: invalid next entry state")
                 require(case["stack"] in ("conditional_lift", "replace_x", "preserve", "pending"),
                         f"{variant}: invalid entry stack effect")
