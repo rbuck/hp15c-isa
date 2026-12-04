@@ -11,6 +11,8 @@ category = "number_entry"
 operands = ["Digit"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Enter the selected decimal digit into the numeric entry state.", scope = "Numeric entry; incoming entry and lift states determine the transition.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "DecimalPoint"
@@ -19,6 +21,8 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Enter a decimal separator in the mantissa entry state.", scope = "Numeric entry; repeated separator and exponent entry behavior pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "ChangeSign"
@@ -27,6 +31,8 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Change the sign of the active numeric entry or the value in X; during exponent entry change the exponent sign.", scope = "Real mode; entry state determines the target.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "EnterExponent"
@@ -35,6 +41,8 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Begin exponent entry for a decimal number.", scope = "Numeric entry; implicit mantissa and repeated entry behavior pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "Backspace"
@@ -43,6 +51,8 @@ category = "number_entry"
 operands = []
 programmable = false
 status = "provisional"
+semantics = { summary = "Edit the active numeric entry by removing its last entered digit; behavior outside entry requires verification.", scope = "Interactive keyboard execution; not programmable.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "Enter"
@@ -122,6 +132,8 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Combine real and imaginary components from X and Y into a complex value and enable complex mode as needed.", scope = "Complex-mode entry; full stack and flag transitions pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "ExchangeRealImaginary"
@@ -130,6 +142,8 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Exchange the real and imaginary components of the complex value in X.", scope = "Complex mode; behavior outside complex mode pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "Store"
@@ -160,6 +174,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Clear numerical storage registers.", scope = "Successful execution; exact register range and matrix effects pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "pending", status = "provisional" }
 
 [[instructions]]
 variant = "ClearStatistics"
@@ -420,6 +436,9 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Recall the mathematical constant pi into X, subject to incoming stack lift.", scope = "Successful real-mode execution; numeric entry complete.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; numeric entry complete.", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "pi"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "pi"] }] }
 
 [[instructions]]
 variant = "Rnd"
@@ -795,6 +814,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Change the allocation of numerical storage and program memory using the requested dimension.", scope = "Successful execution; allocation limits and operand interpretation pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "pending", status = "provisional" }
 
 [[instructions]]
 variant = "Random"
@@ -803,6 +824,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Generate the next pseudorandom value and update the generator state.", scope = "Successful real-mode execution; numeric entry complete; generator algorithm pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "StoreRandomSeed"
@@ -811,6 +834,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Initialize the pseudorandom generator from X.", scope = "Successful execution; seed domain and normalization pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "RecallRandomSeed"
@@ -819,6 +844,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Recall the current pseudorandom generator seed into X.", scope = "Successful execution; stack lift and seed representation pending.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "Percent"
