@@ -11,7 +11,6 @@ def math_text(value):
 
 
 DISPLAY_SYMBOLS = {
-    "pending": ("?", "unresolved"),
     "root": ("r", "root approximation"),
     "f(root)": ("f(r)", "function value at the root approximation"),
     "previous_estimate": ("p", "previous estimate"),
@@ -30,13 +29,14 @@ def diagram_symbols(values, width):
     labels, notes = {}, []
     used = set(values) | {symbol for symbol, _ in DISPLAY_SYMBOLS.values()}
     for value in dict.fromkeys(values):
-        if value in DISPLAY_SYMBOLS:
+        plain = "LAST X" if value == "last_x" else value
+        # Keep short expressions at the original size when they fit.
+        units = sum(0.95 if c in "MWmw" else 0.38 if c in "ilI.,'" else 0.72 for c in plain)
+        if len(plain) <= 8 and units * 18 <= width - 12:
+            continue
+        if value in DISPLAY_SYMBOLS and DISPLAY_SYMBOLS[value][0] not in values:
             label, meaning = DISPLAY_SYMBOLS[value]
         else:
-            plain = "LAST X" if value == "last_x" else value
-            units = sum(0.95 if c in "MWmw" else 0.38 if c in "ilI.,'" else 0.72 for c in plain)
-            if units * 18 <= width - 12:
-                continue
             index = 1
             while f"v{index}" in used:
                 index += 1
@@ -58,11 +58,11 @@ def append_legend(parts, notes):
     import textwrap
     match = re.search(r'viewBox="0 0 420 (\d+)"', parts[0])
     height = int(match.group(1))
-    y = height + 4
+    y = height + 10
     for label, meaning in notes:
-        for line in textwrap.wrap(f"{label} = {meaning}", width=54):
-            parts.append(f'<text x="210" y="{y}" fill="#444444" font-size="12" text-anchor="middle">{escape(line)}</text>')
-            y += 17
+        for line in textwrap.wrap(f"{label} = {meaning}", width=36):
+            parts.append(f'<text x="210" y="{y}" fill="#444444" font-size="18" text-anchor="middle">{escape(line)}</text>')
+            y += 24
     parts[0] = parts[0].replace(match.group(0), f'viewBox="0 0 420 {y}"')
 
 
