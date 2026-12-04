@@ -1,0 +1,43 @@
+# Architectural matrix state for the original HP-15C.
+[matrix]
+status = "provisional"
+identities = ["A", "B", "C", "D", "E"]
+initial_dimensions = [0, 0]
+initial_result = "A"
+element_type = "real"
+maximum_total_elements = 64
+registers_per_element = 1
+allocation_pool = "uncommitted_registers"
+
+[descriptor]
+identity = "matrix_name"
+dimensions = "current_matrix_dimensions"
+locations = ["stack", "last_x", "data_register", "index_register"]
+
+[dimensions]
+rows_input = "Y"
+columns_input = "X"
+resize_order = "row_major"
+growth = "append_zero"
+shrink = "discard_tail"
+
+[addressing]
+index_base = 1
+row_register = "R0"
+column_register = "R1"
+explicit_row = "Y"
+explicit_column = "X"
+indirect_descriptor_register = "I"
+user_mode_order = "row_major"
+user_mode_wrap = true
+user_mode_increment_operations = ["store_element", "recall_element"]
+
+[result]
+selection_persists = true
+automatic_resize = true
+aliasing = "operation_dependent"
+
+[provenance]
+source = "HP-15C Owners Handbook, Section 12, pp. 140-148, 173-179"
+url = "https://www.manualslib.com/manual/558055/Hp-Hp-15c.html?page=140"
+verification = "documentation_only"
