@@ -1,4 +1,4 @@
-use crate::{Digit, DisplayPrecision, FlagSelector, Label, Register, StorageOperation};
+use crate::{Digit, DisplayPrecision, FlagSelector, Label, MatrixId, Register, StorageOperation};
 
 pub(crate) trait ParseOperand: Sized {
     fn parse_operand(token: &str) -> Option<Self>;
@@ -31,6 +31,19 @@ impl ParseOperand for Label {
                 Some(digit) => Self::Decimal(Digit::parse_operand(digit)?),
                 None => Self::Digit(Digit::parse_operand(token)?),
             },
+        })
+    }
+}
+
+impl ParseOperand for MatrixId {
+    fn parse_operand(token: &str) -> Option<Self> {
+        Some(match token {
+            "A" => Self::A,
+            "B" => Self::B,
+            "C" => Self::C,
+            "D" => Self::D,
+            "E" => Self::E,
+            _ => return None,
         })
     }
 }
@@ -74,4 +87,26 @@ pub(crate) fn parse_operand<T: ParseOperand>(
     token: &str,
 ) -> Result<T, crate::ParseInstructionError> {
     T::parse_operand(token).ok_or(crate::ParseInstructionError::InvalidSyntax)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn matrix_identity_roundtrip() {
+        for (token, id) in [
+            ("A", MatrixId::A),
+            ("B", MatrixId::B),
+            ("C", MatrixId::C),
+            ("D", MatrixId::D),
+            ("E", MatrixId::E),
+        ] {
+            assert_eq!(MatrixId::parse_operand(token), Some(id));
+            assert_eq!(id.to_string(), token);
+        }
+        for token in ["", "a", "F", "0", ".0", "I", "(I)", " A", "AA"] {
+            assert_eq!(MatrixId::parse_operand(token), None);
+        }
+    }
 }

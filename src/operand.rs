@@ -23,6 +23,16 @@ pub enum Label {
     Digit(Digit),
     Decimal(Digit),
 }
+/// Identity of one of the five architectural matrices.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MatrixId {
+    A,
+    B,
+    C,
+    D,
+    E,
+}
+
 /// Register addressing forms.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Register {

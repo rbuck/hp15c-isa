@@ -1,4 +1,4 @@
-use crate::{Digit, DisplayPrecision, FlagSelector, Label, Register, StorageOperation};
+use crate::{Digit, DisplayPrecision, FlagSelector, Label, MatrixId, Register, StorageOperation};
 use std::fmt::{self, Display, Formatter};
 
 impl Display for Digit {
@@ -24,6 +24,18 @@ impl Display for Label {
             Self::Digit(d) => write!(f, "{d}"),
             Self::Decimal(d) => write!(f, ".{d}"),
         }
+    }
+}
+
+impl Display for MatrixId {
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+        f.write_str(match self {
+            Self::A => "A",
+            Self::B => "B",
+            Self::C => "C",
+            Self::D => "D",
+            Self::E => "E",
+        })
     }
 }
 
