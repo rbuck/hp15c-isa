@@ -428,6 +428,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Round X according to the current display format and precision.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "round(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Sqrt"
@@ -685,6 +689,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Convert decimal hours in X to packed hours, minutes and seconds (H.MMSS).", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "hms(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ToHours"
@@ -693,6 +701,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Convert packed hours, minutes and seconds in X to decimal hours.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "hours(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ToRadians"
@@ -701,6 +713,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Convert degrees in X to radians, independent of the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x * pi / 180"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ToDegrees"
@@ -709,6 +725,10 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Convert radians in X to degrees, independent of the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x * 180 / pi"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ToPolar"
@@ -717,6 +737,9 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Convert rectangular coordinates X and Y to radius in X and angle in Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
 
 [[instructions]]
 variant = "ToRectangular"
@@ -725,6 +748,9 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Convert radius in X and angle in Y to rectangular coordinates in X and Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
 
 [[instructions]]
 variant = "Factorial"
@@ -733,6 +759,10 @@ category = "combinatorics"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute the factorial of X for nonnegative integer arguments; noninteger behavior requires historical verification.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "fact(x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Permutation"
@@ -741,6 +771,10 @@ category = "combinatorics"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute the number of ordered selections of X objects from Y objects.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = ["For the combinatorial interpretation, X and Y must be nonnegative integers with X no greater than Y."]
+stack_effect = { after = ["t", "t", "z", "perm(y, x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Combination"
@@ -749,6 +783,10 @@ category = "combinatorics"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute the number of unordered selections of X objects from Y objects.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = ["For the combinatorial interpretation, X and Y must be nonnegative integers with X no greater than Y."]
+stack_effect = { after = ["t", "t", "z", "comb(y, x)"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "DimensionStorage"
@@ -789,6 +827,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute X percent of Y, preserving the original Y.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "y * x / 100"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "PercentChange"
@@ -797,6 +839,10 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute the percentage change from Y to X, preserving the original Y.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+exceptions = ["The original Y is zero."]
+stack_effect = { after = ["t", "z", "y", "100 * (x - y) / y"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXNeZero"
