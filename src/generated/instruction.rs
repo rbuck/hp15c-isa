@@ -143,6 +143,7 @@ pub enum Instruction {
     RecallMatrixDimensionsIndex,
     StoreMatrixElementStackIndirect,
     RecallMatrixElementStackIndirect,
+    Solve(Label),
 }
 
 /// Canonical mnemonic identity, independent of operand form.
@@ -218,6 +219,7 @@ pub enum Mnemonic {
     Sigsub,
     Sin,
     Sinh,
+    Solve,
     Sqr,
     Sqrt,
     Sto,
@@ -317,6 +319,7 @@ impl Mnemonic {
             Self::Sigsub => "SIGSUB",
             Self::Sin => "SIN",
             Self::Sinh => "SINH",
+            Self::Solve => "SOLVE",
             Self::Sqr => "SQR",
             Self::Sqrt => "SQRT",
             Self::Sto => "STO",
@@ -482,6 +485,7 @@ impl Instruction {
             Self::RecallMatrixDimensionsIndex => Mnemonic::Rcl,
             Self::StoreMatrixElementStackIndirect => Mnemonic::Sto,
             Self::RecallMatrixElementStackIndirect => Mnemonic::Rcl,
+            Self::Solve(..) => Mnemonic::Solve,
         }
     }
 }
@@ -630,6 +634,7 @@ impl std::fmt::Display for Instruction {
             Self::RecallMatrixDimensionsIndex => f.write_str("RCL DIM I"),
             Self::StoreMatrixElementStackIndirect => f.write_str("STO G (I)"),
             Self::RecallMatrixElementStackIndirect => f.write_str("RCL G (I)"),
+            Self::Solve(operand0) => write!(f, "SOLVE {}", operand0),
         }
     }
 }
@@ -817,6 +822,7 @@ impl std::str::FromStr for Instruction {
             ["RCL", "USER", operand0] => {
                 Ok(Self::RecallMatrixElementUser(parse_operand(operand0)?))
             }
+            ["SOLVE", operand0] => Ok(Self::Solve(parse_operand(operand0)?)),
             ["STO", operand0, operand1] => {
                 if let (Ok(value0), Ok(value1)) = (
                     parse_operand::<StorageOperation>(operand0),
@@ -1504,6 +1510,31 @@ mod roundtrip_tests {
         check("RCL DIM I");
         check("STO G (I)");
         check("RCL G (I)");
+        check("SOLVE A");
+        check("SOLVE B");
+        check("SOLVE C");
+        check("SOLVE D");
+        check("SOLVE E");
+        check("SOLVE 0");
+        check("SOLVE 1");
+        check("SOLVE 2");
+        check("SOLVE 3");
+        check("SOLVE 4");
+        check("SOLVE 5");
+        check("SOLVE 6");
+        check("SOLVE 7");
+        check("SOLVE 8");
+        check("SOLVE 9");
+        check("SOLVE .0");
+        check("SOLVE .1");
+        check("SOLVE .2");
+        check("SOLVE .3");
+        check("SOLVE .4");
+        check("SOLVE .5");
+        check("SOLVE .6");
+        check("SOLVE .7");
+        check("SOLVE .8");
+        check("SOLVE .9");
     }
 
     fn check(form: &str) {

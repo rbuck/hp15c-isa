@@ -2525,6 +2525,71 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         Instruction::RecallMatrixDimensionsIndex => Some(&[Rcl, Sin, Tan]),
         Instruction::StoreMatrixElementStackIndirect => Some(&[Sto, ShiftG, Cos]),
         Instruction::RecallMatrixElementStackIndirect => Some(&[Rcl, ShiftG, Cos]),
+        value if value == Instruction::Solve(Label::Digit(Digit::new(0).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit0])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(1).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit1])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(2).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit2])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(3).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit3])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(4).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit4])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(5).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit5])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(6).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit6])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(7).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit7])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(8).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit8])
+        }
+        value if value == Instruction::Solve(Label::Digit(Digit::new(9).unwrap())) => {
+            Some(&[ShiftF, Divide, Digit9])
+        }
+        Instruction::Solve(Label::A) => Some(&[ShiftF, Divide, Sqrt]),
+        Instruction::Solve(Label::B) => Some(&[ShiftF, Divide, Exp]),
+        Instruction::Solve(Label::C) => Some(&[ShiftF, Divide, Exp10]),
+        Instruction::Solve(Label::D) => Some(&[ShiftF, Divide, Power]),
+        Instruction::Solve(Label::E) => Some(&[ShiftF, Divide, Reciprocal]),
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(0).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit0])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(1).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit1])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(2).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit2])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(3).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit3])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(4).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit4])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(5).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit5])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(6).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit6])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(7).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit7])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(8).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit8])
+        }
+        value if value == Instruction::Solve(Label::Decimal(Digit::new(9).unwrap())) => {
+            Some(&[ShiftF, Divide, DecimalPoint, Digit9])
+        }
         _ => None,
     }
 }
@@ -3169,6 +3234,31 @@ mod tests {
         check("RCL DIM I");
         check("STO G (I)");
         check("RCL G (I)");
+        check("SOLVE 0");
+        check("SOLVE 1");
+        check("SOLVE 2");
+        check("SOLVE 3");
+        check("SOLVE 4");
+        check("SOLVE 5");
+        check("SOLVE 6");
+        check("SOLVE 7");
+        check("SOLVE 8");
+        check("SOLVE 9");
+        check("SOLVE A");
+        check("SOLVE B");
+        check("SOLVE C");
+        check("SOLVE D");
+        check("SOLVE E");
+        check("SOLVE .0");
+        check("SOLVE .1");
+        check("SOLVE .2");
+        check("SOLVE .3");
+        check("SOLVE .4");
+        check("SOLVE .5");
+        check("SOLVE .6");
+        check("SOLVE .7");
+        check("SOLVE .8");
+        check("SOLVE .9");
     }
 
     fn check(form: &str) {

@@ -2545,3 +2545,103 @@ keys = ["sto", "shift_g", "cos"]
 [[mappings]]
 instruction = "RCL G (I)"
 keys = ["rcl", "shift_g", "cos"]
+
+[[mappings]]
+instruction = "SOLVE 0"
+keys = ["shift_f", "divide", "digit_0"]
+
+[[mappings]]
+instruction = "SOLVE 1"
+keys = ["shift_f", "divide", "digit_1"]
+
+[[mappings]]
+instruction = "SOLVE 2"
+keys = ["shift_f", "divide", "digit_2"]
+
+[[mappings]]
+instruction = "SOLVE 3"
+keys = ["shift_f", "divide", "digit_3"]
+
+[[mappings]]
+instruction = "SOLVE 4"
+keys = ["shift_f", "divide", "digit_4"]
+
+[[mappings]]
+instruction = "SOLVE 5"
+keys = ["shift_f", "divide", "digit_5"]
+
+[[mappings]]
+instruction = "SOLVE 6"
+keys = ["shift_f", "divide", "digit_6"]
+
+[[mappings]]
+instruction = "SOLVE 7"
+keys = ["shift_f", "divide", "digit_7"]
+
+[[mappings]]
+instruction = "SOLVE 8"
+keys = ["shift_f", "divide", "digit_8"]
+
+[[mappings]]
+instruction = "SOLVE 9"
+keys = ["shift_f", "divide", "digit_9"]
+
+[[mappings]]
+instruction = "SOLVE A"
+keys = ["shift_f", "divide", "sqrt"]
+
+[[mappings]]
+instruction = "SOLVE B"
+keys = ["shift_f", "divide", "exp"]
+
+[[mappings]]
+instruction = "SOLVE C"
+keys = ["shift_f", "divide", "exp10"]
+
+[[mappings]]
+instruction = "SOLVE D"
+keys = ["shift_f", "divide", "power"]
+
+[[mappings]]
+instruction = "SOLVE E"
+keys = ["shift_f", "divide", "reciprocal"]
+
+[[mappings]]
+instruction = "SOLVE .0"
+keys = ["shift_f", "divide", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "SOLVE .1"
+keys = ["shift_f", "divide", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "SOLVE .2"
+keys = ["shift_f", "divide", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "SOLVE .3"
+keys = ["shift_f", "divide", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "SOLVE .4"
+keys = ["shift_f", "divide", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "SOLVE .5"
+keys = ["shift_f", "divide", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "SOLVE .6"
+keys = ["shift_f", "divide", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "SOLVE .7"
+keys = ["shift_f", "divide", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "SOLVE .8"
+keys = ["shift_f", "divide", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "SOLVE .9"
+keys = ["shift_f", "divide", "decimal_point", "digit_9"]

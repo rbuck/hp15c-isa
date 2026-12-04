@@ -1603,3 +1603,15 @@ status = "provisional"
 semantics = { summary = "Recall the element at row Y and column X in the matrix identified by the descriptor in I.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
 stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["t", "t", "z", "element"] }
+
+[[instructions]]
+variant = "Solve"
+mnemonic = "SOLVE"
+category = "control_flow"
+operands = ["Label"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Find a real zero of the function defined by the target subroutine using initial estimates in Y and X. Before each evaluation, fill the real stack with the trial argument; the subroutine returns the function value in X. On success continue at the next program instruction; on failure to find a root skip that instruction, or report Error 8 when invoked interactively.", scope = "Owners Handbook, Section 13 and Appendix D. Requires five uncommitted registers for shared numerical workspace. Programmed invocation and its callback consume two pending returns; interactive invocation consumes one for the callback. SOLVE does not use the imaginary stack. Display precision does not determine convergence.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", status = "provisional" }
+exceptions = ["Target label cannot be resolved.", "Insufficient numerical workspace or pending return capacity.", "Recursive SOLVE is not permitted.", "Failure to find a root reports Error 8 when invoked interactively; programmed execution skips the next instruction."]
+stack_effect = { scope = "Successful real root search; final T and exact convergence behavior remain unresolved.", after = ["pending", "f(root)", "previous_estimate", "root"] }
