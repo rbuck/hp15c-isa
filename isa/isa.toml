@@ -1007,6 +1007,9 @@ category = "conditional"
 operands = ["Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Increment the integer counter in the selected loop-control register by its encoded increment (zero denotes one). Skip the next instruction if the updated counter exceeds the encoded final value.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", flags = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Dse"
@@ -1015,6 +1018,9 @@ category = "conditional"
 operands = ["Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Decrement the integer counter in the selected loop-control register by its encoded increment (zero denotes one). Skip the next instruction if the updated counter is less than or equal to the encoded final value.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", flags = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "SetFlag"
@@ -1023,6 +1029,9 @@ category = "conditional"
 operands = ["FlagSelector"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Set the selected flag.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "advance", flags = "set", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "ClearFlag"
@@ -1031,6 +1040,9 @@ category = "conditional"
 operands = ["FlagSelector"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Clear the selected flag.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "advance", flags = "clear", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestFlag"
@@ -1039,6 +1051,9 @@ category = "conditional"
 operands = ["FlagSelector"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Execute the next instruction if the selected flag is set; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", flags = "test", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Label"
