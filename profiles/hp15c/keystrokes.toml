@@ -2081,3 +2081,83 @@ keys = ["sto", "shift_f", "enter"]
 [[mappings]]
 instruction = "RCLRND"
 keys = ["rcl", "shift_f", "enter"]
+
+[[mappings]]
+instruction = "DIM A"
+keys = ["shift_f", "sin", "sqrt"]
+
+[[mappings]]
+instruction = "DIM B"
+keys = ["shift_f", "sin", "exp"]
+
+[[mappings]]
+instruction = "DIM C"
+keys = ["shift_f", "sin", "exp10"]
+
+[[mappings]]
+instruction = "DIM D"
+keys = ["shift_f", "sin", "power"]
+
+[[mappings]]
+instruction = "DIM E"
+keys = ["shift_f", "sin", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL DIM A"
+keys = ["rcl", "sin", "sqrt"]
+
+[[mappings]]
+instruction = "RCL DIM B"
+keys = ["rcl", "sin", "exp"]
+
+[[mappings]]
+instruction = "RCL DIM C"
+keys = ["rcl", "sin", "exp10"]
+
+[[mappings]]
+instruction = "RCL DIM D"
+keys = ["rcl", "sin", "power"]
+
+[[mappings]]
+instruction = "RCL DIM E"
+keys = ["rcl", "sin", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL MATRIX A"
+keys = ["rcl", "chs", "sqrt"]
+
+[[mappings]]
+instruction = "RCL MATRIX B"
+keys = ["rcl", "chs", "exp"]
+
+[[mappings]]
+instruction = "RCL MATRIX C"
+keys = ["rcl", "chs", "exp10"]
+
+[[mappings]]
+instruction = "RCL MATRIX D"
+keys = ["rcl", "chs", "power"]
+
+[[mappings]]
+instruction = "RCL MATRIX E"
+keys = ["rcl", "chs", "reciprocal"]
+
+[[mappings]]
+instruction = "RESULT A"
+keys = ["shift_f", "eex", "sqrt"]
+
+[[mappings]]
+instruction = "RESULT B"
+keys = ["shift_f", "eex", "exp"]
+
+[[mappings]]
+instruction = "RESULT C"
+keys = ["shift_f", "eex", "exp10"]
+
+[[mappings]]
+instruction = "RESULT D"
+keys = ["shift_f", "eex", "power"]
+
+[[mappings]]
+instruction = "RESULT E"
+keys = ["shift_f", "eex", "reciprocal"]

@@ -2,7 +2,7 @@
 
 use super::PhysicalKey;
 use crate::{
-    Digit, DisplayPrecision, FlagSelector, Instruction, Label, Register, StorageOperation,
+    Digit, DisplayPrecision, FlagSelector, Instruction, Label, MatrixId, Register, StorageOperation,
 };
 
 /// Provisional historical key sequence for an instruction.
@@ -2329,6 +2329,26 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         Instruction::DimensionStorage => Some(&[ShiftF, Sin, Cos]),
         Instruction::StoreRandomSeed => Some(&[Sto, ShiftF, Enter]),
         Instruction::RecallRandomSeed => Some(&[Rcl, ShiftF, Enter]),
+        Instruction::DimensionMatrix(MatrixId::A) => Some(&[ShiftF, Sin, Sqrt]),
+        Instruction::DimensionMatrix(MatrixId::B) => Some(&[ShiftF, Sin, Exp]),
+        Instruction::DimensionMatrix(MatrixId::C) => Some(&[ShiftF, Sin, Exp10]),
+        Instruction::DimensionMatrix(MatrixId::D) => Some(&[ShiftF, Sin, Power]),
+        Instruction::DimensionMatrix(MatrixId::E) => Some(&[ShiftF, Sin, Reciprocal]),
+        Instruction::RecallMatrixDimensions(MatrixId::A) => Some(&[Rcl, Sin, Sqrt]),
+        Instruction::RecallMatrixDimensions(MatrixId::B) => Some(&[Rcl, Sin, Exp]),
+        Instruction::RecallMatrixDimensions(MatrixId::C) => Some(&[Rcl, Sin, Exp10]),
+        Instruction::RecallMatrixDimensions(MatrixId::D) => Some(&[Rcl, Sin, Power]),
+        Instruction::RecallMatrixDimensions(MatrixId::E) => Some(&[Rcl, Sin, Reciprocal]),
+        Instruction::RecallMatrixDescriptor(MatrixId::A) => Some(&[Rcl, Chs, Sqrt]),
+        Instruction::RecallMatrixDescriptor(MatrixId::B) => Some(&[Rcl, Chs, Exp]),
+        Instruction::RecallMatrixDescriptor(MatrixId::C) => Some(&[Rcl, Chs, Exp10]),
+        Instruction::RecallMatrixDescriptor(MatrixId::D) => Some(&[Rcl, Chs, Power]),
+        Instruction::RecallMatrixDescriptor(MatrixId::E) => Some(&[Rcl, Chs, Reciprocal]),
+        Instruction::SelectResultMatrix(MatrixId::A) => Some(&[ShiftF, Eex, Sqrt]),
+        Instruction::SelectResultMatrix(MatrixId::B) => Some(&[ShiftF, Eex, Exp]),
+        Instruction::SelectResultMatrix(MatrixId::C) => Some(&[ShiftF, Eex, Exp10]),
+        Instruction::SelectResultMatrix(MatrixId::D) => Some(&[ShiftF, Eex, Power]),
+        Instruction::SelectResultMatrix(MatrixId::E) => Some(&[ShiftF, Eex, Reciprocal]),
         _ => None,
     }
 }
@@ -2857,6 +2877,26 @@ mod tests {
         check("DIM");
         check("STORND");
         check("RCLRND");
+        check("DIM A");
+        check("DIM B");
+        check("DIM C");
+        check("DIM D");
+        check("DIM E");
+        check("RCL DIM A");
+        check("RCL DIM B");
+        check("RCL DIM C");
+        check("RCL DIM D");
+        check("RCL DIM E");
+        check("RCL MATRIX A");
+        check("RCL MATRIX B");
+        check("RCL MATRIX C");
+        check("RCL MATRIX D");
+        check("RCL MATRIX E");
+        check("RESULT A");
+        check("RESULT B");
+        check("RESULT C");
+        check("RESULT D");
+        check("RESULT E");
     }
 
     fn check(form: &str) {
