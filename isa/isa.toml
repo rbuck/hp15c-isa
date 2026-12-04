@@ -44,9 +44,9 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Begin exponent entry for a decimal number.", scope = "Numeric entry; implicit mantissa and repeated entry behavior pending.", status = "provisional" }
+semantics = { summary = "Begin exponent entry for a decimal number.", scope = "Numeric entry; mantissa eligibility follows HP-15C Owners Handbook, p. 20; inactive entry remains unresolved.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
-entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "pending", stack = "pending", action = "Inactive EEX requires interpreter-level verification." }, { when = "mantissa", next = "conditional", stack = "preserve", action = "Enter exponent state if the mantissa is eligible; otherwise remain in mantissa state." }, { when = "exponent", next = "exponent", stack = "preserve", action = "Ignore repeated EEX." }] }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "pending", stack = "pending", action = "Inactive EEX requires interpreter-level verification." }, { when = "mantissa", next = "conditional", stack = "preserve", action = "Enter exponent state with exponent zero if there are at most seven integer digits and the nonzero mantissa magnitude is at least 0.000001; otherwise remain in mantissa state." }, { when = "exponent", next = "exponent", stack = "preserve", action = "Ignore repeated EEX." }] }
 
 [[instructions]]
 variant = "Backspace"
@@ -55,9 +55,9 @@ category = "number_entry"
 operands = []
 programmable = false
 status = "provisional"
-semantics = { summary = "Edit the active numeric entry by removing its last entered digit; behavior outside entry requires verification.", scope = "Interactive keyboard execution; not programmable.", status = "provisional" }
+semantics = { summary = "Edit an active numeric entry or clear X when entry is inactive.", scope = "Interactive keyboard execution; not programmable.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
-entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "pending", stack = "pending", action = "Inactive backspace requires interpreter-level verification." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Remove the trailing radix point or digit if present." }, { when = "exponent", next = "conditional", stack = "replace_x", action = "Remove an exponent digit, or return to mantissa state when no exponent digits remain." }] }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "inactive", stack = "replace_x", action = "Clear X to zero as CLX does; preserve T, Z and Y (HP-15C Owners Handbook, p. 21)." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Remove the trailing radix point or digit if present." }, { when = "exponent", next = "conditional", stack = "replace_x", action = "If exponent digits exist, remove the last digit and remain in exponent state; otherwise return to mantissa state and reset exponent and exponent sign. This follows the engine entry editor and requires historical verification." }] }
 
 [[instructions]]
 variant = "Enter"
