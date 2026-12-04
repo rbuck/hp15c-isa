@@ -1,5 +1,11 @@
 """Render successful real-mode stack transformations from specification data."""
 from html import escape
+import re
+
+
+def math_text(value):
+    value = escape(value.translate(str.maketrans({'-': '\u2212', '*': '\u00d7', '/': '\u00f7'})))
+    return re.sub(r'\^(\d+)', r'<tspan baseline-shift="super" font-size="70%">\1</tspan>', value)
 
 
 def stack_svg(effect):
@@ -7,16 +13,15 @@ def stack_svg(effect):
     after = effect["after"]
     if len(after) != 4 or not all(isinstance(v, str) and v for v in after):
         raise ValueError("Stack effect requires four nonempty expressions (T, Z, Y, X)")
-    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 166" role="img" aria-label="Stack transformation" font-family="sans-serif">',
-             '<rect width="360" height="166" rx="8" fill="#f8fafc"/>',
-             '<g fill="#334155" font-size="12" text-anchor="middle"><text x="95" y="20">Before</text><text x="265" y="20">After</text></g>',
-             '<path d="M158 89 H201 M194 83 L201 89 L194 95" stroke="#64748b" stroke-width="2" fill="none"/>']
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 238" role="img" aria-label="Stack transformation" font-family="Arial, sans-serif">',
+             '<g fill="#444444" font-size="16" text-anchor="middle"><text x="104" y="23">Before</text><text x="316" y="23">After</text></g>',
+             '<path d="M185 130 H235 M226 122 L235 130 L226 138" stroke="#555555" stroke-width="2" fill="none"/>']
     for i, (name, old, new) in enumerate(zip("TZYX", before, after)):
-        y = 30 + i * 32
-        for x, value in ((30, old), (200, new)):
-            changed = x == 200 and old != new
-            fill = "#dbeafe" if changed else "#ffffff"
-            parts.append(f'<rect x="{x}" y="{y}" width="130" height="27" rx="4" fill="{fill}" stroke="#94a3b8"/>')
-            parts.append(f'<text x="{x+10}" y="{y+18}" fill="#64748b" font-size="11">{name}</text>')
-            parts.append(f'<text x="{x+72}" y="{y+18}" fill="#0f172a" font-size="14" text-anchor="middle">{escape(value)}</text>')
+        y = 39 + i * 45
+        for x, value, label_x in ((42, old, 27), (254, new, 393)):
+            computed = x == 254 and value not in before
+            fill = "#dbe8f4" if computed else "#f1f1f1"
+            parts.append(f'<rect x="{x}" y="{y}" width="124" height="38" rx="3" fill="{fill}" stroke="#999999" stroke-width="1.3"/>')
+            parts.append(f'<text x="{label_x}" y="{y+25}" fill="#444444" font-size="15" text-anchor="middle">{name}</text>')
+            parts.append(f'<text x="{x+62}" y="{y+25}" fill="#222222" font-size="18" text-anchor="middle">{math_text(value)}</text>')
     return ''.join(parts) + '</svg>'

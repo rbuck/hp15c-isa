@@ -427,8 +427,8 @@ def main():
         keys = load_keyboard()
         mappings = load_keystrokes(rows, keys)
         outputs = {
-            OUTPUT: render(rows).encode("ascii"),
-            KEYBOARD_OUTPUT: render_keyboard(keys).encode("ascii"),
+            OUTPUT: format_rust(render(rows)),
+            KEYBOARD_OUTPUT: format_rust(render_keyboard(keys)),
             KEYSTROKE_OUTPUT: format_rust(render_keystrokes(rows, mappings)),
         }
         for path, expected in outputs.items():
