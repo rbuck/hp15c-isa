@@ -176,6 +176,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Clear numerical storage registers.", scope = "Successful execution; exact register range and matrix effects pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "pending", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "y", "x"] }
 
 [[instructions]]
 variant = "ClearStatistics"
@@ -186,6 +187,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Clear the six statistical accumulation registers R2 through R7.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "write_statistics", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "y", "x"] }
 
 [[instructions]]
 variant = "SigmaAdd"
@@ -196,6 +198,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Accumulate the original X and Y as a paired observation; return the updated observation count in X.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write_statistics", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "y", "n_new"] }
 
 [[instructions]]
 variant = "SigmaSubtract"
@@ -206,6 +209,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Remove the contribution of the original X and Y from the statistical accumulators; return the updated observation count in X.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write_statistics", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "y", "n_new"] }
 
 [[instructions]]
 variant = "Mean"
@@ -759,6 +763,7 @@ status = "provisional"
 semantics = { summary = "Convert rectangular coordinates X and Y to radius in X and angle in Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 exceptions = []
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "theta", "radius"] }
 
 [[instructions]]
 variant = "ToRectangular"
@@ -770,6 +775,7 @@ status = "provisional"
 semantics = { summary = "Convert radius in X and angle in Y to rectangular coordinates in X and Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 exceptions = []
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "rect_y", "rect_x"] }
 
 [[instructions]]
 variant = "Factorial"
@@ -826,6 +832,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Generate the next pseudorandom value and update the generator state.", scope = "Successful real-mode execution; numeric entry complete; generator algorithm pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "random"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "random"] }] }
 
 [[instructions]]
 variant = "StoreRandomSeed"
@@ -836,6 +843,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Initialize the pseudorandom generator from X.", scope = "Successful execution; seed domain and normalization pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "y", "x"] }
 
 [[instructions]]
 variant = "RecallRandomSeed"
@@ -846,6 +854,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Recall the current pseudorandom generator seed into X.", scope = "Successful execution; stack lift and seed representation pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "seed"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "seed"] }] }
 
 [[instructions]]
 variant = "Percent"
@@ -1166,6 +1175,7 @@ status = "provisional"
 semantics = { summary = "Stop a running program; manual invocation can start or resume execution.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "stop", status = "provisional" }
 exceptions = []
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete; programmed execution only", after = ["t", "z", "y", "x"] }
 
 [[instructions]]
 variant = "Pause"
@@ -1177,3 +1187,4 @@ status = "provisional"
 semantics = { summary = "Temporarily suspend execution for display observation, then resume. Historical timing requires verification.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "pause_then_advance", status = "provisional" }
 exceptions = []
+stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete; programmed execution only", after = ["t", "z", "y", "x"] }
