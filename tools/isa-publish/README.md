@@ -1,0 +1,37 @@
+# isa-publish
+
+Build the iQ-15C Architecture Reference Manual from the authoritative ISA
+and historical profile catalogs. This tool does not modify Rust sources.
+
+## Requirements
+
+- Python 3.11 or later (standard library only).
+- Typst CLI on PATH.
+
+On macOS, Typst can be installed with `brew install typst`.
+
+From the repository root:
+
+```sh
+python tools/isa-publish/publish.py --generate-only
+python tools/isa-publish/publish.py
+```
+
+The first command generates the catalog summary without requiring Typst.
+The second also compiles `docs/manual/build/manual.pdf`.
+Generated data and PDFs are ignored by Git. The Typst source is maintained
+in `docs/manual/`. The manual includes the approved preamble and five architectural parts.
+Pending sections are explicitly marked until their specification is available.
+
+## HTML edition
+
+```sh
+python tools/isa-publish/publish.py --format html
+open docs/manual/build/manual.html
+```
+
+The default builds HTML and PDF. Use `--format pdf` for PDF only.
+HTML is self-contained and requires no Typst installation or network access.
+Both editions share chapter sources. The HTML renderer supports the current
+restricted chapter markup (headings, paragraphs, lists, includes and pending
+markers); extend it explicitly as richer reference components are introduced.

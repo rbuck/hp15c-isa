@@ -1,0 +1,447 @@
+#!/usr/bin/env python
+
+"""Validate the ISA catalog and generate semantic Rust instructions."""
+
+import argparse
+import re
+import subprocess
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUTPUT = ROOT / "src/generated/instruction.rs"
+KEYBOARD_OUTPUT = ROOT / "src/profiles/hp15c/generated/keyboard.rs"
+KEYSTROKE_OUTPUT = ROOT / "src/profiles/hp15c/generated/keystrokes.rs"
+OPERANDS = {
+    "Digit", "DisplayPrecision", "FlagSelector", "Label", "Register",
+    "StorageOperation",
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def load_catalog():
+    for path in sorted((ROOT / "isa").rglob("*.toml")):
+        require(path.read_bytes().isascii(), f"Non-ASCII source: {path}")
+    spec = tomllib.loads((ROOT / "isa/isa.toml").read_text(encoding="ascii"))
+    rows = spec["instructions"]
+    require(isinstance(rows, list) and rows, "Missing instructions")
+    variants = set()
+    signatures = set()
+    for row in rows:
+        variant = row["variant"]
+        mnemonic = row["mnemonic"]
+        operands = row["operands"]
+        fixed = row.get("fixed_tokens", [])
+        require(re.fullmatch(r"[A-Z][A-Za-z0-9]*", variant), variant)
+        require(variant not in variants, f"Duplicate variant: {variant}")
+        require(re.fullmatch(r"[A-Z][A-Z0-9]*|\.|", mnemonic), variant)
+        require(mnemonic or (variant == "Digit" and operands == ["Digit"] and not fixed), variant)
+        require(isinstance(operands, list) and all(o in OPERANDS for o in operands), variant)
+        require(isinstance(fixed, list) and all(isinstance(t, str) and t and t.isascii() and not any(c.isspace() for c in t) for t in fixed), variant)
+        require(type(row["programmable"]) is bool, variant)
+        for field in ("category", "status"):
+            require(isinstance(row[field], str) and bool(row[field]), f"{variant}: {field}")
+        if "semantics" in row:
+            semantics = row["semantics"]
+            require(isinstance(semantics, dict) and set(semantics) == {"summary", "scope", "status"},
+                    f"{variant}: invalid semantics fields")
+            for field in ("summary", "scope"):
+                require(isinstance(semantics[field], str) and bool(semantics[field].strip()),
+                        f"{variant}: invalid semantics {field}")
+            require(semantics["status"] in ("provisional", "verified"),
+                    f"{variant}: invalid semantics status")
+        signature = (mnemonic, tuple(fixed), tuple(operands))
+        require(signature not in signatures, f"Duplicate signature: {signature}")
+        variants.add(variant)
+        signatures.add(signature)
+    return rows
+
+
+def load_keyboard():
+    path = ROOT / "profiles/hp15c/keyboard.toml"
+    require(path.read_bytes().isascii(), f"Non-ASCII source: {path}")
+    spec = tomllib.loads(path.read_text(encoding="ascii"))
+    keyboard = spec["keyboard"]
+    require(keyboard["model"] == "HP-15C", "Invalid keyboard model")
+    require(type(keyboard["rows"]) is int and keyboard["rows"] == 4,
+            "Expected four keyboard rows")
+    require(type(keyboard["columns"]) is int and keyboard["columns"] == 10,
+            "Expected ten keyboard columns")
+    keys = spec["keys"]
+    require(isinstance(keys, list) and len(keys) == 39,
+            "Expected 39 physical keys")
+    ids, codes, occupied = set(), set(), set()
+    for key in keys:
+        name = key["id"]
+        require(isinstance(name, str) and re.fullmatch(r"[a-z][a-z0-9_]*", name),
+                f"Invalid key identifier: {name}")
+        require(name not in ids, f"Duplicate key identifier: {name}")
+        ids.add(name)
+        row, column, span, code = (key[field] for field in
+                                   ("row", "column", "row_span", "keycode"))
+        require(all(type(v) is int for v in (row, column, span, code)),
+                f"Expected integer coordinates and keycode: {name}")
+        require(1 <= row <= 4 and 1 <= column <= 10,
+                f"Invalid key coordinates: {name}")
+        require(span == (2 if name == "enter" else 1) and row + span <= 5,
+                f"Invalid row span: {name}")
+        if name == "enter":
+            require((row, column) == (3, 6), "Invalid ENTER position")
+        require(0 <= code <= 49 and code not in codes,
+                f"Invalid or duplicate keycode: {name}")
+        codes.add(code)
+        for r in range(row, row + span):
+            require((r, column) not in occupied, f"Overlapping key: {name}")
+            occupied.add((r, column))
+        for field in ("primary", "shift_f", "shift_g", "ascii"):
+            if field != "primary" and field not in key:
+                continue
+            value = key[field]
+            require(isinstance(value, str) and value.strip() and value.isprintable(),
+                    f"Invalid {field} legend: {name}")
+            if field == "ascii":
+                require(value.isascii(), f"Non-ASCII fallback: {name}")
+    require("enter" in ids, "Missing ENTER key")
+    require(occupied == {(r, c) for r in range(1, 5) for c in range(1, 11)},
+            "Incomplete keyboard grid")
+    return keys
+
+
+def render(rows):
+    imports = sorted({operand for row in rows for operand in row["operands"]})
+    lines = [
+        "// Generated by tools/isa-gen/generate.py. Do not edit.",
+        "",
+        "use crate::operand::{" + ", ".join(imports) + "};",
+        "",
+        "/// A semantic calculator instruction.",
+        "/// Independent of keyboard, assembly syntax, and native encoding.",
+        "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
+        "pub enum Instruction {",
+    ]
+    for row in rows:
+        operands = row["operands"]
+        suffix = "(" + ", ".join(operands) + ")" if operands else ""
+        lines.append(f"    {row['variant']}{suffix},")
+    lines.append("}")
+    lines.extend(render_mnemonics(rows))
+    lines.extend(render_display(rows))
+    lines.extend(render_parse(rows))
+    lines.extend(render_roundtrip_tests(rows))
+    return "\n".join(lines) + "\n"
+
+
+
+def mnemonic_variant(token):
+    return {"": "Digit", ".": "DecimalPoint"}.get(token, token.title())
+
+
+def render_mnemonics(rows):
+    tokens = sorted({row["mnemonic"] for row in rows})
+    names = [mnemonic_variant(token) for token in tokens]
+    require(len(names) == len(set(names)), "Duplicate mnemonic identity")
+    lines = [
+        "",
+        "/// Canonical mnemonic identity, independent of operand form.",
+        "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]",
+        "pub enum Mnemonic {",
+    ]
+    lines.extend(f"    {name}," for name in names)
+    lines.extend([
+        "}",
+        "",
+        "impl Mnemonic {",
+        "    /// The canonical mnemonic token (empty for digit entry).",
+        "    pub const fn as_str(self) -> &'static str {",
+        "        match self {",
+    ])
+    for token, name in zip(tokens, names):
+        lines.append(f'            Self::{name} => "{token}",')
+    lines.extend([
+        "        }",
+        "    }",
+        "}",
+        "",
+        "impl Instruction {",
+        "    pub const fn mnemonic(self) -> Mnemonic {",
+        "        match self {",
+    ])
+    for row in rows:
+        pattern = "(..)" if row["operands"] else ""
+        name = mnemonic_variant(row["mnemonic"])
+        lines.append(f"            Self::{row['variant']}{pattern} => Mnemonic::{name},")
+    lines.extend(["        }", "    }", "}"])
+    return lines
+
+
+def render_display(rows):
+    lines = [
+        "",
+        "impl std::fmt::Display for Instruction {",
+        "    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {",
+        "        match self {",
+    ]
+    for row in rows:
+        names = [f"operand{i}" for i in range(len(row["operands"]))]
+        pattern = "(" + ", ".join(names) + ")" if names else ""
+        tokens = [row["mnemonic"]] if row["mnemonic"] else []
+        tokens += row.get("fixed_tokens", []) + ["{}"] * len(names)
+        text = " ".join(tokens)
+        args = ", " + ", ".join(names) if names else ""
+        expression = f'write!(f, "{text}"{args})' if names else f'f.write_str("{text}")'
+        lines.append(f"            Self::{row['variant']}{pattern} => {expression},")
+    lines.extend(["        }", "    }", "}"])
+    return lines
+
+
+def render_parse(rows):
+    lines = [
+        "",
+        "impl std::str::FromStr for Instruction {",
+        "    type Err = crate::ParseInstructionError;",
+        "",
+        "    fn from_str(s: &str) -> Result<Self, Self::Err> {",
+        "        use crate::operand_parse::parse_operand;",
+        "        use crate::ParseInstructionError;",
+        "",
+        "        if !s.is_ascii() || s.contains(['\\n', '\\r']) {",
+        "            return Err(ParseInstructionError::InvalidSyntax);",
+        "        }",
+        "        let tokens: Vec<_> = s.split_ascii_whitespace().collect();",
+        "        match tokens.as_slice() {",
+        "            [] => Err(ParseInstructionError::Empty),",
+    ]
+    # Fixed forms must precede variable forms of the same token count.
+    for row in sorted(rows, key=lambda r: len(r["operands"])):
+        names = [f"operand{i}" for i in range(len(row["operands"]))]
+        tokens = [row["mnemonic"]] if row["mnemonic"] else []
+        tokens += row.get("fixed_tokens", [])
+        pattern = ", ".join([f'"{t}"' for t in tokens] + names)
+        args = ", ".join(f"parse_operand({name})?" for name in names)
+        constructor = f"Self::{row['variant']}" + (f"({args})" if names else "")
+        arm = f"            [{pattern}] => Ok({constructor}),"
+        if len(arm) <= 100:
+            lines.append(arm)
+        else:
+            lines.extend([
+                f"            [{pattern}] => {{",
+                f"                Ok({constructor})",
+                "            }",
+            ])
+    lines.extend([
+        "            _ => Err(ParseInstructionError::InvalidSyntax),",
+        "        }",
+        "    }",
+        "}",
+    ])
+    return lines
+
+
+def canonical_forms(rows):
+    values = {
+        "Digit": [str(i) for i in range(10)],
+        "DisplayPrecision": [str(i) for i in range(10)],
+        "FlagSelector": [str(i) for i in range(10)] + ["I"],
+        "Label": list("ABCDE") + [str(i) for i in range(10)] + [f".{i}" for i in range(10)],
+        "Register": [str(i) for i in range(10)] + [f".{i}" for i in range(10)] + ["I", "(I)"],
+        "StorageOperation": list("+-*/"),
+    }
+    from itertools import product
+    for row in rows:
+        for operands in product(*(values[kind] for kind in row["operands"])):
+            tokens = [row["mnemonic"]] if row["mnemonic"] else []
+            yield " ".join(tokens + row.get("fixed_tokens", []) + list(operands))
+
+
+def load_keystrokes(rows, keys):
+    path = ROOT / "profiles/hp15c/keystrokes.toml"
+    require(path.read_bytes().isascii(), f"Non-ASCII source: {path}")
+    spec = tomllib.loads(path.read_text(encoding="ascii"))
+    require(spec["keystrokes"]["model"] == "HP-15C", "Invalid keystroke model")
+    forms = set(canonical_forms(rows))
+    key_ids = {key["id"] for key in keys}
+    mappings = spec["mappings"]
+    require(isinstance(mappings, list) and mappings, "Missing keystroke mappings")
+    seen, sequences = set(), set()
+    for mapping in mappings:
+        form, sequence = mapping["instruction"], mapping["keys"]
+        require(isinstance(form, str) and form in forms and form not in seen,
+                f"Invalid or duplicate instruction mapping: {form}")
+        require(isinstance(sequence, list) and sequence and
+                all(isinstance(key, str) and key in key_ids for key in sequence),
+                f"Invalid key sequence: {form}")
+        require(tuple(sequence) not in sequences, f"Duplicate key sequence: {form}")
+        seen.add(form)
+        sequences.add(tuple(sequence))
+    return mappings
+
+
+def render_roundtrip_tests(rows):
+    lines = [
+        "",
+        "#[cfg(test)]",
+        "mod roundtrip_tests {",
+        "    use super::Instruction;",
+        "",
+        "    #[test]",
+        "    fn canonical_forms() {",
+
+    ]
+    seen = set()
+    for text in canonical_forms(rows):
+        require(text not in seen, f"Ambiguous canonical form: {text}")
+        seen.add(text)
+        lines.append(f'        check("{text}");')
+    lines.extend([
+        "    }",
+        "",
+        "    fn check(form: &str) {",
+        "        let instruction: Instruction = form.parse().unwrap();",
+        "        assert_eq!(instruction.to_string(), form);",
+        "        assert_eq!(instruction.to_string().parse(), Ok(instruction));",
+        "    }",
+        "}",
+    ])
+    return lines
+
+
+def render_keyboard(keys):
+    entries = [("".join(part.capitalize() for part in key["id"].split("_")),
+                key["keycode"]) for key in keys]
+    require(len({name for name, _ in entries}) == len(entries),
+            "Duplicate generated physical key variant")
+    lines = [
+        "// Generated by tools/isa-gen/generate.py. Do not edit.",
+        "",
+        "/// A physical key in the historical HP-15C keyboard profile.",
+        "#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]",
+        "pub enum PhysicalKey {",
+    ]
+    lines.extend(f"    {name}," for name, _ in entries)
+    lines.extend([
+        "}", "", "impl PhysicalKey {",
+        "    /// Catalog keycode, not a native instruction byte encoding.",
+        "    pub const fn keycode(self) -> u8 {",
+        "        match self {",
+    ])
+    lines.extend(f"            Self::{name} => {code}," for name, code in entries)
+    lines.extend([
+        "        }", "    }", "",
+        "    /// Resolve a catalog keycode to its physical key identity.",
+        "    pub const fn from_keycode(code: u8) -> Option<Self> {",
+        "        match code {",
+    ])
+    lines.extend(f"            {code} => Some(Self::{name})," for name, code in entries)
+    lines.extend([
+        "            _ => None,", "        }", "    }", "}", "",
+        "#[cfg(test)]", "mod tests {", "    use super::PhysicalKey;", "",
+        "    #[test]", "    fn keycode_roundtrip() {",
+    ])
+    lines.extend(f"        check(PhysicalKey::{name}, {code});" for name, code in entries)
+    lines.extend([
+        "        assert_eq!(PhysicalKey::from_keycode(255), None);",
+        "    }", "", "    fn check(key: PhysicalKey, code: u8) {",
+        "        assert_eq!(key.keycode(), code);",
+        "        assert_eq!(PhysicalKey::from_keycode(code), Some(key));",
+        "    }", "}", "",
+    ])
+    return "\n".join(lines)
+
+
+def render_keystrokes(rows, mappings):
+    # Match typed instructions directly, without formatting or parsing at runtime.
+    from itertools import product
+    domains = {
+        "Digit": [(str(i), f"Digit::new({i}).unwrap()") for i in range(10)],
+        "DisplayPrecision": [(str(i), f"DisplayPrecision::new({i}).unwrap()") for i in range(10)],
+        "FlagSelector": [(str(i), f"FlagSelector::Direct(Digit::new({i}).unwrap())") for i in range(10)] + [("I", "FlagSelector::Index")],
+        "Label": [(c, f"Label::{c}") for c in "ABCDE"] + [(prefix + str(i), f"Label::{variant}(Digit::new({i}).unwrap())") for prefix, variant in [("", "Digit"), (".", "Decimal")] for i in range(10)],
+        "Register": [(prefix + str(i), f"Register::{variant}(Digit::new({i}).unwrap())") for prefix, variant in [("", "Digit"), (".", "Decimal")] for i in range(10)] + [("I", "Register::Index"), ("(I)", "Register::Indirect")],
+        "StorageOperation": list(zip("+-*/", [f"StorageOperation::{v}" for v in ["Add", "Subtract", "Multiply", "Divide"]])),
+    }
+    expressions = {}
+    for row in rows:
+        for operands in product(*(domains[k] for k in row["operands"])):
+            tokens = [row["mnemonic"]] if row["mnemonic"] else []
+            form = " ".join(tokens + row.get("fixed_tokens", []) + [v[0] for v in operands])
+            expr = "Instruction::" + row["variant"]
+            if operands:
+                expr += "(" + ", ".join(v[1] for v in operands) + ")"
+            expressions[form] = expr
+    lines = [
+        "// Generated by tools/isa-gen/generate.py. Do not edit.", "",
+        "use super::PhysicalKey;",
+        "use crate::{Digit, DisplayPrecision, FlagSelector, Instruction, Label, Register, StorageOperation};", "",
+        "/// Provisional historical key sequence for an instruction.",
+        "pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {",
+        "    use PhysicalKey::*;",
+        "    match instruction {",
+    ]
+    # Private tuple fields prevent literal patterns for bounded operands.
+    # Use guards only for expressions requiring bounded operand constructors.
+    for mapping in mappings:
+        expr = expressions[mapping["instruction"]]
+        keys = ", ".join("".join(part.capitalize() for part in key.split("_")) for key in mapping["keys"])
+        pattern = f"value if value == {expr}" if ".unwrap()" in expr else expr
+        arm = f"        {pattern} => Some(&[{keys}]),"
+        if len(arm) <= 100:
+            lines.append(arm)
+        else:
+            lines.extend([f"        {pattern} => {{", f"            Some(&[{keys}])", "        }"])
+    lines.extend(["        _ => None,", "    }", "}", "",
+        "#[cfg(test)]", "mod tests {", "    use super::*;", "",
+        "    #[test]", "    fn all_canonical_forms_have_keys() {"])
+    for mapping in mappings:
+        lines.append(f'        check("{mapping["instruction"]}");')
+    lines.extend(["    }", "", "    fn check(form: &str) {",
+        "        let instruction: Instruction = form.parse().unwrap();",
+        "        assert!(!keystrokes(instruction).unwrap().is_empty());",
+        "    }", "}", ""])
+    return "\n".join(lines)
+
+
+def format_rust(source):
+    result = subprocess.run(
+        ["rustfmt", "--edition", "2024", "--emit", "stdout"],
+        input=source.encode("ascii"),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        cwd=ROOT,
+        check=False,
+    )
+    require(result.returncode == 0,
+            f"rustfmt failed: {result.stderr.decode(errors='replace')}")
+    return result.stdout
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    try:
+        rows = load_catalog()
+        keys = load_keyboard()
+        mappings = load_keystrokes(rows, keys)
+        outputs = {
+            OUTPUT: render(rows).encode("ascii"),
+            KEYBOARD_OUTPUT: render_keyboard(keys).encode("ascii"),
+            KEYSTROKE_OUTPUT: format_rust(render_keystrokes(rows, mappings)),
+        }
+        for path, expected in outputs.items():
+            if args.check:
+                require(path.is_file() and path.read_bytes() == expected,
+                        f"Generated source is missing or stale: {path}")
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(expected)
+    except (ValueError, KeyError, TypeError, OSError) as error:
+        parser.exit(1, f"ISA generation failed: {error}\n")
+    print(f"Validated {len(rows)} instruction variants and {len(keys)} physical keys, {len(mappings)} keystroke mappings")
+
+
+if __name__ == "__main__":
+    main()

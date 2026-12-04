@@ -1,0 +1,847 @@
+[isa]
+name = "iQ-15C"
+version = "0.1.0"
+status = "draft"
+
+[[instructions]]
+variant = "Digit"
+mnemonic = ""
+fixed_tokens = []
+category = "number_entry"
+operands = ["Digit"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "DecimalPoint"
+mnemonic = "."
+category = "number_entry"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ChangeSign"
+mnemonic = "CHS"
+category = "number_entry"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "EnterExponent"
+mnemonic = "EEX"
+category = "number_entry"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Backspace"
+mnemonic = "BSP"
+category = "number_entry"
+operands = []
+programmable = false
+status = "provisional"
+
+[[instructions]]
+variant = "Enter"
+mnemonic = "ENTER"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ClearX"
+mnemonic = "CLX"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "RollDown"
+mnemonic = "RDN"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Rotate the stack downward, moving X into T, Y into X, Z into Y and T into Z.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["x", "t", "z", "y"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "RollUp"
+mnemonic = "RUP"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Rotate the stack upward, moving T into X, X into Y, Y into Z and Z into T.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["z", "y", "x", "t"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "ExchangeXY"
+mnemonic = "XCHXY"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Exchange the contents of X and Y, leaving Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["t", "z", "x", "y"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "LastX"
+mnemonic = "LSTX"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "EnterComplex"
+mnemonic = "CMPLX"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ExchangeRealImaginary"
+mnemonic = "XCHRI"
+category = "stack"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Store"
+mnemonic = "STO"
+category = "storage"
+operands = ["Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Recall"
+mnemonic = "RCL"
+category = "storage"
+operands = ["Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ClearRegisters"
+mnemonic = "CLREG"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ClearStatistics"
+mnemonic = "CLSIG"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "SigmaAdd"
+mnemonic = "SIGADD"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "SigmaSubtract"
+mnemonic = "SIGSUB"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Mean"
+mnemonic = "MEAN"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "StandardDeviation"
+mnemonic = "SDEV"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "LinearRegression"
+mnemonic = "LREG"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "LinearEstimation"
+mnemonic = "LEST"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "StoreArithmetic"
+mnemonic = "STO"
+category = "storage"
+operands = ["StorageOperation", "Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "RecallArithmetic"
+mnemonic = "RCL"
+category = "storage"
+operands = ["StorageOperation", "Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ExchangeRegister"
+mnemonic = "XCHG"
+category = "storage"
+operands = ["Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Fix"
+mnemonic = "FIX"
+category = "display"
+operands = ["DisplayPrecision"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Sci"
+mnemonic = "SCI"
+category = "display"
+operands = ["DisplayPrecision"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Eng"
+mnemonic = "ENG"
+category = "display"
+operands = ["DisplayPrecision"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Add"
+mnemonic = "ADD"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Replace X with the sum of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["t", "t", "z", "y + x"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "Subtract"
+mnemonic = "SUB"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+keyboard = ["subtract"]
+keycodes = [30]
+semantics = { summary = "Subtract the original X value from the original Y value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["t", "t", "z", "y - x"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "Multiply"
+mnemonic = "MUL"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Replace X with the product of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["t", "t", "z", "y * x"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "Divide"
+mnemonic = "DIV"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Divide the original Y value by the original X value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["t", "t", "z", "y / x"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "Square"
+mnemonic = "SQR"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Replace X with its square, leaving Y, Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x^2"], scope = "Successful real-mode execution; numeric entry complete" }
+
+[[instructions]]
+variant = "Reciprocal"
+mnemonic = "INV"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Abs"
+mnemonic = "ABS"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Int"
+mnemonic = "INT"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Frac"
+mnemonic = "FRAC"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+keyboard = ["shift_f", "sto"]
+keycodes = [42, 44]
+
+[[instructions]]
+variant = "Pi"
+mnemonic = "PI"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Rnd"
+mnemonic = "RND"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Sqrt"
+mnemonic = "SQRT"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Ln"
+mnemonic = "LN"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Exp"
+mnemonic = "EXP"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Log10"
+mnemonic = "LOG10"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Exp10"
+mnemonic = "EXP10"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Power"
+mnemonic = "POW"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Deg"
+mnemonic = "DEG"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Rad"
+mnemonic = "RAD"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Grd"
+mnemonic = "GRD"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Sin"
+mnemonic = "SIN"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Cos"
+mnemonic = "COS"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Tan"
+mnemonic = "TAN"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Asin"
+mnemonic = "ASIN"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Acos"
+mnemonic = "ACOS"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Atan"
+mnemonic = "ATAN"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Sinh"
+mnemonic = "SINH"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Cosh"
+mnemonic = "COSH"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Tanh"
+mnemonic = "TANH"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Asinh"
+mnemonic = "ASINH"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Acosh"
+mnemonic = "ACOSH"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Atanh"
+mnemonic = "ATANH"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ToHms"
+mnemonic = "TOHMS"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ToHours"
+mnemonic = "TOHRS"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ToRadians"
+mnemonic = "TORAD"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ToDegrees"
+mnemonic = "TODEG"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ToPolar"
+mnemonic = "TOPOL"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ToRectangular"
+mnemonic = "TORECT"
+category = "angle"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Factorial"
+mnemonic = "FACT"
+category = "combinatorics"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Permutation"
+mnemonic = "PERM"
+category = "combinatorics"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Combination"
+mnemonic = "COMB"
+category = "combinatorics"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "DimensionStorage"
+mnemonic = "DIM"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Random"
+mnemonic = "RAND"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "StoreRandomSeed"
+mnemonic = "STORND"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "RecallRandomSeed"
+mnemonic = "RCLRND"
+category = "storage"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Percent"
+mnemonic = "PCT"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "PercentChange"
+mnemonic = "PCHG"
+category = "arithmetic"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXNeZero"
+mnemonic = "TNE"
+fixed_tokens = ["X,", "0"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXGtZero"
+mnemonic = "TGT"
+fixed_tokens = ["X,", "0"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXLtZero"
+mnemonic = "TLT"
+fixed_tokens = ["X,", "0"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXGeZero"
+mnemonic = "TGE"
+fixed_tokens = ["X,", "0"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXLeZero"
+mnemonic = "TLE"
+fixed_tokens = ["X,", "0"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXEqY"
+mnemonic = "TEQ"
+fixed_tokens = ["X,", "Y"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXNeY"
+mnemonic = "TNE"
+fixed_tokens = ["X,", "Y"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXGtY"
+mnemonic = "TGT"
+fixed_tokens = ["X,", "Y"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXLtY"
+mnemonic = "TLT"
+fixed_tokens = ["X,", "Y"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXGeY"
+mnemonic = "TGE"
+fixed_tokens = ["X,", "Y"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXLeY"
+mnemonic = "TLE"
+fixed_tokens = ["X,", "Y"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestXEqZero"
+mnemonic = "TEQ"
+fixed_tokens = ["X,", "0"]
+category = "conditional"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Isg"
+mnemonic = "ISG"
+category = "conditional"
+operands = ["Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Dse"
+mnemonic = "DSE"
+category = "conditional"
+operands = ["Register"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "SetFlag"
+mnemonic = "SF"
+category = "conditional"
+operands = ["FlagSelector"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "ClearFlag"
+mnemonic = "CF"
+category = "conditional"
+operands = ["FlagSelector"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "TestFlag"
+mnemonic = "TF"
+category = "conditional"
+operands = ["FlagSelector"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Label"
+mnemonic = "LBL"
+category = "control_flow"
+operands = ["Label"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Goto"
+mnemonic = "GTO"
+category = "control_flow"
+operands = ["Label"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Call"
+mnemonic = "GSB"
+category = "control_flow"
+operands = ["Label"]
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "GotoIndex"
+mnemonic = "GTO"
+fixed_tokens = ["I"]
+category = "control_flow"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "CallIndex"
+mnemonic = "GSB"
+fixed_tokens = ["I"]
+category = "control_flow"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Return"
+mnemonic = "RTN"
+category = "control_flow"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "RunStop"
+mnemonic = "RS"
+category = "control_flow"
+operands = []
+programmable = true
+status = "provisional"
+
+[[instructions]]
+variant = "Pause"
+mnemonic = "PSE"
+category = "control_flow"
+operands = []
+programmable = true
+status = "provisional"

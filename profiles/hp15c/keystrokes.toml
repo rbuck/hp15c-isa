@@ -1,0 +1,2083 @@
+[keystrokes]
+model = "HP-15C"
+status = "provisional"
+source = "https://literature.hpcalc.org/official/hp15c-ce-oh-en.pdf"
+
+# Key sequences are distinct from stored program bytes.
+# See Owner's Handbook, section 6, printed page 74.
+
+[[mappings]]
+instruction = "ADD"
+keys = ["add"]
+
+[[mappings]]
+instruction = "SUB"
+keys = ["subtract"]
+
+[[mappings]]
+instruction = "MUL"
+keys = ["multiply"]
+
+[[mappings]]
+instruction = "DIV"
+keys = ["divide"]
+
+[[mappings]]
+instruction = "SQRT"
+keys = ["sqrt"]
+
+[[mappings]]
+instruction = "SQR"
+keys = ["shift_g", "sqrt"]
+
+[[mappings]]
+instruction = "INV"
+keys = ["reciprocal"]
+
+[[mappings]]
+instruction = "ENTER"
+keys = ["enter"]
+
+[[mappings]]
+instruction = "CHS"
+keys = ["chs"]
+
+[[mappings]]
+instruction = "EEX"
+keys = ["eex"]
+
+[[mappings]]
+instruction = "."
+keys = ["decimal_point"]
+
+[[mappings]]
+instruction = "0"
+keys = ["digit_0"]
+
+[[mappings]]
+instruction = "STO 0"
+keys = ["sto", "digit_0"]
+
+[[mappings]]
+instruction = "RCL 0"
+keys = ["rcl", "digit_0"]
+
+[[mappings]]
+instruction = "1"
+keys = ["digit_1"]
+
+[[mappings]]
+instruction = "STO 1"
+keys = ["sto", "digit_1"]
+
+[[mappings]]
+instruction = "RCL 1"
+keys = ["rcl", "digit_1"]
+
+[[mappings]]
+instruction = "2"
+keys = ["digit_2"]
+
+[[mappings]]
+instruction = "STO 2"
+keys = ["sto", "digit_2"]
+
+[[mappings]]
+instruction = "RCL 2"
+keys = ["rcl", "digit_2"]
+
+[[mappings]]
+instruction = "3"
+keys = ["digit_3"]
+
+[[mappings]]
+instruction = "STO 3"
+keys = ["sto", "digit_3"]
+
+[[mappings]]
+instruction = "RCL 3"
+keys = ["rcl", "digit_3"]
+
+[[mappings]]
+instruction = "4"
+keys = ["digit_4"]
+
+[[mappings]]
+instruction = "STO 4"
+keys = ["sto", "digit_4"]
+
+[[mappings]]
+instruction = "RCL 4"
+keys = ["rcl", "digit_4"]
+
+[[mappings]]
+instruction = "5"
+keys = ["digit_5"]
+
+[[mappings]]
+instruction = "STO 5"
+keys = ["sto", "digit_5"]
+
+[[mappings]]
+instruction = "RCL 5"
+keys = ["rcl", "digit_5"]
+
+[[mappings]]
+instruction = "6"
+keys = ["digit_6"]
+
+[[mappings]]
+instruction = "STO 6"
+keys = ["sto", "digit_6"]
+
+[[mappings]]
+instruction = "RCL 6"
+keys = ["rcl", "digit_6"]
+
+[[mappings]]
+instruction = "7"
+keys = ["digit_7"]
+
+[[mappings]]
+instruction = "STO 7"
+keys = ["sto", "digit_7"]
+
+[[mappings]]
+instruction = "RCL 7"
+keys = ["rcl", "digit_7"]
+
+[[mappings]]
+instruction = "8"
+keys = ["digit_8"]
+
+[[mappings]]
+instruction = "STO 8"
+keys = ["sto", "digit_8"]
+
+[[mappings]]
+instruction = "RCL 8"
+keys = ["rcl", "digit_8"]
+
+[[mappings]]
+instruction = "9"
+keys = ["digit_9"]
+
+[[mappings]]
+instruction = "STO 9"
+keys = ["sto", "digit_9"]
+
+[[mappings]]
+instruction = "RCL 9"
+keys = ["rcl", "digit_9"]
+
+[[mappings]]
+instruction = "STO .0"
+keys = ["sto", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "RCL .0"
+keys = ["rcl", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "STO .1"
+keys = ["sto", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "RCL .1"
+keys = ["rcl", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "STO .2"
+keys = ["sto", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "RCL .2"
+keys = ["rcl", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "STO .3"
+keys = ["sto", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "RCL .3"
+keys = ["rcl", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "STO .4"
+keys = ["sto", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "RCL .4"
+keys = ["rcl", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "STO .5"
+keys = ["sto", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "RCL .5"
+keys = ["rcl", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "STO .6"
+keys = ["sto", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "RCL .6"
+keys = ["rcl", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "STO .7"
+keys = ["sto", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "RCL .7"
+keys = ["rcl", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "STO .8"
+keys = ["sto", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "RCL .8"
+keys = ["rcl", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "STO .9"
+keys = ["sto", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "RCL .9"
+keys = ["rcl", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "FIX 0"
+keys = ["shift_f", "digit_7", "digit_0"]
+
+[[mappings]]
+instruction = "SCI 0"
+keys = ["shift_f", "digit_8", "digit_0"]
+
+[[mappings]]
+instruction = "ENG 0"
+keys = ["shift_f", "digit_9", "digit_0"]
+
+[[mappings]]
+instruction = "FIX 1"
+keys = ["shift_f", "digit_7", "digit_1"]
+
+[[mappings]]
+instruction = "SCI 1"
+keys = ["shift_f", "digit_8", "digit_1"]
+
+[[mappings]]
+instruction = "ENG 1"
+keys = ["shift_f", "digit_9", "digit_1"]
+
+[[mappings]]
+instruction = "FIX 2"
+keys = ["shift_f", "digit_7", "digit_2"]
+
+[[mappings]]
+instruction = "SCI 2"
+keys = ["shift_f", "digit_8", "digit_2"]
+
+[[mappings]]
+instruction = "ENG 2"
+keys = ["shift_f", "digit_9", "digit_2"]
+
+[[mappings]]
+instruction = "FIX 3"
+keys = ["shift_f", "digit_7", "digit_3"]
+
+[[mappings]]
+instruction = "SCI 3"
+keys = ["shift_f", "digit_8", "digit_3"]
+
+[[mappings]]
+instruction = "ENG 3"
+keys = ["shift_f", "digit_9", "digit_3"]
+
+[[mappings]]
+instruction = "FIX 4"
+keys = ["shift_f", "digit_7", "digit_4"]
+
+[[mappings]]
+instruction = "SCI 4"
+keys = ["shift_f", "digit_8", "digit_4"]
+
+[[mappings]]
+instruction = "ENG 4"
+keys = ["shift_f", "digit_9", "digit_4"]
+
+[[mappings]]
+instruction = "FIX 5"
+keys = ["shift_f", "digit_7", "digit_5"]
+
+[[mappings]]
+instruction = "SCI 5"
+keys = ["shift_f", "digit_8", "digit_5"]
+
+[[mappings]]
+instruction = "ENG 5"
+keys = ["shift_f", "digit_9", "digit_5"]
+
+[[mappings]]
+instruction = "FIX 6"
+keys = ["shift_f", "digit_7", "digit_6"]
+
+[[mappings]]
+instruction = "SCI 6"
+keys = ["shift_f", "digit_8", "digit_6"]
+
+[[mappings]]
+instruction = "ENG 6"
+keys = ["shift_f", "digit_9", "digit_6"]
+
+[[mappings]]
+instruction = "FIX 7"
+keys = ["shift_f", "digit_7", "digit_7"]
+
+[[mappings]]
+instruction = "SCI 7"
+keys = ["shift_f", "digit_8", "digit_7"]
+
+[[mappings]]
+instruction = "ENG 7"
+keys = ["shift_f", "digit_9", "digit_7"]
+
+[[mappings]]
+instruction = "FIX 8"
+keys = ["shift_f", "digit_7", "digit_8"]
+
+[[mappings]]
+instruction = "SCI 8"
+keys = ["shift_f", "digit_8", "digit_8"]
+
+[[mappings]]
+instruction = "ENG 8"
+keys = ["shift_f", "digit_9", "digit_8"]
+
+[[mappings]]
+instruction = "FIX 9"
+keys = ["shift_f", "digit_7", "digit_9"]
+
+[[mappings]]
+instruction = "SCI 9"
+keys = ["shift_f", "digit_8", "digit_9"]
+
+[[mappings]]
+instruction = "ENG 9"
+keys = ["shift_f", "digit_9", "digit_9"]
+
+[[mappings]]
+instruction = "TNE X, 0"
+keys = ["shift_g", "subtract", "digit_0"]
+
+[[mappings]]
+instruction = "TGT X, 0"
+keys = ["shift_g", "subtract", "digit_1"]
+
+[[mappings]]
+instruction = "TLT X, 0"
+keys = ["shift_g", "subtract", "digit_2"]
+
+[[mappings]]
+instruction = "TGE X, 0"
+keys = ["shift_g", "subtract", "digit_3"]
+
+[[mappings]]
+instruction = "TLE X, 0"
+keys = ["shift_g", "subtract", "digit_4"]
+
+[[mappings]]
+instruction = "TEQ X, Y"
+keys = ["shift_g", "subtract", "digit_5"]
+
+[[mappings]]
+instruction = "TNE X, Y"
+keys = ["shift_g", "subtract", "digit_6"]
+
+[[mappings]]
+instruction = "TGT X, Y"
+keys = ["shift_g", "subtract", "digit_7"]
+
+[[mappings]]
+instruction = "TLT X, Y"
+keys = ["shift_g", "subtract", "digit_8"]
+
+[[mappings]]
+instruction = "TGE X, Y"
+keys = ["shift_g", "subtract", "digit_9"]
+
+[[mappings]]
+instruction = "TEQ X, 0"
+keys = ["shift_g", "multiply"]
+
+[[mappings]]
+instruction = "TLE X, Y"
+keys = ["shift_g", "divide"]
+
+[[mappings]]
+instruction = "RTN"
+keys = ["shift_g", "gsb"]
+
+[[mappings]]
+instruction = "BSP"
+keys = ["backspace"]
+
+[[mappings]]
+instruction = "RDN"
+keys = ["roll_down"]
+
+[[mappings]]
+instruction = "XCHXY"
+keys = ["exchange_xy"]
+
+[[mappings]]
+instruction = "SIGADD"
+keys = ["sigma_add"]
+
+[[mappings]]
+instruction = "EXP"
+keys = ["exp"]
+
+[[mappings]]
+instruction = "EXP10"
+keys = ["exp10"]
+
+[[mappings]]
+instruction = "POW"
+keys = ["power"]
+
+[[mappings]]
+instruction = "SIN"
+keys = ["sin"]
+
+[[mappings]]
+instruction = "COS"
+keys = ["cos"]
+
+[[mappings]]
+instruction = "TAN"
+keys = ["tan"]
+
+[[mappings]]
+instruction = "RS"
+keys = ["run_stop"]
+
+[[mappings]]
+instruction = "CLX"
+keys = ["shift_g", "backspace"]
+
+[[mappings]]
+instruction = "RUP"
+keys = ["shift_g", "roll_down"]
+
+[[mappings]]
+instruction = "LSTX"
+keys = ["shift_g", "enter"]
+
+[[mappings]]
+instruction = "SIGSUB"
+keys = ["shift_g", "sigma_add"]
+
+[[mappings]]
+instruction = "MEAN"
+keys = ["shift_g", "digit_0"]
+
+[[mappings]]
+instruction = "SDEV"
+keys = ["shift_g", "decimal_point"]
+
+[[mappings]]
+instruction = "ABS"
+keys = ["shift_g", "chs"]
+
+[[mappings]]
+instruction = "INT"
+keys = ["shift_g", "sto"]
+
+[[mappings]]
+instruction = "PI"
+keys = ["shift_g", "eex"]
+
+[[mappings]]
+instruction = "RND"
+keys = ["shift_g", "exchange_xy"]
+
+[[mappings]]
+instruction = "LN"
+keys = ["shift_g", "exp"]
+
+[[mappings]]
+instruction = "LOG10"
+keys = ["shift_g", "exp10"]
+
+[[mappings]]
+instruction = "DEG"
+keys = ["shift_g", "digit_7"]
+
+[[mappings]]
+instruction = "RAD"
+keys = ["shift_g", "digit_8"]
+
+[[mappings]]
+instruction = "GRD"
+keys = ["shift_g", "digit_9"]
+
+[[mappings]]
+instruction = "ASIN"
+keys = ["shift_g", "sin"]
+
+[[mappings]]
+instruction = "ACOS"
+keys = ["shift_g", "cos"]
+
+[[mappings]]
+instruction = "ATAN"
+keys = ["shift_g", "tan"]
+
+[[mappings]]
+instruction = "TOHRS"
+keys = ["shift_g", "digit_2"]
+
+[[mappings]]
+instruction = "TODEG"
+keys = ["shift_g", "digit_3"]
+
+[[mappings]]
+instruction = "TOPOL"
+keys = ["shift_g", "digit_1"]
+
+[[mappings]]
+instruction = "COMB"
+keys = ["shift_g", "add"]
+
+[[mappings]]
+instruction = "PCT"
+keys = ["shift_g", "power"]
+
+[[mappings]]
+instruction = "PCHG"
+keys = ["shift_g", "reciprocal"]
+
+[[mappings]]
+instruction = "FRAC"
+keys = ["shift_f", "sto"]
+
+[[mappings]]
+instruction = "TORECT"
+keys = ["shift_f", "digit_1"]
+
+[[mappings]]
+instruction = "TOHMS"
+keys = ["shift_f", "digit_2"]
+
+[[mappings]]
+instruction = "TORAD"
+keys = ["shift_f", "digit_3"]
+
+[[mappings]]
+instruction = "FACT"
+keys = ["shift_f", "digit_0"]
+
+[[mappings]]
+instruction = "PERM"
+keys = ["shift_f", "add"]
+
+[[mappings]]
+instruction = "RAND"
+keys = ["shift_f", "enter"]
+
+[[mappings]]
+instruction = "XCHRI"
+keys = ["shift_f", "subtract"]
+
+[[mappings]]
+instruction = "CMPLX"
+keys = ["shift_f", "cos"]
+
+[[mappings]]
+instruction = "LREG"
+keys = ["shift_f", "sigma_add"]
+
+[[mappings]]
+instruction = "LEST"
+keys = ["shift_f", "decimal_point"]
+
+[[mappings]]
+instruction = "PSE"
+keys = ["shift_f", "run_stop"]
+
+[[mappings]]
+instruction = "CLREG"
+keys = ["shift_f", "exchange_xy"]
+
+[[mappings]]
+instruction = "CLSIG"
+keys = ["shift_f", "gsb"]
+
+[[mappings]]
+instruction = "SINH"
+keys = ["shift_f", "gto", "sin"]
+
+[[mappings]]
+instruction = "COSH"
+keys = ["shift_f", "gto", "cos"]
+
+[[mappings]]
+instruction = "TANH"
+keys = ["shift_f", "gto", "tan"]
+
+[[mappings]]
+instruction = "ASINH"
+keys = ["shift_g", "gto", "sin"]
+
+[[mappings]]
+instruction = "ACOSH"
+keys = ["shift_g", "gto", "cos"]
+
+[[mappings]]
+instruction = "ATANH"
+keys = ["shift_g", "gto", "tan"]
+
+[[mappings]]
+instruction = "LBL 0"
+keys = ["shift_f", "sst", "digit_0"]
+
+[[mappings]]
+instruction = "GTO 0"
+keys = ["gto", "digit_0"]
+
+[[mappings]]
+instruction = "GSB 0"
+keys = ["gsb", "digit_0"]
+
+[[mappings]]
+instruction = "SF 0"
+keys = ["shift_g", "digit_4", "digit_0"]
+
+[[mappings]]
+instruction = "CF 0"
+keys = ["shift_g", "digit_5", "digit_0"]
+
+[[mappings]]
+instruction = "TF 0"
+keys = ["shift_g", "digit_6", "digit_0"]
+
+[[mappings]]
+instruction = "XCHG 0"
+keys = ["shift_f", "digit_4", "digit_0"]
+
+[[mappings]]
+instruction = "DSE 0"
+keys = ["shift_f", "digit_5", "digit_0"]
+
+[[mappings]]
+instruction = "ISG 0"
+keys = ["shift_f", "digit_6", "digit_0"]
+
+[[mappings]]
+instruction = "STO + 0"
+keys = ["sto", "add", "digit_0"]
+
+[[mappings]]
+instruction = "RCL + 0"
+keys = ["rcl", "add", "digit_0"]
+
+[[mappings]]
+instruction = "STO - 0"
+keys = ["sto", "subtract", "digit_0"]
+
+[[mappings]]
+instruction = "RCL - 0"
+keys = ["rcl", "subtract", "digit_0"]
+
+[[mappings]]
+instruction = "STO * 0"
+keys = ["sto", "multiply", "digit_0"]
+
+[[mappings]]
+instruction = "RCL * 0"
+keys = ["rcl", "multiply", "digit_0"]
+
+[[mappings]]
+instruction = "STO / 0"
+keys = ["sto", "divide", "digit_0"]
+
+[[mappings]]
+instruction = "RCL / 0"
+keys = ["rcl", "divide", "digit_0"]
+
+[[mappings]]
+instruction = "LBL 1"
+keys = ["shift_f", "sst", "digit_1"]
+
+[[mappings]]
+instruction = "GTO 1"
+keys = ["gto", "digit_1"]
+
+[[mappings]]
+instruction = "GSB 1"
+keys = ["gsb", "digit_1"]
+
+[[mappings]]
+instruction = "SF 1"
+keys = ["shift_g", "digit_4", "digit_1"]
+
+[[mappings]]
+instruction = "CF 1"
+keys = ["shift_g", "digit_5", "digit_1"]
+
+[[mappings]]
+instruction = "TF 1"
+keys = ["shift_g", "digit_6", "digit_1"]
+
+[[mappings]]
+instruction = "XCHG 1"
+keys = ["shift_f", "digit_4", "digit_1"]
+
+[[mappings]]
+instruction = "DSE 1"
+keys = ["shift_f", "digit_5", "digit_1"]
+
+[[mappings]]
+instruction = "ISG 1"
+keys = ["shift_f", "digit_6", "digit_1"]
+
+[[mappings]]
+instruction = "STO + 1"
+keys = ["sto", "add", "digit_1"]
+
+[[mappings]]
+instruction = "RCL + 1"
+keys = ["rcl", "add", "digit_1"]
+
+[[mappings]]
+instruction = "STO - 1"
+keys = ["sto", "subtract", "digit_1"]
+
+[[mappings]]
+instruction = "RCL - 1"
+keys = ["rcl", "subtract", "digit_1"]
+
+[[mappings]]
+instruction = "STO * 1"
+keys = ["sto", "multiply", "digit_1"]
+
+[[mappings]]
+instruction = "RCL * 1"
+keys = ["rcl", "multiply", "digit_1"]
+
+[[mappings]]
+instruction = "STO / 1"
+keys = ["sto", "divide", "digit_1"]
+
+[[mappings]]
+instruction = "RCL / 1"
+keys = ["rcl", "divide", "digit_1"]
+
+[[mappings]]
+instruction = "LBL 2"
+keys = ["shift_f", "sst", "digit_2"]
+
+[[mappings]]
+instruction = "GTO 2"
+keys = ["gto", "digit_2"]
+
+[[mappings]]
+instruction = "GSB 2"
+keys = ["gsb", "digit_2"]
+
+[[mappings]]
+instruction = "SF 2"
+keys = ["shift_g", "digit_4", "digit_2"]
+
+[[mappings]]
+instruction = "CF 2"
+keys = ["shift_g", "digit_5", "digit_2"]
+
+[[mappings]]
+instruction = "TF 2"
+keys = ["shift_g", "digit_6", "digit_2"]
+
+[[mappings]]
+instruction = "XCHG 2"
+keys = ["shift_f", "digit_4", "digit_2"]
+
+[[mappings]]
+instruction = "DSE 2"
+keys = ["shift_f", "digit_5", "digit_2"]
+
+[[mappings]]
+instruction = "ISG 2"
+keys = ["shift_f", "digit_6", "digit_2"]
+
+[[mappings]]
+instruction = "STO + 2"
+keys = ["sto", "add", "digit_2"]
+
+[[mappings]]
+instruction = "RCL + 2"
+keys = ["rcl", "add", "digit_2"]
+
+[[mappings]]
+instruction = "STO - 2"
+keys = ["sto", "subtract", "digit_2"]
+
+[[mappings]]
+instruction = "RCL - 2"
+keys = ["rcl", "subtract", "digit_2"]
+
+[[mappings]]
+instruction = "STO * 2"
+keys = ["sto", "multiply", "digit_2"]
+
+[[mappings]]
+instruction = "RCL * 2"
+keys = ["rcl", "multiply", "digit_2"]
+
+[[mappings]]
+instruction = "STO / 2"
+keys = ["sto", "divide", "digit_2"]
+
+[[mappings]]
+instruction = "RCL / 2"
+keys = ["rcl", "divide", "digit_2"]
+
+[[mappings]]
+instruction = "LBL 3"
+keys = ["shift_f", "sst", "digit_3"]
+
+[[mappings]]
+instruction = "GTO 3"
+keys = ["gto", "digit_3"]
+
+[[mappings]]
+instruction = "GSB 3"
+keys = ["gsb", "digit_3"]
+
+[[mappings]]
+instruction = "SF 3"
+keys = ["shift_g", "digit_4", "digit_3"]
+
+[[mappings]]
+instruction = "CF 3"
+keys = ["shift_g", "digit_5", "digit_3"]
+
+[[mappings]]
+instruction = "TF 3"
+keys = ["shift_g", "digit_6", "digit_3"]
+
+[[mappings]]
+instruction = "XCHG 3"
+keys = ["shift_f", "digit_4", "digit_3"]
+
+[[mappings]]
+instruction = "DSE 3"
+keys = ["shift_f", "digit_5", "digit_3"]
+
+[[mappings]]
+instruction = "ISG 3"
+keys = ["shift_f", "digit_6", "digit_3"]
+
+[[mappings]]
+instruction = "STO + 3"
+keys = ["sto", "add", "digit_3"]
+
+[[mappings]]
+instruction = "RCL + 3"
+keys = ["rcl", "add", "digit_3"]
+
+[[mappings]]
+instruction = "STO - 3"
+keys = ["sto", "subtract", "digit_3"]
+
+[[mappings]]
+instruction = "RCL - 3"
+keys = ["rcl", "subtract", "digit_3"]
+
+[[mappings]]
+instruction = "STO * 3"
+keys = ["sto", "multiply", "digit_3"]
+
+[[mappings]]
+instruction = "RCL * 3"
+keys = ["rcl", "multiply", "digit_3"]
+
+[[mappings]]
+instruction = "STO / 3"
+keys = ["sto", "divide", "digit_3"]
+
+[[mappings]]
+instruction = "RCL / 3"
+keys = ["rcl", "divide", "digit_3"]
+
+[[mappings]]
+instruction = "LBL 4"
+keys = ["shift_f", "sst", "digit_4"]
+
+[[mappings]]
+instruction = "GTO 4"
+keys = ["gto", "digit_4"]
+
+[[mappings]]
+instruction = "GSB 4"
+keys = ["gsb", "digit_4"]
+
+[[mappings]]
+instruction = "SF 4"
+keys = ["shift_g", "digit_4", "digit_4"]
+
+[[mappings]]
+instruction = "CF 4"
+keys = ["shift_g", "digit_5", "digit_4"]
+
+[[mappings]]
+instruction = "TF 4"
+keys = ["shift_g", "digit_6", "digit_4"]
+
+[[mappings]]
+instruction = "XCHG 4"
+keys = ["shift_f", "digit_4", "digit_4"]
+
+[[mappings]]
+instruction = "DSE 4"
+keys = ["shift_f", "digit_5", "digit_4"]
+
+[[mappings]]
+instruction = "ISG 4"
+keys = ["shift_f", "digit_6", "digit_4"]
+
+[[mappings]]
+instruction = "STO + 4"
+keys = ["sto", "add", "digit_4"]
+
+[[mappings]]
+instruction = "RCL + 4"
+keys = ["rcl", "add", "digit_4"]
+
+[[mappings]]
+instruction = "STO - 4"
+keys = ["sto", "subtract", "digit_4"]
+
+[[mappings]]
+instruction = "RCL - 4"
+keys = ["rcl", "subtract", "digit_4"]
+
+[[mappings]]
+instruction = "STO * 4"
+keys = ["sto", "multiply", "digit_4"]
+
+[[mappings]]
+instruction = "RCL * 4"
+keys = ["rcl", "multiply", "digit_4"]
+
+[[mappings]]
+instruction = "STO / 4"
+keys = ["sto", "divide", "digit_4"]
+
+[[mappings]]
+instruction = "RCL / 4"
+keys = ["rcl", "divide", "digit_4"]
+
+[[mappings]]
+instruction = "LBL 5"
+keys = ["shift_f", "sst", "digit_5"]
+
+[[mappings]]
+instruction = "GTO 5"
+keys = ["gto", "digit_5"]
+
+[[mappings]]
+instruction = "GSB 5"
+keys = ["gsb", "digit_5"]
+
+[[mappings]]
+instruction = "SF 5"
+keys = ["shift_g", "digit_4", "digit_5"]
+
+[[mappings]]
+instruction = "CF 5"
+keys = ["shift_g", "digit_5", "digit_5"]
+
+[[mappings]]
+instruction = "TF 5"
+keys = ["shift_g", "digit_6", "digit_5"]
+
+[[mappings]]
+instruction = "XCHG 5"
+keys = ["shift_f", "digit_4", "digit_5"]
+
+[[mappings]]
+instruction = "DSE 5"
+keys = ["shift_f", "digit_5", "digit_5"]
+
+[[mappings]]
+instruction = "ISG 5"
+keys = ["shift_f", "digit_6", "digit_5"]
+
+[[mappings]]
+instruction = "STO + 5"
+keys = ["sto", "add", "digit_5"]
+
+[[mappings]]
+instruction = "RCL + 5"
+keys = ["rcl", "add", "digit_5"]
+
+[[mappings]]
+instruction = "STO - 5"
+keys = ["sto", "subtract", "digit_5"]
+
+[[mappings]]
+instruction = "RCL - 5"
+keys = ["rcl", "subtract", "digit_5"]
+
+[[mappings]]
+instruction = "STO * 5"
+keys = ["sto", "multiply", "digit_5"]
+
+[[mappings]]
+instruction = "RCL * 5"
+keys = ["rcl", "multiply", "digit_5"]
+
+[[mappings]]
+instruction = "STO / 5"
+keys = ["sto", "divide", "digit_5"]
+
+[[mappings]]
+instruction = "RCL / 5"
+keys = ["rcl", "divide", "digit_5"]
+
+[[mappings]]
+instruction = "LBL 6"
+keys = ["shift_f", "sst", "digit_6"]
+
+[[mappings]]
+instruction = "GTO 6"
+keys = ["gto", "digit_6"]
+
+[[mappings]]
+instruction = "GSB 6"
+keys = ["gsb", "digit_6"]
+
+[[mappings]]
+instruction = "SF 6"
+keys = ["shift_g", "digit_4", "digit_6"]
+
+[[mappings]]
+instruction = "CF 6"
+keys = ["shift_g", "digit_5", "digit_6"]
+
+[[mappings]]
+instruction = "TF 6"
+keys = ["shift_g", "digit_6", "digit_6"]
+
+[[mappings]]
+instruction = "XCHG 6"
+keys = ["shift_f", "digit_4", "digit_6"]
+
+[[mappings]]
+instruction = "DSE 6"
+keys = ["shift_f", "digit_5", "digit_6"]
+
+[[mappings]]
+instruction = "ISG 6"
+keys = ["shift_f", "digit_6", "digit_6"]
+
+[[mappings]]
+instruction = "STO + 6"
+keys = ["sto", "add", "digit_6"]
+
+[[mappings]]
+instruction = "RCL + 6"
+keys = ["rcl", "add", "digit_6"]
+
+[[mappings]]
+instruction = "STO - 6"
+keys = ["sto", "subtract", "digit_6"]
+
+[[mappings]]
+instruction = "RCL - 6"
+keys = ["rcl", "subtract", "digit_6"]
+
+[[mappings]]
+instruction = "STO * 6"
+keys = ["sto", "multiply", "digit_6"]
+
+[[mappings]]
+instruction = "RCL * 6"
+keys = ["rcl", "multiply", "digit_6"]
+
+[[mappings]]
+instruction = "STO / 6"
+keys = ["sto", "divide", "digit_6"]
+
+[[mappings]]
+instruction = "RCL / 6"
+keys = ["rcl", "divide", "digit_6"]
+
+[[mappings]]
+instruction = "LBL 7"
+keys = ["shift_f", "sst", "digit_7"]
+
+[[mappings]]
+instruction = "GTO 7"
+keys = ["gto", "digit_7"]
+
+[[mappings]]
+instruction = "GSB 7"
+keys = ["gsb", "digit_7"]
+
+[[mappings]]
+instruction = "SF 7"
+keys = ["shift_g", "digit_4", "digit_7"]
+
+[[mappings]]
+instruction = "CF 7"
+keys = ["shift_g", "digit_5", "digit_7"]
+
+[[mappings]]
+instruction = "TF 7"
+keys = ["shift_g", "digit_6", "digit_7"]
+
+[[mappings]]
+instruction = "XCHG 7"
+keys = ["shift_f", "digit_4", "digit_7"]
+
+[[mappings]]
+instruction = "DSE 7"
+keys = ["shift_f", "digit_5", "digit_7"]
+
+[[mappings]]
+instruction = "ISG 7"
+keys = ["shift_f", "digit_6", "digit_7"]
+
+[[mappings]]
+instruction = "STO + 7"
+keys = ["sto", "add", "digit_7"]
+
+[[mappings]]
+instruction = "RCL + 7"
+keys = ["rcl", "add", "digit_7"]
+
+[[mappings]]
+instruction = "STO - 7"
+keys = ["sto", "subtract", "digit_7"]
+
+[[mappings]]
+instruction = "RCL - 7"
+keys = ["rcl", "subtract", "digit_7"]
+
+[[mappings]]
+instruction = "STO * 7"
+keys = ["sto", "multiply", "digit_7"]
+
+[[mappings]]
+instruction = "RCL * 7"
+keys = ["rcl", "multiply", "digit_7"]
+
+[[mappings]]
+instruction = "STO / 7"
+keys = ["sto", "divide", "digit_7"]
+
+[[mappings]]
+instruction = "RCL / 7"
+keys = ["rcl", "divide", "digit_7"]
+
+[[mappings]]
+instruction = "LBL 8"
+keys = ["shift_f", "sst", "digit_8"]
+
+[[mappings]]
+instruction = "GTO 8"
+keys = ["gto", "digit_8"]
+
+[[mappings]]
+instruction = "GSB 8"
+keys = ["gsb", "digit_8"]
+
+[[mappings]]
+instruction = "SF 8"
+keys = ["shift_g", "digit_4", "digit_8"]
+
+[[mappings]]
+instruction = "CF 8"
+keys = ["shift_g", "digit_5", "digit_8"]
+
+[[mappings]]
+instruction = "TF 8"
+keys = ["shift_g", "digit_6", "digit_8"]
+
+[[mappings]]
+instruction = "XCHG 8"
+keys = ["shift_f", "digit_4", "digit_8"]
+
+[[mappings]]
+instruction = "DSE 8"
+keys = ["shift_f", "digit_5", "digit_8"]
+
+[[mappings]]
+instruction = "ISG 8"
+keys = ["shift_f", "digit_6", "digit_8"]
+
+[[mappings]]
+instruction = "STO + 8"
+keys = ["sto", "add", "digit_8"]
+
+[[mappings]]
+instruction = "RCL + 8"
+keys = ["rcl", "add", "digit_8"]
+
+[[mappings]]
+instruction = "STO - 8"
+keys = ["sto", "subtract", "digit_8"]
+
+[[mappings]]
+instruction = "RCL - 8"
+keys = ["rcl", "subtract", "digit_8"]
+
+[[mappings]]
+instruction = "STO * 8"
+keys = ["sto", "multiply", "digit_8"]
+
+[[mappings]]
+instruction = "RCL * 8"
+keys = ["rcl", "multiply", "digit_8"]
+
+[[mappings]]
+instruction = "STO / 8"
+keys = ["sto", "divide", "digit_8"]
+
+[[mappings]]
+instruction = "RCL / 8"
+keys = ["rcl", "divide", "digit_8"]
+
+[[mappings]]
+instruction = "LBL 9"
+keys = ["shift_f", "sst", "digit_9"]
+
+[[mappings]]
+instruction = "GTO 9"
+keys = ["gto", "digit_9"]
+
+[[mappings]]
+instruction = "GSB 9"
+keys = ["gsb", "digit_9"]
+
+[[mappings]]
+instruction = "SF 9"
+keys = ["shift_g", "digit_4", "digit_9"]
+
+[[mappings]]
+instruction = "CF 9"
+keys = ["shift_g", "digit_5", "digit_9"]
+
+[[mappings]]
+instruction = "TF 9"
+keys = ["shift_g", "digit_6", "digit_9"]
+
+[[mappings]]
+instruction = "XCHG 9"
+keys = ["shift_f", "digit_4", "digit_9"]
+
+[[mappings]]
+instruction = "DSE 9"
+keys = ["shift_f", "digit_5", "digit_9"]
+
+[[mappings]]
+instruction = "ISG 9"
+keys = ["shift_f", "digit_6", "digit_9"]
+
+[[mappings]]
+instruction = "STO + 9"
+keys = ["sto", "add", "digit_9"]
+
+[[mappings]]
+instruction = "RCL + 9"
+keys = ["rcl", "add", "digit_9"]
+
+[[mappings]]
+instruction = "STO - 9"
+keys = ["sto", "subtract", "digit_9"]
+
+[[mappings]]
+instruction = "RCL - 9"
+keys = ["rcl", "subtract", "digit_9"]
+
+[[mappings]]
+instruction = "STO * 9"
+keys = ["sto", "multiply", "digit_9"]
+
+[[mappings]]
+instruction = "RCL * 9"
+keys = ["rcl", "multiply", "digit_9"]
+
+[[mappings]]
+instruction = "STO / 9"
+keys = ["sto", "divide", "digit_9"]
+
+[[mappings]]
+instruction = "RCL / 9"
+keys = ["rcl", "divide", "digit_9"]
+
+# Provisional operand-dependent sequences; historical verification pending.
+
+[[mappings]]
+instruction = "STO I"
+keys = ["sto", "tan"]
+
+[[mappings]]
+instruction = "STO (I)"
+keys = ["sto", "cos"]
+
+[[mappings]]
+instruction = "RCL I"
+keys = ["rcl", "tan"]
+
+[[mappings]]
+instruction = "RCL (I)"
+keys = ["rcl", "cos"]
+
+[[mappings]]
+instruction = "STO + .0"
+keys = ["sto", "add", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "STO + .1"
+keys = ["sto", "add", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "STO + .2"
+keys = ["sto", "add", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "STO + .3"
+keys = ["sto", "add", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "STO + .4"
+keys = ["sto", "add", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "STO + .5"
+keys = ["sto", "add", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "STO + .6"
+keys = ["sto", "add", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "STO + .7"
+keys = ["sto", "add", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "STO + .8"
+keys = ["sto", "add", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "STO + .9"
+keys = ["sto", "add", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "STO + I"
+keys = ["sto", "add", "tan"]
+
+[[mappings]]
+instruction = "STO + (I)"
+keys = ["sto", "add", "cos"]
+
+[[mappings]]
+instruction = "STO - .0"
+keys = ["sto", "subtract", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "STO - .1"
+keys = ["sto", "subtract", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "STO - .2"
+keys = ["sto", "subtract", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "STO - .3"
+keys = ["sto", "subtract", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "STO - .4"
+keys = ["sto", "subtract", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "STO - .5"
+keys = ["sto", "subtract", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "STO - .6"
+keys = ["sto", "subtract", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "STO - .7"
+keys = ["sto", "subtract", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "STO - .8"
+keys = ["sto", "subtract", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "STO - .9"
+keys = ["sto", "subtract", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "STO - I"
+keys = ["sto", "subtract", "tan"]
+
+[[mappings]]
+instruction = "STO - (I)"
+keys = ["sto", "subtract", "cos"]
+
+[[mappings]]
+instruction = "STO * .0"
+keys = ["sto", "multiply", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "STO * .1"
+keys = ["sto", "multiply", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "STO * .2"
+keys = ["sto", "multiply", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "STO * .3"
+keys = ["sto", "multiply", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "STO * .4"
+keys = ["sto", "multiply", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "STO * .5"
+keys = ["sto", "multiply", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "STO * .6"
+keys = ["sto", "multiply", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "STO * .7"
+keys = ["sto", "multiply", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "STO * .8"
+keys = ["sto", "multiply", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "STO * .9"
+keys = ["sto", "multiply", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "STO * I"
+keys = ["sto", "multiply", "tan"]
+
+[[mappings]]
+instruction = "STO * (I)"
+keys = ["sto", "multiply", "cos"]
+
+[[mappings]]
+instruction = "STO / .0"
+keys = ["sto", "divide", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "STO / .1"
+keys = ["sto", "divide", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "STO / .2"
+keys = ["sto", "divide", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "STO / .3"
+keys = ["sto", "divide", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "STO / .4"
+keys = ["sto", "divide", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "STO / .5"
+keys = ["sto", "divide", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "STO / .6"
+keys = ["sto", "divide", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "STO / .7"
+keys = ["sto", "divide", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "STO / .8"
+keys = ["sto", "divide", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "STO / .9"
+keys = ["sto", "divide", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "STO / I"
+keys = ["sto", "divide", "tan"]
+
+[[mappings]]
+instruction = "STO / (I)"
+keys = ["sto", "divide", "cos"]
+
+[[mappings]]
+instruction = "RCL + .0"
+keys = ["rcl", "add", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "RCL + .1"
+keys = ["rcl", "add", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "RCL + .2"
+keys = ["rcl", "add", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "RCL + .3"
+keys = ["rcl", "add", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "RCL + .4"
+keys = ["rcl", "add", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "RCL + .5"
+keys = ["rcl", "add", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "RCL + .6"
+keys = ["rcl", "add", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "RCL + .7"
+keys = ["rcl", "add", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "RCL + .8"
+keys = ["rcl", "add", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "RCL + .9"
+keys = ["rcl", "add", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "RCL + I"
+keys = ["rcl", "add", "tan"]
+
+[[mappings]]
+instruction = "RCL + (I)"
+keys = ["rcl", "add", "cos"]
+
+[[mappings]]
+instruction = "RCL - .0"
+keys = ["rcl", "subtract", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "RCL - .1"
+keys = ["rcl", "subtract", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "RCL - .2"
+keys = ["rcl", "subtract", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "RCL - .3"
+keys = ["rcl", "subtract", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "RCL - .4"
+keys = ["rcl", "subtract", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "RCL - .5"
+keys = ["rcl", "subtract", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "RCL - .6"
+keys = ["rcl", "subtract", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "RCL - .7"
+keys = ["rcl", "subtract", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "RCL - .8"
+keys = ["rcl", "subtract", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "RCL - .9"
+keys = ["rcl", "subtract", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "RCL - I"
+keys = ["rcl", "subtract", "tan"]
+
+[[mappings]]
+instruction = "RCL - (I)"
+keys = ["rcl", "subtract", "cos"]
+
+[[mappings]]
+instruction = "RCL * .0"
+keys = ["rcl", "multiply", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "RCL * .1"
+keys = ["rcl", "multiply", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "RCL * .2"
+keys = ["rcl", "multiply", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "RCL * .3"
+keys = ["rcl", "multiply", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "RCL * .4"
+keys = ["rcl", "multiply", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "RCL * .5"
+keys = ["rcl", "multiply", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "RCL * .6"
+keys = ["rcl", "multiply", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "RCL * .7"
+keys = ["rcl", "multiply", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "RCL * .8"
+keys = ["rcl", "multiply", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "RCL * .9"
+keys = ["rcl", "multiply", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "RCL * I"
+keys = ["rcl", "multiply", "tan"]
+
+[[mappings]]
+instruction = "RCL * (I)"
+keys = ["rcl", "multiply", "cos"]
+
+[[mappings]]
+instruction = "RCL / .0"
+keys = ["rcl", "divide", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "RCL / .1"
+keys = ["rcl", "divide", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "RCL / .2"
+keys = ["rcl", "divide", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "RCL / .3"
+keys = ["rcl", "divide", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "RCL / .4"
+keys = ["rcl", "divide", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "RCL / .5"
+keys = ["rcl", "divide", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "RCL / .6"
+keys = ["rcl", "divide", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "RCL / .7"
+keys = ["rcl", "divide", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "RCL / .8"
+keys = ["rcl", "divide", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "RCL / .9"
+keys = ["rcl", "divide", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "RCL / I"
+keys = ["rcl", "divide", "tan"]
+
+[[mappings]]
+instruction = "RCL / (I)"
+keys = ["rcl", "divide", "cos"]
+
+[[mappings]]
+instruction = "XCHG .0"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "XCHG .1"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "XCHG .2"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "XCHG .3"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "XCHG .4"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "XCHG .5"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "XCHG .6"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "XCHG .7"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "XCHG .8"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "XCHG .9"
+keys = ["shift_f", "digit_4", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "XCHG I"
+keys = ["shift_f", "digit_4", "tan"]
+
+[[mappings]]
+instruction = "XCHG (I)"
+keys = ["shift_f", "digit_4", "cos"]
+
+[[mappings]]
+instruction = "ISG .0"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "ISG .1"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "ISG .2"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "ISG .3"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "ISG .4"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "ISG .5"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "ISG .6"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "ISG .7"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "ISG .8"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "ISG .9"
+keys = ["shift_f", "digit_6", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "ISG I"
+keys = ["shift_f", "digit_6", "tan"]
+
+[[mappings]]
+instruction = "ISG (I)"
+keys = ["shift_f", "digit_6", "cos"]
+
+[[mappings]]
+instruction = "DSE .0"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "DSE .1"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "DSE .2"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "DSE .3"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "DSE .4"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "DSE .5"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "DSE .6"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "DSE .7"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "DSE .8"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "DSE .9"
+keys = ["shift_f", "digit_5", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "DSE I"
+keys = ["shift_f", "digit_5", "tan"]
+
+[[mappings]]
+instruction = "DSE (I)"
+keys = ["shift_f", "digit_5", "cos"]
+
+[[mappings]]
+instruction = "SF I"
+keys = ["shift_g", "digit_4", "tan"]
+
+[[mappings]]
+instruction = "CF I"
+keys = ["shift_g", "digit_5", "tan"]
+
+[[mappings]]
+instruction = "TF I"
+keys = ["shift_g", "digit_6", "tan"]
+
+[[mappings]]
+instruction = "LBL A"
+keys = ["shift_f", "sst", "sqrt"]
+
+[[mappings]]
+instruction = "LBL B"
+keys = ["shift_f", "sst", "exp"]
+
+[[mappings]]
+instruction = "LBL C"
+keys = ["shift_f", "sst", "exp10"]
+
+[[mappings]]
+instruction = "LBL D"
+keys = ["shift_f", "sst", "power"]
+
+[[mappings]]
+instruction = "LBL E"
+keys = ["shift_f", "sst", "reciprocal"]
+
+[[mappings]]
+instruction = "LBL .0"
+keys = ["shift_f", "sst", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "LBL .1"
+keys = ["shift_f", "sst", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "LBL .2"
+keys = ["shift_f", "sst", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "LBL .3"
+keys = ["shift_f", "sst", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "LBL .4"
+keys = ["shift_f", "sst", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "LBL .5"
+keys = ["shift_f", "sst", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "LBL .6"
+keys = ["shift_f", "sst", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "LBL .7"
+keys = ["shift_f", "sst", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "LBL .8"
+keys = ["shift_f", "sst", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "LBL .9"
+keys = ["shift_f", "sst", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "GTO A"
+keys = ["gto", "sqrt"]
+
+[[mappings]]
+instruction = "GTO B"
+keys = ["gto", "exp"]
+
+[[mappings]]
+instruction = "GTO C"
+keys = ["gto", "exp10"]
+
+[[mappings]]
+instruction = "GTO D"
+keys = ["gto", "power"]
+
+[[mappings]]
+instruction = "GTO E"
+keys = ["gto", "reciprocal"]
+
+[[mappings]]
+instruction = "GTO .0"
+keys = ["gto", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "GTO .1"
+keys = ["gto", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "GTO .2"
+keys = ["gto", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "GTO .3"
+keys = ["gto", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "GTO .4"
+keys = ["gto", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "GTO .5"
+keys = ["gto", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "GTO .6"
+keys = ["gto", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "GTO .7"
+keys = ["gto", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "GTO .8"
+keys = ["gto", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "GTO .9"
+keys = ["gto", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "GSB A"
+keys = ["gsb", "sqrt"]
+
+[[mappings]]
+instruction = "GSB B"
+keys = ["gsb", "exp"]
+
+[[mappings]]
+instruction = "GSB C"
+keys = ["gsb", "exp10"]
+
+[[mappings]]
+instruction = "GSB D"
+keys = ["gsb", "power"]
+
+[[mappings]]
+instruction = "GSB E"
+keys = ["gsb", "reciprocal"]
+
+[[mappings]]
+instruction = "GSB .0"
+keys = ["gsb", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "GSB .1"
+keys = ["gsb", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "GSB .2"
+keys = ["gsb", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "GSB .3"
+keys = ["gsb", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "GSB .4"
+keys = ["gsb", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "GSB .5"
+keys = ["gsb", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "GSB .6"
+keys = ["gsb", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "GSB .7"
+keys = ["gsb", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "GSB .8"
+keys = ["gsb", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "GSB .9"
+keys = ["gsb", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "GTO I"
+keys = ["gto", "tan"]
+
+[[mappings]]
+instruction = "GSB I"
+keys = ["gsb", "tan"]
+
+# Owner's Handbook, section 4, pp. 48-49 (random seed).
+# Appendix C: storage allocation via DIM (i).
+[[mappings]]
+instruction = "DIM"
+keys = ["shift_f", "sin", "cos"]
+
+[[mappings]]
+instruction = "STORND"
+keys = ["sto", "shift_f", "enter"]
+
+[[mappings]]
+instruction = "RCLRND"
+keys = ["rcl", "shift_f", "enter"]

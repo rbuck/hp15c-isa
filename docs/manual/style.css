@@ -1,0 +1,56 @@
+:root { color-scheme: light; --ink: #202b38; --muted: #586779; --line: #dce2e8; --accent: #285a85; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.65 system-ui, sans-serif; }
+aside { position: fixed; inset: 0 auto 0 0; width: 290px; overflow-y: auto; background: #f5f7fa; border-right: 1px solid var(--line); padding: 24px 18px; }
+.brand { font-size: 24px; font-weight: 750; color: var(--ink); text-decoration: none; }
+.brand small { display: block; font-size: 11px; letter-spacing: .15em; }
+.version, .eyebrow { color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+nav a { display: block; color: var(--muted); text-decoration: none; font-size: 13px; padding: 4px 8px; border-radius: 4px; }
+nav a:hover, nav a:focus-visible { background: #e1e9f1; color: var(--accent); }
+nav .level-1 { font-weight: 700; color: var(--ink); margin-top: 14px; }
+nav .level-2 { padding-left: 20px; }
+nav .level-3 { padding-left: 32px; }
+main { margin-left: 290px; max-width: 1200px; padding: 48px clamp(24px, 5vw, 80px) 80px; }
+header { border-bottom: 2px solid var(--accent); padding-bottom: 24px; margin-bottom: 48px; }
+h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: 12px 0; letter-spacing: -.035em; }
+h2 { font-size: 28px; margin-top: 56px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+h3 { font-size: 21px; margin-top: 32px; } h4 { font-size: 17px; }
+p, li { max-width: 78ch; }
+.pending { color: var(--muted); font-style: italic; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+.metrics div { border: 1px solid var(--line); border-radius: 6px; padding: 16px; font-size: 13px; }
+.metrics strong { display: block; font-size: 28px; color: var(--accent); }
+@media (max-width: 760px) { aside { position: static; width: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); } main { margin: 0; padding: 24px; } }
+
+.keyboard-art { margin: 1.5rem 0; }
+.keyboard-art svg { display: block; width: 100%; height: auto; }
+.keyboard-art figcaption { font-size: .85rem; opacity: .8; margin-top: .6rem; }
+
+.instruction-entry { border: 1px solid var(--line); border-radius: 8px; padding: 22px; margin: 20px 0; }
+.instruction-entry h4 { margin: 0; font-size: 24px; color: var(--accent); }
+.operation { color: var(--muted); margin-top: 4px; }
+.key-sequence { margin: 16px 0; }
+.key-sequence svg { display: block; height: 74px; max-width: 100%; }
+.key-sequence figcaption { font-size: 13px; color: var(--muted); }
+.instruction-properties { display: grid; grid-template-columns: minmax(100px, 1fr) 2fr; gap: 5px 16px; font-size: 14px; }
+.instruction-properties dt { color: var(--muted); }
+.instruction-properties dd { margin: 0; overflow-wrap: anywhere; }
+
+.instruction-index { border: 1px solid var(--line); border-radius: 8px; padding: 22px; margin: 20px 0; }
+.instruction-index h3 { margin-top: 0; }
+.index-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.index-controls label { font-size: 13px; color: var(--muted); }
+.index-controls input, .index-controls select { display: block; width: 100%; padding: 9px; font: inherit; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 5px; }
+#instruction-count { color: var(--muted); font-size: 13px; }
+#instruction-results { list-style: none; padding: 0; max-height: 420px; overflow-y: auto; }
+#instruction-results li { padding: 8px 0; border-bottom: 1px solid var(--line); max-width: none; }
+#instruction-results a { color: var(--accent); font-weight: 650; }
+#instruction-results span { display: block; font-size: 12px; color: var(--muted); }
+[hidden] { display: none !important; }
+.entry-link { font-size: 14px; color: var(--muted); text-decoration: none; }
+.instruction-entry:target { border-color: var(--accent); }
+
+.stack-diagram { margin: 1rem 0; }
+.stack-diagram svg { width: 100%; max-width: 360px; height: auto; display: block; }
+.stack-diagram figcaption { font-size: .85rem; color: var(--muted, #64748b); }
