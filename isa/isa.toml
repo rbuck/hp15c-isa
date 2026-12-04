@@ -185,9 +185,9 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Clear the six statistical accumulation registers R2 through R7.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+semantics = { summary = "Clear the six statistical accumulation registers R2 through R7 and the operational stack.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "write_statistics", status = "provisional" }
-stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "y", "x"] }
+stack_effect = { scope = "Successful real-mode execution; HP-15C Owner's Handbook, section 4, accumulating statistics", after = ["0", "0", "0", "0"] }
 
 [[instructions]]
 variant = "SigmaAdd"
@@ -221,6 +221,7 @@ status = "provisional"
 semantics = { summary = "Compute the arithmetic means of the accumulated X and Y observations; return the X mean in X and the Y mean in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
 exceptions = ["The observation count must be nonzero."]
+stack_effect = { scope = "Successful real-mode execution; valid statistical storage; numeric entry complete; HP-15C Owner's Handbook, section 4, pp. 53-54", cases = [{ when = "stack_lift_enabled", after = ["y", "x", "mean_y", "mean_x"] }, { when = "stack_lift_disabled", after = ["z", "y", "mean_y", "mean_x"] }] }
 
 [[instructions]]
 variant = "StandardDeviation"
@@ -232,6 +233,7 @@ status = "provisional"
 semantics = { summary = "Compute sample standard deviations of the accumulated X and Y observations; return the X deviation in X and the Y deviation in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
 exceptions = ["At least two observations are required for sample standard deviation."]
+stack_effect = { scope = "Successful real-mode execution; valid statistical storage; numeric entry complete; HP-15C Owner's Handbook, section 4, pp. 53-54", cases = [{ when = "stack_lift_enabled", after = ["y", "x", "sd_y", "sd_x"] }, { when = "stack_lift_disabled", after = ["z", "y", "sd_y", "sd_x"] }] }
 
 [[instructions]]
 variant = "LinearRegression"
@@ -240,9 +242,10 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Compute the slope and intercept of the least-squares line predicting Y from X.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+semantics = { summary = "Compute the least-squares line predicting Y from X; return its intercept in X and slope in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
 exceptions = ["A nonzero spread of X observations is required for a unique slope."]
+stack_effect = { scope = "Successful real-mode execution; valid statistical storage; numeric entry complete; HP-15C Owner's Handbook, section 4, pp. 53-54", cases = [{ when = "stack_lift_enabled", after = ["y", "x", "slope", "intercept"] }, { when = "stack_lift_disabled", after = ["z", "y", "slope", "intercept"] }] }
 
 [[instructions]]
 variant = "LinearEstimation"
@@ -251,7 +254,7 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Estimate Y at the original X using the accumulated least-squares regression and compute the correlation coefficient.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+semantics = { summary = "Estimate Y at the original X using the accumulated least-squares regression and return the estimate in X and correlation coefficient in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
 exceptions = ["A nonzero spread of X observations is required for regression; correlation also requires nonzero Y spread."]
 
