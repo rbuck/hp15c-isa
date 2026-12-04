@@ -139,6 +139,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Combine real and imaginary components from X and Y into a complex value and enable complex mode as needed.", scope = "Complex-mode entry; full stack and flag transitions pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+stack_effect = { scope = "Pending historical verification of complex construction and real/imaginary stack displacement", after = ["pending", "pending", "pending", "pending"] }
 
 [[instructions]]
 variant = "ExchangeRealImaginary"
@@ -149,6 +150,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Exchange the real and imaginary components of the complex value in X.", scope = "Complex mode; behavior outside complex mode pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+stack_effect = { scope = "Provisional complex-mode execution; real stack shown; ix denotes original imaginary X; imaginary X becomes original real X", after = ["t", "z", "y", "ix"] }
 
 [[instructions]]
 variant = "Store"
@@ -262,6 +264,7 @@ status = "provisional"
 semantics = { summary = "Estimate Y at the original X using the accumulated least-squares regression and return the estimate in X and correlation coefficient in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
 exceptions = ["A nonzero spread of X observations is required for regression; correlation also requires nonzero Y spread."]
+stack_effect = { scope = "Pending historical verification of stack displacement; result placement provisional", after = ["pending", "pending", "correlation", "estimate"] }
 
 [[instructions]]
 variant = "StoreArithmetic"
@@ -830,6 +833,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Change the allocation of numerical storage and program memory using the requested dimension.", scope = "Successful execution; allocation limits and operand interpretation pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "pending", status = "provisional" }
+stack_effect = { scope = "Pending historical verification of stack effects during storage allocation", after = ["pending", "pending", "pending", "pending"] }
 
 [[instructions]]
 variant = "Random"
