@@ -66,7 +66,7 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Duplicate X into Y, lift the stack, and discard the original T.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Duplicate X into Y, lift the stack, and discard the original T.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the same stack manipulation to both components. HP-15C Owners Handbook, p. 131.", status = "provisional" }
 side_effects = { last_x = "preserve", stack_lift = "disable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["z", "y", "x", "x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -90,7 +90,7 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Rotate the stack downward, moving X into T, Y into X, Z into Y and T into Z.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Rotate the stack downward, moving X into T, Y into X, Z into Y and T into Z.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the same stack manipulation to both components. HP-15C Owners Handbook, p. 131.", status = "provisional" }
 side_effects = { last_x = "preserve", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["x", "t", "z", "y"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -102,7 +102,7 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Rotate the stack upward, moving T into X, X into Y, Y into Z and Z into T.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Rotate the stack upward, moving T into X, X into Y, Y into Z and Z into T.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the same stack manipulation to both components. HP-15C Owners Handbook, p. 131.", status = "provisional" }
 side_effects = { last_x = "preserve", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["z", "y", "x", "t"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -114,7 +114,7 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Exchange the contents of X and Y, leaving Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Exchange the contents of X and Y, leaving Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the same stack manipulation to both components. HP-15C Owners Handbook, p. 131.", status = "provisional" }
 side_effects = { last_x = "preserve", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "x", "y"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -126,7 +126,7 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Recall the saved LAST X value into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+semantics = { summary = "Recall the saved LAST X value into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode, apply the same stack manipulation to both components. Recall both saved LAST X components. HP-15C Owners Handbook, p. 131.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "preserve", status = "provisional" }
 stack_effect = { scope = "Successful real-mode execution; numeric entry complete; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "last_x"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "last_x"] }] }
 
@@ -339,7 +339,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with the sum of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with the sum of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y + X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "t", "z", "y + x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -353,7 +353,7 @@ programmable = true
 status = "provisional"
 keyboard = ["subtract"]
 keycodes = [30]
-semantics = { summary = "Subtract the original X value from the original Y value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Subtract the original X value from the original Y value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y - X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "t", "z", "y - x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -365,7 +365,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with the product of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with the product of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y * X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "t", "z", "y * x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -377,7 +377,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Divide the original Y value by the original X value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Divide the original Y value by the original X value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y / X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["Division by zero when the original X is zero."]
 stack_effect = { after = ["t", "t", "z", "y / x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -389,7 +389,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its square, leaving Y, Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its square, leaving Y, Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with X^2; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "x^2"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -401,7 +401,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its reciprocal.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its reciprocal.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with 1/X; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is zero."]
 stack_effect = { after = ["t", "z", "y", "1 / x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -413,7 +413,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its absolute value.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its absolute value.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with the magnitude of X with zero imaginary component; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "abs(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -474,7 +474,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its nonnegative square root.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its nonnegative square root.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with the principal complex square root; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is negative."]
 stack_effect = { after = ["t", "z", "y", "sqrt(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -486,7 +486,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its natural logarithm.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its natural logarithm.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with the principal complex natural logarithm; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is zero or negative."]
 stack_effect = { after = ["t", "z", "y", "ln(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -498,7 +498,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with the natural exponential of X.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with the natural exponential of X.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with exp(X); preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "exp(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -510,7 +510,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its base-ten logarithm.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its base-ten logarithm.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with the principal complex base-ten logarithm; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is zero or negative."]
 stack_effect = { after = ["t", "z", "y", "log10(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -522,7 +522,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with ten raised to the power X.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with ten raised to the power X.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with 10^X; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "10^x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -534,7 +534,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Raise the original Y to the power of the original X and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Raise the original Y to the power of the original X and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute principal complex power Y^X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["Zero base with a negative exponent.", "Negative base with a noninteger exponent in real mode."]
 stack_effect = { after = ["t", "t", "z", "y^x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -579,7 +579,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its sine using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its sine using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. Circular trigonometric functions use radians regardless of angular mode. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "sin(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -591,7 +591,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its cosine using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its cosine using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. Circular trigonometric functions use radians regardless of angular mode. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "cos(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -603,7 +603,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its tangent using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its tangent using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. Circular trigonometric functions use radians regardless of angular mode. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["The mathematical tangent is undefined at odd multiples of a right angle; numerical detection remains unspecified."]
 stack_effect = { after = ["t", "z", "y", "tan(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -615,7 +615,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its principal inverse sine in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its principal inverse sine in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. Circular trigonometric functions use radians regardless of angular mode. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is outside [-1, 1]."]
 stack_effect = { after = ["t", "z", "y", "asin(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -627,7 +627,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its principal inverse cosine in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its principal inverse cosine in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. Circular trigonometric functions use radians regardless of angular mode. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is outside [-1, 1]."]
 stack_effect = { after = ["t", "z", "y", "acos(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -639,7 +639,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its principal inverse tangent in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its principal inverse tangent in the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. Circular trigonometric functions use radians regardless of angular mode. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "atan(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -651,7 +651,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its hyperbolic sine, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its hyperbolic sine, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "sinh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -663,7 +663,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its hyperbolic cosine, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its hyperbolic cosine, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "cosh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -675,7 +675,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its hyperbolic tangent, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its hyperbolic tangent, independent of angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "tanh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -687,7 +687,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its inverse hyperbolic sine.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its inverse hyperbolic sine.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "asinh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -699,7 +699,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its nonnegative inverse hyperbolic cosine.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its nonnegative inverse hyperbolic cosine.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is less than one."]
 stack_effect = { after = ["t", "z", "y", "acosh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -711,7 +711,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its inverse hyperbolic tangent.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with its inverse hyperbolic tangent.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, apply the corresponding complex function to X, using the principal value for inverse functions; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["The real mathematical domain is -1 < X < 1."]
 stack_effect = { after = ["t", "z", "y", "atanh(x)"], scope = "Successful real-mode execution; numeric entry complete" }
