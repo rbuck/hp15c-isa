@@ -11,7 +11,7 @@ category = "number_entry"
 operands = ["Digit"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Enter the selected decimal digit into the numeric entry state.", scope = "Numeric entry; incoming entry and lift states determine the transition.", status = "provisional" }
+semantics = { summary = "Enter the selected decimal digit into the numeric entry state.", scope = "Numeric entry; incoming entry and lift states determine the transition. In complex mode, stack lift applies to both stacks. Starting a new number clears imaginary X following a non-neutral function other than BSP or CLX; those clearing functions permit replacement of real X while retaining imaginary X. Owners Handbook, pp. 124-127.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "mantissa", stack = "conditional_lift", action = "Start a mantissa with the selected digit." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Append a digit subject to entry limits." }, { when = "exponent", next = "exponent", stack = "replace_x", action = "Append an exponent digit subject to entry limits." }] }
 
@@ -22,7 +22,7 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Enter a decimal separator in the mantissa entry state.", scope = "Numeric entry; repeated separator and exponent entry behavior pending.", status = "provisional" }
+semantics = { summary = "Enter a decimal separator in the mantissa entry state.", scope = "Numeric entry; repeated separator and exponent entry behavior pending. Starting a new real entry follows the same complex stack and imaginary X rules as digit entry.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "mantissa", stack = "conditional_lift", action = "Start a zero mantissa with a radix point." }, { when = "mantissa", next = "mantissa", stack = "preserve", action = "Set the radix position if not already set." }, { when = "exponent", next = "exponent", stack = "preserve", action = "Ignore the decimal point." }] }
 
@@ -33,7 +33,7 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Change the sign of the active numeric entry or the value in X; during exponent entry change the exponent sign.", scope = "Real mode; entry state determines the target.", status = "provisional" }
+semantics = { summary = "Change the sign of the active numeric entry or the value in X; during exponent entry change the exponent sign.", scope = "Real mode; entry state determines the target. In complex mode CHS changes only the real component or active entry sign; imaginary X is preserved. Owners Handbook, p. 124.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "inactive", stack = "replace_x", action = "Negate the completed X value." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Toggle the mantissa sign." }, { when = "exponent", next = "exponent", stack = "replace_x", action = "Toggle the exponent sign." }] }
 
@@ -55,7 +55,7 @@ category = "number_entry"
 operands = []
 programmable = false
 status = "provisional"
-semantics = { summary = "Edit an active numeric entry or clear X when entry is inactive.", scope = "Interactive keyboard execution; not programmable.", status = "provisional" }
+semantics = { summary = "Edit an active numeric entry or clear X when entry is inactive.", scope = "Interactive keyboard execution; not programmable. In complex mode BSP clears or edits only real X; imaginary X is preserved. Owners Handbook, pp. 124-127.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "inactive", stack = "replace_x", action = "Clear X to zero as CLX does; preserve T, Z and Y (HP-15C Owners Handbook, p. 21)." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Remove the trailing radix point or digit if present." }, { when = "exponent", guard = "exponent_digits_present", next = "exponent", stack = "replace_x", action = "Remove the last exponent digit." }, { when = "exponent", guard = "no_exponent_digits", next = "mantissa", stack = "replace_x", action = "Reset exponent and exponent sign; return to mantissa editing." }] }
 
@@ -78,7 +78,7 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with zero, leaving the other stack registers unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Replace X with zero, leaving the other stack registers unchanged.", scope = "Successful real-mode execution; numeric entry complete. In complex mode clear only real X and disable lift for both stacks; preserve imaginary X, including during the following replacement entry. Owners Handbook, pp. 124-127.", status = "provisional" }
 side_effects = { last_x = "preserve", stack_lift = "disable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "0"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -159,7 +159,7 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Copy X to the selected storage register.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+semantics = { summary = "Copy X to the selected storage register.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode store only real X; preserve both stacks. Store imaginary components separately. Owners Handbook, p. 130.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", mode = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
@@ -170,7 +170,7 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Recall the selected register into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+semantics = { summary = "Recall the selected register into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode recall a scalar into real X; lift both stacks when enabled. Imaginary X follows the new-entry clearing rule, including the BSP and CLX exceptions. Owners Handbook, pp. 124-130.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
 stack_effect = { scope = "Successful real-mode execution; numeric entry complete; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "r"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "r"] }] }
 
@@ -771,7 +771,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Convert rectangular coordinates X and Y to radius in X and angle in Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Convert rectangular coordinates X and Y to radius in X and angle in Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode convert real and imaginary X to magnitude and phase respectively, using the selected angular mode; preserve upper registers of both stacks. Owners Handbook, p. 133.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "theta", "radius"] }
@@ -783,7 +783,7 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Convert radius in X and angle in Y to rectangular coordinates in X and Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Convert radius in X and angle in Y to rectangular coordinates in X and Y, using the selected angular mode.", scope = "Successful real-mode execution; numeric entry complete. In complex mode interpret real X as radius and imaginary X as angle in the selected angular mode; return rectangular components in complex X, preserving upper registers. Owners Handbook, p. 133.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { scope = "Provisional; successful real-mode execution; numeric entry complete", after = ["t", "z", "rect_y", "rect_x"] }
@@ -1077,7 +1077,7 @@ category = "conditional"
 operands = ["FlagSelector"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Set the selected flag.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Set the selected flag.", scope = "Successful programmed real-mode execution; numeric entry complete. When the resolved selector is 8, activate complex mode if inactive, allocate five registers and initialize imaginary stack and imaginary LAST X to zero. Setting an already set flag does not reinitialize the stack. Owners Handbook, pp. 120-121.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "advance", flags = "set", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
@@ -1088,7 +1088,7 @@ category = "conditional"
 operands = ["FlagSelector"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Clear the selected flag.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Clear the selected flag.", scope = "Successful programmed real-mode execution; numeric entry complete. When the resolved selector is 8, deactivate complex mode, discard imaginary stack and imaginary LAST X, and release five registers. Real stack is preserved. Owners Handbook, pp. 120-121.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "advance", flags = "clear", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
@@ -1099,7 +1099,7 @@ category = "conditional"
 operands = ["FlagSelector"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Execute the next instruction if the selected flag is set; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Execute the next instruction if the selected flag is set; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete. Flag 8 reports whether complex mode is active; testing it does not change the mode.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", flags = "test", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
