@@ -92,7 +92,8 @@ One entry per instruction variant. Historical mappings are provisional; illustra
       #table(columns: (auto, 1fr), stroke: none,
         [LAST X], [#entry.side_effects.last_x.replace("_", " ")],
         [Stack lift], [#entry.side_effects.stack_lift],
-        [Storage registers], [#entry.side_effects.storage],
+        [Storage registers], [#entry.side_effects.storage.replace("_", " ")],
+        [Operating mode], [#entry.side_effects.at("mode", default: "pending")],
         [Status], [#entry.side_effects.status],
       )
     ] else [

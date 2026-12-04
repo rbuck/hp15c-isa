@@ -111,6 +111,8 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Recall the saved LAST X value into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "EnterComplex"
@@ -135,6 +137,9 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Copy X to the selected storage register.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Recall"
@@ -143,6 +148,8 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Recall the selected register into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
 
 [[instructions]]
 variant = "ClearRegisters"
@@ -215,6 +222,9 @@ category = "storage"
 operands = ["StorageOperation", "Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Apply the selected arithmetic operation to the register value and X, in that order, and store the result in the register.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "RecallArithmetic"
@@ -223,6 +233,9 @@ category = "storage"
 operands = ["StorageOperation", "Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Apply the selected arithmetic operation to X and the selected register value, in that order, and replace X with the result.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x op r"], scope = "Successful real-mode execution; numeric entry complete; valid operands; r is the original selected register; op is the selected operation" }
 
 [[instructions]]
 variant = "ExchangeRegister"
@@ -231,6 +244,9 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Exchange X with the selected storage register.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "exchange", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "r"], scope = "Successful real-mode execution; numeric entry complete; valid operands; r is the original selected register; op is the selected operation" }
 
 [[instructions]]
 variant = "Fix"
@@ -239,6 +255,9 @@ category = "display"
 operands = ["DisplayPrecision"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Select fixed-point display with the specified number of decimal places.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "fix", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Sci"
@@ -247,6 +266,9 @@ category = "display"
 operands = ["DisplayPrecision"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Select scientific display with the specified number of digits after the leading digit.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "sci", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Eng"
@@ -255,6 +277,9 @@ category = "display"
 operands = ["DisplayPrecision"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Select engineering display with an exponent divisible by three and the specified precision.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "eng", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Add"
@@ -463,6 +488,9 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Select degrees as the angular mode.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "degrees", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Rad"
@@ -471,6 +499,9 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Select radians as the angular mode.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "radians", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Grd"
@@ -479,6 +510,9 @@ category = "angle"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Select gradians as the angular mode.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "gradians", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
 [[instructions]]
 variant = "Sin"

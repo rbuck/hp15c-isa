@@ -47,13 +47,16 @@ def load_catalog():
             require(isinstance(row[field], str) and bool(row[field]), f"{variant}: {field}")
         if "side_effects" in row:
             effects = row["side_effects"]
-            require(isinstance(effects, dict) and set(effects) == {"last_x", "stack_lift", "storage", "status"},
+            require(isinstance(effects, dict) and set(effects) in ({"last_x", "stack_lift", "storage", "status"}, {"last_x", "stack_lift", "storage", "status", "mode"}),
                     f"{variant}: invalid side effects fields")
-            for field, allowed in (("last_x", ("save_x", "preserve")),
-                                   ("stack_lift", ("enable", "disable", "preserve")),
-                                   ("storage", ("preserve",)),
+            for field, allowed in (("last_x", ("save_x", "preserve", "pending")),
+                                   ("stack_lift", ("enable", "disable", "preserve", "pending")),
+                                   ("storage", ("preserve", "read", "write", "read_write", "exchange")),
                                    ("status", ("provisional", "verified"))):
                 require(effects[field] in allowed, f"{variant}: invalid {field}")
+            if "mode" in effects:
+                require(effects["mode"] in ("preserve", "fix", "sci", "eng", "degrees", "radians", "gradians"),
+                        f"{variant}: invalid mode effect")
         if "exceptions" in row:
             require(isinstance(row["exceptions"], list) and all(
                 isinstance(item, str) and item.strip() for item in row["exceptions"]),
