@@ -33,7 +33,7 @@ category = "number_entry"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Change the sign of the active numeric entry or the value in X; during exponent entry change the exponent sign.", scope = "Real mode; entry state determines the target. In complex mode CHS changes only the real component or active entry sign; imaginary X is preserved. Owners Handbook, p. 124.", status = "provisional" }
+semantics = { summary = "Change the sign of the active numeric entry or the value in X; during exponent entry change the exponent sign.", scope = "Real mode; entry state determines the target. In complex mode CHS changes only the real component or active entry sign; imaginary X is preserved. Owners Handbook, p. 124. Matrix operands: With a matrix descriptor in X and no active numeric entry, negate all elements of the specified matrix in place; preserve the descriptor and do not select a different result matrix. Owners Handbook, section 12, pp. 150-155.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
 entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "inactive", stack = "replace_x", action = "Negate the completed X value." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Toggle the mantissa sign." }, { when = "exponent", next = "exponent", stack = "replace_x", action = "Toggle the exponent sign." }] }
 
@@ -339,7 +339,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with the sum of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y + X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
+semantics = { summary = "Replace X with the sum of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y + X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3. Matrix operands: For matrix descriptors in both X and Y, store Y + X in the result matrix; dimensions must agree. With one descriptor, add the scalar to each element. The result matrix may alias either input. Owners Handbook, section 12, pp. 150-155.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "t", "z", "y + x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -353,7 +353,7 @@ programmable = true
 status = "provisional"
 keyboard = ["subtract"]
 keycodes = [30]
-semantics = { summary = "Subtract the original X value from the original Y value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y - X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
+semantics = { summary = "Subtract the original X value from the original Y value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y - X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3. Matrix operands: For two matrix descriptors, store Y - X in the result matrix; dimensions must agree. With one descriptor, subtract in Y minus X order elementwise. The result matrix may alias either input. Owners Handbook, section 12, pp. 150-155.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "t", "z", "y - x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -365,7 +365,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with the product of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y * X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
+semantics = { summary = "Replace X with the product of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y * X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3. Matrix operands: For two matrix descriptors, store Y * X in the result matrix; inner dimensions must agree and the result matrix must differ from both inputs. With one descriptor, multiply each element by the scalar; aliasing is allowed. Owners Handbook, section 12, pp. 150-155.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "t", "z", "y * x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -377,7 +377,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Divide the original Y value by the original X value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y / X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
+semantics = { summary = "Divide the original Y value by the original X value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, compute Y / X using both components and drop both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3. Matrix operands: For two matrix descriptors, solve X * R = Y, storing R in the result matrix and replacing X with its LU decomposition. X must be square and dimensions compatible; R may alias Y but not X. With matrix Y and scalar X, divide each element by X. With scalar Y and matrix X, multiply the inverse of X by Y. Mixed operations permit result aliasing. Owners Handbook, section 12, pp. 150-155.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["Division by zero when the original X is zero."]
 stack_effect = { after = ["t", "t", "z", "y / x"], scope = "Successful real-mode execution; numeric entry complete" }
@@ -401,7 +401,7 @@ category = "arithmetic"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Replace X with its reciprocal.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with 1/X; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3.", status = "provisional" }
+semantics = { summary = "Replace X with its reciprocal.", scope = "Successful real-mode execution; numeric entry complete. In complex mode, replace complex X with 1/X; preserve upper registers in both stacks. HP-15C Owners Handbook, p. 131. See Advanced Functions Handbook, section 3. Matrix operands: With a matrix descriptor in X, store the inverse of the specified square matrix in the result matrix and return its descriptor in X. Result aliasing is permitted. Singular matrix handling remains provisional. Owners Handbook, section 12, pp. 150-155.", status = "provisional" }
 side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
 exceptions = ["X is zero."]
 stack_effect = { after = ["t", "z", "y", "1 / x"], scope = "Successful real-mode execution; numeric entry complete" }
