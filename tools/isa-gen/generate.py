@@ -551,14 +551,40 @@ def format_rust(source):
     return result.stdout
 
 
+def audit_architecture(rows, keys, mappings):
+    forms = list(canonical_forms(rows))
+    require(len(forms) == len(set(forms)), "Duplicate canonical forms")
+    missing = sorted(set(forms) - {mapping["instruction"] for mapping in mappings})
+    print(f"Instruction variants: {len(rows)}")
+    print(f"Canonical forms: {len(forms)}")
+    print(f"Physical keys: {len(keys)}")
+    print(f"Keystroke mappings: {len(mappings)}/{len(forms)}")
+    for field in ("semantics", "side_effects"):
+        absent = [row["variant"] for row in rows if field not in row]
+        print(f"{field}: {len(rows) - len(absent)}/{len(rows)}")
+        for variant in absent:
+            print(f"  Missing: {variant}")
+    for status in sorted({row["status"] for row in rows}):
+        print(f"{status}: {sum(row['status'] == status for row in rows)}")
+    print(f"Unmapped canonical forms: {len(missing)}")
+    for form in missing:
+        print(f"  {form}")
+    audit_transformations(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--audit-architecture", action="store_true")
     parser.add_argument("--audit-transformations", action="store_true")
     parser.add_argument("--require-resolved-transformations", action="store_true")
     args = parser.parse_args()
     try:
         rows = load_catalog()
+        if args.audit_architecture:
+            keys = load_keyboard()
+            audit_architecture(rows, keys, load_keystrokes(rows, keys))
+            return
         if args.audit_transformations or args.require_resolved_transformations:
             pending = audit_transformations(rows)
             if args.require_resolved_transformations:
