@@ -84,7 +84,7 @@ def render_entries(entries, build):
             effects = '<h5>Architectural side effects</h5><dl class="instruction-properties">' + ''.join(
                 f'<dt>{label}</dt><dd>{escape(d[key].replace("_", " "))}</dd>'
                 for key, label in (("last_x", "LAST X"), ("stack_lift", "Stack lift"),
-                                   ("storage", "Storage registers"), ("mode", "Operating mode"), ("status", "Status")) if key in d) + '</dl>'
+                                   ("storage", "Storage registers"), ("mode", "Operating mode"), ("program_counter", "Program counter"), ("status", "Status")) if key in d) + '</dl>'
         exceptions = '<h5>Exceptional conditions</h5>'
         exceptions += ''.join(f'<p>{escape(item)}</p>' for item in e.get("exceptions", []))
         exceptions += '<p class="pending">Complete exception behavior: pending specification.</p>'

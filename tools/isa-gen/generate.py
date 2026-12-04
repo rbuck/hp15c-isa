@@ -67,7 +67,7 @@ def load_catalog():
                     f"{variant}: expected four stack expressions")
         if "side_effects" in row:
             effects = row["side_effects"]
-            require(isinstance(effects, dict) and set(effects) in ({"last_x", "stack_lift", "storage", "status"}, {"last_x", "stack_lift", "storage", "status", "mode"}),
+            require(isinstance(effects, dict) and {"last_x", "stack_lift", "storage", "status"} <= set(effects) <= {"last_x", "stack_lift", "storage", "status", "mode", "program_counter"},
                     f"{variant}: invalid side effects fields")
             for field, allowed in (("last_x", ("save_x", "preserve", "pending")),
                                    ("stack_lift", ("enable", "disable", "preserve", "pending")),
@@ -78,6 +78,11 @@ def load_catalog():
             if "mode" in effects:
                 require(effects["mode"] in ("preserve", "fix", "sci", "eng", "degrees", "radians", "gradians"),
                         f"{variant}: invalid mode effect")
+            if "program_counter" in effects:
+                require(effects["program_counter"] in (
+                    "advance", "conditional_skip", "branch", "call", "indirect_branch",
+                    "indirect_call", "return_or_stop", "stop", "pause_then_advance"),
+                    f"{variant}: invalid program counter effect")
         if "exceptions" in row:
             require(isinstance(row["exceptions"], list) and all(
                 isinstance(item, str) and item.strip() for item in row["exceptions"]),

@@ -852,6 +852,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X != 0. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXGtZero"
@@ -861,6 +865,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X > 0. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXLtZero"
@@ -870,6 +878,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X < 0. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXGeZero"
@@ -879,6 +891,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X >= 0. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXLeZero"
@@ -888,6 +904,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X <= 0. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXEqY"
@@ -897,6 +917,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X = Y. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXNeY"
@@ -906,6 +930,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X != Y. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXGtY"
@@ -915,6 +943,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X > Y. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXLtY"
@@ -924,6 +956,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X < Y. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXGeY"
@@ -933,6 +969,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X >= Y. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXLeY"
@@ -942,6 +982,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X <= Y. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "TestXEqZero"
@@ -951,6 +995,10 @@ category = "conditional"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Test whether X = 0. Execute the next instruction if true; otherwise skip one logical instruction.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "conditional_skip", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Isg"
@@ -999,6 +1047,10 @@ category = "control_flow"
 operands = ["Label"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Define a program label; execution continues sequentially.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "advance", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Goto"
@@ -1007,6 +1059,10 @@ category = "control_flow"
 operands = ["Label"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Transfer execution to the resolved label.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "branch", status = "provisional" }
+exceptions = ["The target label cannot be resolved."]
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Call"
@@ -1015,6 +1071,10 @@ category = "control_flow"
 operands = ["Label"]
 programmable = true
 status = "provisional"
+semantics = { summary = "Save a return position and transfer execution to the resolved subroutine label.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "call", status = "provisional" }
+exceptions = ["The target label cannot be resolved.", "Subroutine nesting limit exceeded; historical failure behavior pending."]
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "GotoIndex"
@@ -1024,6 +1084,10 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Transfer execution to the destination selected by the index register. Exact destination decoding requires historical verification.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "indirect_branch", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "CallIndex"
@@ -1033,6 +1097,10 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Call the subroutine selected by the index register, saving a return position. Exact destination decoding requires historical verification.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "indirect_call", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "Return"
@@ -1041,6 +1109,10 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Return to the saved caller position, or terminate program execution if no caller remains.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "return_or_stop", status = "provisional" }
+exceptions = []
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
 [[instructions]]
 variant = "RunStop"
@@ -1049,6 +1121,9 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Stop a running program; manual invocation can start or resume execution.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "stop", status = "provisional" }
+exceptions = []
 
 [[instructions]]
 variant = "Pause"
@@ -1057,3 +1132,6 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Temporarily suspend execution for display observation, then resume. Historical timing requires verification.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "pause_then_advance", status = "provisional" }
+exceptions = []

@@ -96,6 +96,7 @@ One entry per instruction variant. Historical mappings are provisional; illustra
         [Stack lift], [#entry.side_effects.stack_lift],
         [Storage registers], [#entry.side_effects.storage.replace("_", " ")],
         [Operating mode], [#entry.side_effects.at("mode", default: "pending")],
+        [Program counter], [#entry.side_effects.at("program_counter", default: "pending").replace("_", " ")],
         [Status], [#entry.side_effects.status],
       )
     ] else [
