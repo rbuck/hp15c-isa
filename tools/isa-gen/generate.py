@@ -125,6 +125,31 @@ def load_catalog():
     return rows
 
 
+def audit_transformations(rows):
+    missing = []
+    pending = []
+    for row in rows:
+        variant = row["variant"]
+        effect = row.get("stack_effect")
+        entry = row.get("entry_transition")
+        if not effect and not entry:
+            missing.append(variant)
+        if effect:
+            cases = effect.get("cases", [effect])
+            if any("pending" in case["after"] for case in cases):
+                pending.append(variant)
+        if entry and any(case["next"] in ("pending", "conditional") or
+                         case["stack"] == "pending" for case in entry["cases"]):
+            pending.append(variant)
+    pending = sorted(set(pending))
+    print(f"Transformation metadata present: {len(rows) - len(missing)}/{len(rows)}")
+    print(f"Explicitly unresolved transformations: {len(pending)}")
+    for variant in pending:
+        print(f"  {variant}")
+    require(not missing, "Missing transformation metadata: " + ", ".join(missing))
+    return pending
+
+
 def load_keyboard():
     path = ROOT / "profiles/hp15c/keyboard.toml"
     require(path.read_bytes().isascii(), f"Non-ASCII source: {path}")
@@ -485,9 +510,16 @@ def format_rust(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--audit-transformations", action="store_true")
+    parser.add_argument("--require-resolved-transformations", action="store_true")
     args = parser.parse_args()
     try:
         rows = load_catalog()
+        if args.audit_transformations or args.require_resolved_transformations:
+            pending = audit_transformations(rows)
+            if args.require_resolved_transformations:
+                require(not pending, "Unresolved transformation metadata")
+            return
         keys = load_keyboard()
         mappings = load_keystrokes(rows, keys)
         outputs = {
