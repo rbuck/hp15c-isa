@@ -71,7 +71,8 @@ def load_catalog():
                     f"{variant}: invalid side effects fields")
             for field, allowed in (("last_x", ("save_x", "preserve", "pending")),
                                    ("stack_lift", ("enable", "disable", "preserve", "pending")),
-                                   ("storage", ("preserve", "read", "write", "read_write", "exchange")),
+                                   ("storage", ("preserve", "read", "write", "read_write", "exchange",
+                                                "read_statistics", "write_statistics", "read_write_statistics")),
                                    ("status", ("provisional", "verified"))):
                 require(effects[field] in allowed, f"{variant}: invalid {field}")
             if "mode" in effects:

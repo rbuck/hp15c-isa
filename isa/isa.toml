@@ -168,6 +168,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Clear the six statistical accumulation registers R2 through R7.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write_statistics", status = "provisional" }
 
 [[instructions]]
 variant = "SigmaAdd"
@@ -176,6 +178,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Accumulate the original X and Y as a paired observation; return the updated observation count in X.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write_statistics", status = "provisional" }
 
 [[instructions]]
 variant = "SigmaSubtract"
@@ -184,6 +188,8 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Remove the contribution of the original X and Y from the statistical accumulators; return the updated observation count in X.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write_statistics", status = "provisional" }
 
 [[instructions]]
 variant = "Mean"
@@ -192,6 +198,9 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute the arithmetic means of the accumulated X and Y observations; return the X mean in X and the Y mean in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
+exceptions = ["The observation count must be nonzero."]
 
 [[instructions]]
 variant = "StandardDeviation"
@@ -200,6 +209,9 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute sample standard deviations of the accumulated X and Y observations; return the X deviation in X and the Y deviation in Y.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
+exceptions = ["At least two observations are required for sample standard deviation."]
 
 [[instructions]]
 variant = "LinearRegression"
@@ -208,6 +220,9 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Compute the slope and intercept of the least-squares line predicting Y from X.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
+exceptions = ["A nonzero spread of X observations is required for a unique slope."]
 
 [[instructions]]
 variant = "LinearEstimation"
@@ -216,6 +231,9 @@ category = "storage"
 operands = []
 programmable = true
 status = "provisional"
+semantics = { summary = "Estimate Y at the original X using the accumulated least-squares regression and compute the correlation coefficient.", scope = "Real-mode statistical operation; valid statistical storage; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_statistics", status = "provisional" }
+exceptions = ["A nonzero spread of X observations is required for regression; correlation also requires nonzero Y spread."]
 
 [[instructions]]
 variant = "StoreArithmetic"
