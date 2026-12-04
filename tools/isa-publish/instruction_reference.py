@@ -71,6 +71,14 @@ def render_entries(entries, build):
                       + (f'<h5>Incoming {escape(condition)}</h5>' if condition else '')
                       + (build / diagram["art"]).read_text(encoding="utf-8")
                       + f'<figcaption>{escape(e["stack_effect"]["scope"])}</figcaption></figure>')
+        if "entry_transition" in e:
+            transition = e["entry_transition"]
+            stack += '<h5>Numeric entry transitions</h5><p class="pending">' + escape(transition["status"]) + '</p>'
+            stack += '<table><thead><tr><th>Incoming</th><th>Next</th><th>Stack</th><th>Action</th></tr></thead><tbody>'
+            for case in transition["cases"]:
+                stack += '<tr>' + ''.join('<td>' + escape(case[key].replace("_", " ")) + '</td>'
+                                          for key in ("when", "next", "stack", "action")) + '</tr>'
+            stack += '</tbody></table>'
         semantics = '<p class="pending">Operational semantics: pending specification.</p>'
         if "semantics" in e:
             definition = e["semantics"]

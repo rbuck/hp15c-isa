@@ -65,6 +65,25 @@ def load_catalog():
                 require(isinstance(after, list) and len(after) == 4 and all(
                     isinstance(value, str) and value.strip() for value in after),
                     f"{variant}: expected four stack expressions")
+        if "entry_transition" in row:
+            transition = row["entry_transition"]
+            require(row["category"] == "number_entry", f"{variant}: unexpected entry transition")
+            require(isinstance(transition, dict) and set(transition) == {"status", "cases"},
+                    f"{variant}: invalid entry transition")
+            require(transition["status"] in ("provisional", "verified"), f"{variant}: invalid entry status")
+            cases = transition["cases"]
+            require(isinstance(cases, list) and len(cases) == 3 and all(
+                isinstance(case, dict) and set(case) == {"when", "next", "stack", "action"} for case in cases),
+                f"{variant}: invalid entry cases")
+            require([case["when"] for case in cases] == ["inactive", "mantissa", "exponent"],
+                    f"{variant}: entry cases must cover all three states")
+            for case in cases:
+                require(case["next"] in ("inactive", "mantissa", "exponent", "conditional", "pending"),
+                        f"{variant}: invalid next entry state")
+                require(case["stack"] in ("conditional_lift", "replace_x", "preserve", "pending"),
+                        f"{variant}: invalid entry stack effect")
+                require(isinstance(case["action"], str) and case["action"].strip(),
+                        f"{variant}: missing entry action")
         if "side_effects" in row:
             effects = row["side_effects"]
             require(isinstance(effects, dict) and {"last_x", "stack_lift", "storage", "status"} <= set(effects) <= {"last_x", "stack_lift", "storage", "status", "mode", "program_counter", "flags"},

@@ -13,6 +13,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Enter the selected decimal digit into the numeric entry state.", scope = "Numeric entry; incoming entry and lift states determine the transition.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "mantissa", stack = "conditional_lift", action = "Start a mantissa with the selected digit." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Append a digit subject to entry limits." }, { when = "exponent", next = "exponent", stack = "replace_x", action = "Append an exponent digit subject to entry limits." }] }
 
 [[instructions]]
 variant = "DecimalPoint"
@@ -23,6 +24,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Enter a decimal separator in the mantissa entry state.", scope = "Numeric entry; repeated separator and exponent entry behavior pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "mantissa", stack = "conditional_lift", action = "Start a zero mantissa with a radix point." }, { when = "mantissa", next = "mantissa", stack = "preserve", action = "Set the radix position if not already set." }, { when = "exponent", next = "exponent", stack = "preserve", action = "Ignore the decimal point." }] }
 
 [[instructions]]
 variant = "ChangeSign"
@@ -33,6 +35,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Change the sign of the active numeric entry or the value in X; during exponent entry change the exponent sign.", scope = "Real mode; entry state determines the target.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "inactive", stack = "replace_x", action = "Negate the completed X value." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Toggle the mantissa sign." }, { when = "exponent", next = "exponent", stack = "replace_x", action = "Toggle the exponent sign." }] }
 
 [[instructions]]
 variant = "EnterExponent"
@@ -43,6 +46,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Begin exponent entry for a decimal number.", scope = "Numeric entry; implicit mantissa and repeated entry behavior pending.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "pending", stack = "pending", action = "Inactive EEX requires interpreter-level verification." }, { when = "mantissa", next = "conditional", stack = "preserve", action = "Enter exponent state if the mantissa is eligible; otherwise remain in mantissa state." }, { when = "exponent", next = "exponent", stack = "preserve", action = "Ignore repeated EEX." }] }
 
 [[instructions]]
 variant = "Backspace"
@@ -53,6 +57,7 @@ programmable = false
 status = "provisional"
 semantics = { summary = "Edit the active numeric entry by removing its last entered digit; behavior outside entry requires verification.", scope = "Interactive keyboard execution; not programmable.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
+entry_transition = { status = "provisional", cases = [{ when = "inactive", next = "pending", stack = "pending", action = "Inactive backspace requires interpreter-level verification." }, { when = "mantissa", next = "mantissa", stack = "replace_x", action = "Remove the trailing radix point or digit if present." }, { when = "exponent", next = "conditional", stack = "replace_x", action = "Remove an exponent digit, or return to mantissa state when no exponent digits remain." }] }
 
 [[instructions]]
 variant = "Enter"
