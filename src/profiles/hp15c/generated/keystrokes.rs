@@ -2349,6 +2349,33 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         Instruction::SelectResultMatrix(MatrixId::C) => Some(&[ShiftF, Eex, Exp10]),
         Instruction::SelectResultMatrix(MatrixId::D) => Some(&[ShiftF, Eex, Power]),
         Instruction::SelectResultMatrix(MatrixId::E) => Some(&[ShiftF, Eex, Reciprocal]),
+        Instruction::StoreMatrixElement(MatrixId::A) => Some(&[Sto, Sqrt]),
+        Instruction::StoreMatrixElement(MatrixId::B) => Some(&[Sto, Exp]),
+        Instruction::StoreMatrixElement(MatrixId::C) => Some(&[Sto, Exp10]),
+        Instruction::StoreMatrixElement(MatrixId::D) => Some(&[Sto, Power]),
+        Instruction::StoreMatrixElement(MatrixId::E) => Some(&[Sto, Reciprocal]),
+        Instruction::RecallMatrixElement(MatrixId::A) => Some(&[Rcl, Sqrt]),
+        Instruction::RecallMatrixElement(MatrixId::B) => Some(&[Rcl, Exp]),
+        Instruction::RecallMatrixElement(MatrixId::C) => Some(&[Rcl, Exp10]),
+        Instruction::RecallMatrixElement(MatrixId::D) => Some(&[Rcl, Power]),
+        Instruction::RecallMatrixElement(MatrixId::E) => Some(&[Rcl, Reciprocal]),
+        Instruction::StoreMatrixElementStack(MatrixId::A) => Some(&[Sto, ShiftG, Sqrt]),
+        Instruction::StoreMatrixElementStack(MatrixId::B) => Some(&[Sto, ShiftG, Exp]),
+        Instruction::StoreMatrixElementStack(MatrixId::C) => Some(&[Sto, ShiftG, Exp10]),
+        Instruction::StoreMatrixElementStack(MatrixId::D) => Some(&[Sto, ShiftG, Power]),
+        Instruction::StoreMatrixElementStack(MatrixId::E) => Some(&[Sto, ShiftG, Reciprocal]),
+        Instruction::RecallMatrixElementStack(MatrixId::A) => Some(&[Rcl, ShiftG, Sqrt]),
+        Instruction::RecallMatrixElementStack(MatrixId::B) => Some(&[Rcl, ShiftG, Exp]),
+        Instruction::RecallMatrixElementStack(MatrixId::C) => Some(&[Rcl, ShiftG, Exp10]),
+        Instruction::RecallMatrixElementStack(MatrixId::D) => Some(&[Rcl, ShiftG, Power]),
+        Instruction::RecallMatrixElementStack(MatrixId::E) => Some(&[Rcl, ShiftG, Reciprocal]),
+        Instruction::StoreMatrix(MatrixId::A) => Some(&[Sto, Chs, Sqrt]),
+        Instruction::StoreMatrix(MatrixId::B) => Some(&[Sto, Chs, Exp]),
+        Instruction::StoreMatrix(MatrixId::C) => Some(&[Sto, Chs, Exp10]),
+        Instruction::StoreMatrix(MatrixId::D) => Some(&[Sto, Chs, Power]),
+        Instruction::StoreMatrix(MatrixId::E) => Some(&[Sto, Chs, Reciprocal]),
+        Instruction::StoreResultMatrix => Some(&[Sto, Eex]),
+        Instruction::RecallResultMatrix => Some(&[Rcl, Eex]),
         _ => None,
     }
 }
@@ -2897,6 +2924,33 @@ mod tests {
         check("RESULT C");
         check("RESULT D");
         check("RESULT E");
+        check("STO A");
+        check("STO B");
+        check("STO C");
+        check("STO D");
+        check("STO E");
+        check("RCL A");
+        check("RCL B");
+        check("RCL C");
+        check("RCL D");
+        check("RCL E");
+        check("STO G A");
+        check("STO G B");
+        check("STO G C");
+        check("STO G D");
+        check("STO G E");
+        check("RCL G A");
+        check("RCL G B");
+        check("RCL G C");
+        check("RCL G D");
+        check("RCL G E");
+        check("STO MATRIX A");
+        check("STO MATRIX B");
+        check("STO MATRIX C");
+        check("STO MATRIX D");
+        check("STO MATRIX E");
+        check("STO RESULT");
+        check("RCL RESULT");
     }
 
     fn check(form: &str) {

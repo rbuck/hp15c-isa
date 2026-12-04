@@ -324,13 +324,30 @@ def render_parse(rows):
         "            [] => Err(ParseInstructionError::Empty),",
     ]
     # Fixed forms must precede variable forms of the same token count.
+    groups = {}
     for row in sorted(rows, key=lambda r: len(r["operands"])):
+        signature = (row["mnemonic"], tuple(row.get("fixed_tokens", [])), len(row["operands"]))
+        groups.setdefault(signature, []).append(row)
+    for group in groups.values():
+        row = group[0]
         names = [f"operand{i}" for i in range(len(row["operands"]))]
         tokens = [row["mnemonic"]] if row["mnemonic"] else []
         tokens += row.get("fixed_tokens", [])
         pattern = ", ".join([f'"{t}"' for t in tokens] + names)
         args = ", ".join(f"parse_operand({name})?" for name in names)
         constructor = f"Self::{row['variant']}" + (f"({args})" if names else "")
+        if len(group) > 1:
+            lines.append(f"            [{pattern}] => {{")
+            for candidate in group:
+                types = candidate["operands"]
+                require(len(types) == 1, "Unsupported overloaded operand arity")
+                lines.extend([
+                    f"                if let Ok(value) = parse_operand::<{types[0]}>({names[0]}) {{",
+                    f"                    return Ok(Self::{candidate['variant']}(value));",
+                    "                }",
+                ])
+            lines.extend(["                Err(ParseInstructionError::InvalidSyntax)", "            }"])
+            continue
         arm = f"            [{pattern}] => Ok({constructor}),"
         if len(arm) <= 100:
             lines.append(arm)

@@ -2161,3 +2161,111 @@ keys = ["shift_f", "eex", "power"]
 [[mappings]]
 instruction = "RESULT E"
 keys = ["shift_f", "eex", "reciprocal"]
+
+[[mappings]]
+instruction = "STO A"
+keys = ["sto", "sqrt"]
+
+[[mappings]]
+instruction = "STO B"
+keys = ["sto", "exp"]
+
+[[mappings]]
+instruction = "STO C"
+keys = ["sto", "exp10"]
+
+[[mappings]]
+instruction = "STO D"
+keys = ["sto", "power"]
+
+[[mappings]]
+instruction = "STO E"
+keys = ["sto", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL A"
+keys = ["rcl", "sqrt"]
+
+[[mappings]]
+instruction = "RCL B"
+keys = ["rcl", "exp"]
+
+[[mappings]]
+instruction = "RCL C"
+keys = ["rcl", "exp10"]
+
+[[mappings]]
+instruction = "RCL D"
+keys = ["rcl", "power"]
+
+[[mappings]]
+instruction = "RCL E"
+keys = ["rcl", "reciprocal"]
+
+[[mappings]]
+instruction = "STO G A"
+keys = ["sto", "shift_g", "sqrt"]
+
+[[mappings]]
+instruction = "STO G B"
+keys = ["sto", "shift_g", "exp"]
+
+[[mappings]]
+instruction = "STO G C"
+keys = ["sto", "shift_g", "exp10"]
+
+[[mappings]]
+instruction = "STO G D"
+keys = ["sto", "shift_g", "power"]
+
+[[mappings]]
+instruction = "STO G E"
+keys = ["sto", "shift_g", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL G A"
+keys = ["rcl", "shift_g", "sqrt"]
+
+[[mappings]]
+instruction = "RCL G B"
+keys = ["rcl", "shift_g", "exp"]
+
+[[mappings]]
+instruction = "RCL G C"
+keys = ["rcl", "shift_g", "exp10"]
+
+[[mappings]]
+instruction = "RCL G D"
+keys = ["rcl", "shift_g", "power"]
+
+[[mappings]]
+instruction = "RCL G E"
+keys = ["rcl", "shift_g", "reciprocal"]
+
+[[mappings]]
+instruction = "STO MATRIX A"
+keys = ["sto", "chs", "sqrt"]
+
+[[mappings]]
+instruction = "STO MATRIX B"
+keys = ["sto", "chs", "exp"]
+
+[[mappings]]
+instruction = "STO MATRIX C"
+keys = ["sto", "chs", "exp10"]
+
+[[mappings]]
+instruction = "STO MATRIX D"
+keys = ["sto", "chs", "power"]
+
+[[mappings]]
+instruction = "STO MATRIX E"
+keys = ["sto", "chs", "reciprocal"]
+
+[[mappings]]
+instruction = "STO RESULT"
+keys = ["sto", "eex"]
+
+[[mappings]]
+instruction = "RCL RESULT"
+keys = ["rcl", "eex"]

@@ -1248,3 +1248,87 @@ status = "provisional"
 semantics = { summary = "Designate the selected matrix as the destination for matrix calculations.", scope = "Successful real-mode execution; Owners Handbook, Section 12. Complex-mode interactions and undocumented side effects remain provisional.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
 stack_effect = { scope = "Successful real-mode execution; numeric entry complete; valid operands", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "StoreMatrixElement"
+mnemonic = "STO"
+fixed_tokens = []
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Store real X at the element addressed by R0 and R1. In manual USER mode advance the address after access.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "RecallMatrixElement"
+mnemonic = "RCL"
+fixed_tokens = []
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Recall the element addressed by R0 and R1. In manual USER mode advance the address after access.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "element"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "element"] }] }
+
+[[instructions]]
+variant = "StoreMatrixElementStack"
+mnemonic = "STO"
+fixed_tokens = ["G"]
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Store Z at the element addressed by row Y and column X. Consume both indices.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", after = ["t", "t", "t", "z"] }
+
+[[instructions]]
+variant = "RecallMatrixElementStack"
+mnemonic = "RCL"
+fixed_tokens = ["G"]
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Recall the element addressed by row Y and column X, consuming both indices.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", after = ["t", "t", "z", "element"] }
+
+[[instructions]]
+variant = "StoreMatrix"
+mnemonic = "STO"
+fixed_tokens = ["MATRIX"]
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Fill the selected matrix with scalar X or copy the matrix identified by descriptor X, resizing the destination as needed.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "StoreResultMatrix"
+mnemonic = "STO"
+fixed_tokens = ["RESULT"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Select the result matrix using the descriptor in X.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "RecallResultMatrix"
+mnemonic = "RCL"
+fixed_tokens = ["RESULT"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Recall the designated result matrix descriptor into X.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "descriptor"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "descriptor"] }] }
