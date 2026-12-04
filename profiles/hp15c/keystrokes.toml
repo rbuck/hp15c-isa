@@ -596,7 +596,7 @@ keys = ["shift_f", "subtract"]
 
 [[mappings]]
 instruction = "CMPLX"
-keys = ["shift_f", "cos"]
+keys = ["shift_f", "tan"]
 
 [[mappings]]
 instruction = "LREG"

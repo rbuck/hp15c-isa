@@ -137,9 +137,9 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Combine real and imaginary components from X and Y into a complex value and enable complex mode as needed.", scope = "Complex-mode entry; full stack and flag transitions pending.", status = "provisional" }
-side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
-stack_effect = { scope = "Pending historical verification of complex construction and real/imaginary stack displacement", after = ["pending", "pending", "pending", "pending"] }
+semantics = { summary = "Construct a complex value from original real Y and real X; activate complex mode if needed.", scope = "Successful execution; flag 8 is set; five registers are allocated if complex mode was inactive. HP-15C Owners Handbook, pp. 120-123.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "pending", status = "provisional", flags = "set" }
+stack_effect = { scope = "Real stack shown; imaginary stack becomes [it, it, iz, x], with original imaginary values zero if mode was inactive. Both stacks drop. HP-15C Owners Handbook, p. 123.", after = ["t", "t", "z", "y"] }
 
 [[instructions]]
 variant = "ExchangeRealImaginary"
@@ -148,9 +148,9 @@ category = "stack"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Exchange the real and imaginary components of the complex value in X.", scope = "Complex mode; behavior outside complex mode pending.", status = "provisional" }
-side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", status = "provisional" }
-stack_effect = { scope = "Provisional complex-mode execution; real stack shown; ix denotes original imaginary X; imaginary X becomes original real X", after = ["t", "z", "y", "ix"] }
+semantics = { summary = "Exchange the real and imaginary components of the complex value in X.", scope = "Successful execution; activate complex mode if inactive, allocating five registers and initializing imaginary values to zero. HP-15C Owners Handbook, pp. 120-124.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "pending", status = "provisional", flags = "set" }
+stack_effect = { scope = "Real stack shown; ix is original imaginary X, or zero if mode was inactive; imaginary X becomes original real X; imaginary T, Z and Y are unchanged", after = ["t", "z", "y", "ix"] }
 
 [[instructions]]
 variant = "Store"

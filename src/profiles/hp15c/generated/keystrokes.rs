@@ -296,7 +296,7 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         Instruction::Permutation => Some(&[ShiftF, Add]),
         Instruction::Random => Some(&[ShiftF, Enter]),
         Instruction::ExchangeRealImaginary => Some(&[ShiftF, Subtract]),
-        Instruction::EnterComplex => Some(&[ShiftF, Cos]),
+        Instruction::EnterComplex => Some(&[ShiftF, Tan]),
         Instruction::LinearRegression => Some(&[ShiftF, SigmaAdd]),
         Instruction::LinearEstimation => Some(&[ShiftF, DecimalPoint]),
         Instruction::Pause => Some(&[ShiftF, RunStop]),
