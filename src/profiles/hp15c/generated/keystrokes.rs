@@ -2590,6 +2590,71 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         value if value == Instruction::Solve(Label::Decimal(Digit::new(9).unwrap())) => {
             Some(&[ShiftF, Divide, DecimalPoint, Digit9])
         }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(0).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit0])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(1).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit1])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(2).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit2])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(3).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit3])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(4).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit4])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(5).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit5])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(6).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit6])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(7).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit7])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(8).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit8])
+        }
+        value if value == Instruction::Integrate(Label::Digit(Digit::new(9).unwrap())) => {
+            Some(&[ShiftF, Multiply, Digit9])
+        }
+        Instruction::Integrate(Label::A) => Some(&[ShiftF, Multiply, Sqrt]),
+        Instruction::Integrate(Label::B) => Some(&[ShiftF, Multiply, Exp]),
+        Instruction::Integrate(Label::C) => Some(&[ShiftF, Multiply, Exp10]),
+        Instruction::Integrate(Label::D) => Some(&[ShiftF, Multiply, Power]),
+        Instruction::Integrate(Label::E) => Some(&[ShiftF, Multiply, Reciprocal]),
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(0).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit0])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(1).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit1])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(2).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit2])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(3).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit3])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(4).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit4])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(5).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit5])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(6).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit6])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(7).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit7])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(8).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit8])
+        }
+        value if value == Instruction::Integrate(Label::Decimal(Digit::new(9).unwrap())) => {
+            Some(&[ShiftF, Multiply, DecimalPoint, Digit9])
+        }
         _ => None,
     }
 }
@@ -3259,6 +3324,31 @@ mod tests {
         check("SOLVE .7");
         check("SOLVE .8");
         check("SOLVE .9");
+        check("INTEGRATE 0");
+        check("INTEGRATE 1");
+        check("INTEGRATE 2");
+        check("INTEGRATE 3");
+        check("INTEGRATE 4");
+        check("INTEGRATE 5");
+        check("INTEGRATE 6");
+        check("INTEGRATE 7");
+        check("INTEGRATE 8");
+        check("INTEGRATE 9");
+        check("INTEGRATE A");
+        check("INTEGRATE B");
+        check("INTEGRATE C");
+        check("INTEGRATE D");
+        check("INTEGRATE E");
+        check("INTEGRATE .0");
+        check("INTEGRATE .1");
+        check("INTEGRATE .2");
+        check("INTEGRATE .3");
+        check("INTEGRATE .4");
+        check("INTEGRATE .5");
+        check("INTEGRATE .6");
+        check("INTEGRATE .7");
+        check("INTEGRATE .8");
+        check("INTEGRATE .9");
     }
 
     fn check(form: &str) {

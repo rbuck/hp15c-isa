@@ -1615,3 +1615,15 @@ semantics = { summary = "Find a real zero of the function defined by the target 
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", status = "provisional" }
 exceptions = ["Target label cannot be resolved.", "Insufficient numerical workspace or pending return capacity.", "Recursive SOLVE is not permitted.", "Failure to find a root reports Error 8 when invoked interactively; programmed execution skips the next instruction."]
 stack_effect = { scope = "Successful real root search; final T and exact convergence behavior remain unresolved.", after = ["pending", "f(root)", "previous_estimate", "root"] }
+
+[[instructions]]
+variant = "Integrate"
+mnemonic = "INTEGRATE"
+category = "control_flow"
+operands = ["Label"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Approximate the definite integral of the real function defined by the target subroutine between the lower limit in Y and upper limit in X. Supply each trial argument in all four real stack registers; the subroutine returns the function value in X. Return the integral in X and estimated uncertainty in Y, retaining the original limits in Z and T.", scope = "Owners Handbook, Section 14 and Appendix E. Display precision affects requested accuracy. Numerical workspace, nesting restrictions and exact convergence behavior require conformance verification.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+exceptions = ["Target label cannot be resolved.", "Insufficient numerical workspace or pending return capacity.", "Function evaluation may report an error."]
+stack_effect = { scope = "Successful real numerical integration.", after = ["y", "x", "uncertainty", "integral"] }

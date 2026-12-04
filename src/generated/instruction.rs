@@ -144,6 +144,7 @@ pub enum Instruction {
     StoreMatrixElementStackIndirect,
     RecallMatrixElementStackIndirect,
     Solve(Label),
+    Integrate(Label),
 }
 
 /// Canonical mnemonic identity, independent of operand form.
@@ -185,6 +186,7 @@ pub enum Mnemonic {
     Gsb,
     Gto,
     Int,
+    Integrate,
     Inv,
     Isg,
     Lbl,
@@ -285,6 +287,7 @@ impl Mnemonic {
             Self::Gsb => "GSB",
             Self::Gto => "GTO",
             Self::Int => "INT",
+            Self::Integrate => "INTEGRATE",
             Self::Inv => "INV",
             Self::Isg => "ISG",
             Self::Lbl => "LBL",
@@ -486,6 +489,7 @@ impl Instruction {
             Self::StoreMatrixElementStackIndirect => Mnemonic::Sto,
             Self::RecallMatrixElementStackIndirect => Mnemonic::Rcl,
             Self::Solve(..) => Mnemonic::Solve,
+            Self::Integrate(..) => Mnemonic::Integrate,
         }
     }
 }
@@ -635,6 +639,7 @@ impl std::fmt::Display for Instruction {
             Self::StoreMatrixElementStackIndirect => f.write_str("STO G (I)"),
             Self::RecallMatrixElementStackIndirect => f.write_str("RCL G (I)"),
             Self::Solve(operand0) => write!(f, "SOLVE {}", operand0),
+            Self::Integrate(operand0) => write!(f, "INTEGRATE {}", operand0),
         }
     }
 }
@@ -823,6 +828,7 @@ impl std::str::FromStr for Instruction {
                 Ok(Self::RecallMatrixElementUser(parse_operand(operand0)?))
             }
             ["SOLVE", operand0] => Ok(Self::Solve(parse_operand(operand0)?)),
+            ["INTEGRATE", operand0] => Ok(Self::Integrate(parse_operand(operand0)?)),
             ["STO", operand0, operand1] => {
                 if let (Ok(value0), Ok(value1)) = (
                     parse_operand::<StorageOperation>(operand0),
@@ -1535,6 +1541,31 @@ mod roundtrip_tests {
         check("SOLVE .7");
         check("SOLVE .8");
         check("SOLVE .9");
+        check("INTEGRATE A");
+        check("INTEGRATE B");
+        check("INTEGRATE C");
+        check("INTEGRATE D");
+        check("INTEGRATE E");
+        check("INTEGRATE 0");
+        check("INTEGRATE 1");
+        check("INTEGRATE 2");
+        check("INTEGRATE 3");
+        check("INTEGRATE 4");
+        check("INTEGRATE 5");
+        check("INTEGRATE 6");
+        check("INTEGRATE 7");
+        check("INTEGRATE 8");
+        check("INTEGRATE 9");
+        check("INTEGRATE .0");
+        check("INTEGRATE .1");
+        check("INTEGRATE .2");
+        check("INTEGRATE .3");
+        check("INTEGRATE .4");
+        check("INTEGRATE .5");
+        check("INTEGRATE .6");
+        check("INTEGRATE .7");
+        check("INTEGRATE .8");
+        check("INTEGRATE .9");
     }
 
     fn check(form: &str) {

@@ -2645,3 +2645,103 @@ keys = ["shift_f", "divide", "decimal_point", "digit_8"]
 [[mappings]]
 instruction = "SOLVE .9"
 keys = ["shift_f", "divide", "decimal_point", "digit_9"]
+
+[[mappings]]
+instruction = "INTEGRATE 0"
+keys = ["shift_f", "multiply", "digit_0"]
+
+[[mappings]]
+instruction = "INTEGRATE 1"
+keys = ["shift_f", "multiply", "digit_1"]
+
+[[mappings]]
+instruction = "INTEGRATE 2"
+keys = ["shift_f", "multiply", "digit_2"]
+
+[[mappings]]
+instruction = "INTEGRATE 3"
+keys = ["shift_f", "multiply", "digit_3"]
+
+[[mappings]]
+instruction = "INTEGRATE 4"
+keys = ["shift_f", "multiply", "digit_4"]
+
+[[mappings]]
+instruction = "INTEGRATE 5"
+keys = ["shift_f", "multiply", "digit_5"]
+
+[[mappings]]
+instruction = "INTEGRATE 6"
+keys = ["shift_f", "multiply", "digit_6"]
+
+[[mappings]]
+instruction = "INTEGRATE 7"
+keys = ["shift_f", "multiply", "digit_7"]
+
+[[mappings]]
+instruction = "INTEGRATE 8"
+keys = ["shift_f", "multiply", "digit_8"]
+
+[[mappings]]
+instruction = "INTEGRATE 9"
+keys = ["shift_f", "multiply", "digit_9"]
+
+[[mappings]]
+instruction = "INTEGRATE A"
+keys = ["shift_f", "multiply", "sqrt"]
+
+[[mappings]]
+instruction = "INTEGRATE B"
+keys = ["shift_f", "multiply", "exp"]
+
+[[mappings]]
+instruction = "INTEGRATE C"
+keys = ["shift_f", "multiply", "exp10"]
+
+[[mappings]]
+instruction = "INTEGRATE D"
+keys = ["shift_f", "multiply", "power"]
+
+[[mappings]]
+instruction = "INTEGRATE E"
+keys = ["shift_f", "multiply", "reciprocal"]
+
+[[mappings]]
+instruction = "INTEGRATE .0"
+keys = ["shift_f", "multiply", "decimal_point", "digit_0"]
+
+[[mappings]]
+instruction = "INTEGRATE .1"
+keys = ["shift_f", "multiply", "decimal_point", "digit_1"]
+
+[[mappings]]
+instruction = "INTEGRATE .2"
+keys = ["shift_f", "multiply", "decimal_point", "digit_2"]
+
+[[mappings]]
+instruction = "INTEGRATE .3"
+keys = ["shift_f", "multiply", "decimal_point", "digit_3"]
+
+[[mappings]]
+instruction = "INTEGRATE .4"
+keys = ["shift_f", "multiply", "decimal_point", "digit_4"]
+
+[[mappings]]
+instruction = "INTEGRATE .5"
+keys = ["shift_f", "multiply", "decimal_point", "digit_5"]
+
+[[mappings]]
+instruction = "INTEGRATE .6"
+keys = ["shift_f", "multiply", "decimal_point", "digit_6"]
+
+[[mappings]]
+instruction = "INTEGRATE .7"
+keys = ["shift_f", "multiply", "decimal_point", "digit_7"]
+
+[[mappings]]
+instruction = "INTEGRATE .8"
+keys = ["shift_f", "multiply", "decimal_point", "digit_8"]
+
+[[mappings]]
+instruction = "INTEGRATE .9"
+keys = ["shift_f", "multiply", "decimal_point", "digit_9"]
