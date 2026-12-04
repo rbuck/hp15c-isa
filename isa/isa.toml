@@ -159,7 +159,7 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Copy X to the selected storage register.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode store only real X; preserve both stacks. Store imaginary components separately. Owners Handbook, p. 130.", status = "provisional" }
+semantics = { summary = "Copy X to the selected storage register. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode store only real X; preserve both stacks. Store imaginary components separately. Owners Handbook, p. 130.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", mode = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
@@ -170,7 +170,7 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Recall the selected register into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode recall a scalar into real X; lift both stacks when enabled. Imaginary X follows the new-entry clearing rule, including the BSP and CLX exceptions. Owners Handbook, pp. 124-130.", status = "provisional" }
+semantics = { summary = "Recall the selected register into X, lifting the stack if stack lift is enabled. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful real-mode execution; numeric entry complete; valid operands. In complex mode recall a scalar into real X; lift both stacks when enabled. Imaginary X follows the new-entry clearing rule, including the BSP and CLX exceptions. Owners Handbook, pp. 124-130.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
 stack_effect = { scope = "Successful real-mode execution; numeric entry complete; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "r"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "r"] }] }
 
@@ -273,7 +273,7 @@ category = "storage"
 operands = ["StorageOperation", "Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Apply the selected arithmetic operation to the register value and X, in that order, and store the result in the register.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+semantics = { summary = "Apply the selected arithmetic operation to the register value and X, in that order, and store the result in the register. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", mode = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode execution; numeric entry complete; valid operands" }
 
@@ -284,7 +284,7 @@ category = "storage"
 operands = ["StorageOperation", "Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Apply the selected arithmetic operation to X and the selected register value, in that order, and replace X with the result.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+semantics = { summary = "Apply the selected arithmetic operation to X and the selected register value, in that order, and replace X with the result. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x op r"], scope = "Successful real-mode execution; numeric entry complete; valid operands; r is the original selected register; op is the selected operation" }
 
@@ -295,7 +295,7 @@ category = "storage"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Exchange X with the selected storage register.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
+semantics = { summary = "Exchange X with the selected storage register. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "exchange", mode = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "r"], scope = "Successful real-mode execution; numeric entry complete; valid operands; r is the original selected register; op is the selected operation" }
 
@@ -1055,7 +1055,7 @@ category = "conditional"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Increment the integer counter in the selected loop-control register by its encoded increment (zero denotes one). Skip the next instruction if the updated counter exceeds the encoded final value.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Increment the integer counter in the selected loop-control register by its encoded increment (zero denotes one). Skip the next instruction if the updated counter exceeds the encoded final value. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", flags = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
@@ -1066,7 +1066,7 @@ category = "conditional"
 operands = ["Register"]
 programmable = true
 status = "provisional"
-semantics = { summary = "Decrement the integer counter in the selected loop-control register by its encoded increment (zero denotes one). Skip the next instruction if the updated counter is less than or equal to the encoded final value.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Decrement the integer counter in the selected loop-control register by its encoded increment (zero denotes one). Skip the next instruction if the updated counter is less than or equal to the encoded final value. If I contains a matrix descriptor, use its matrix element at R0 and R1 for the (I) operand.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", flags = "preserve", status = "provisional" }
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
 
@@ -1147,7 +1147,7 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Transfer execution to the destination selected by the index register. Exact destination decoding requires historical verification.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Transfer execution to the destination selected by the index register. Exact destination decoding requires historical verification. If I contains a matrix descriptor, use its matrix identity as the letter label.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "indirect_branch", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
@@ -1160,7 +1160,7 @@ category = "control_flow"
 operands = []
 programmable = true
 status = "provisional"
-semantics = { summary = "Call the subroutine selected by the index register, saving a return position. Exact destination decoding requires historical verification.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
+semantics = { summary = "Call the subroutine selected by the index register, saving a return position. Exact destination decoding requires historical verification. If I contains a matrix descriptor, use its matrix identity as the letter label.", scope = "Successful programmed real-mode execution; numeric entry complete", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", program_counter = "indirect_call", status = "provisional" }
 exceptions = []
 stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful programmed real-mode execution; numeric entry complete" }
@@ -1452,3 +1452,154 @@ status = "provisional"
 semantics = { summary = "Return the determinant of matrix X and store its LU decomposition in the result matrix.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
 stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["t", "z", "y", "determinant"] }
+
+[[instructions]]
+variant = "StoreMatrixArithmetic"
+mnemonic = "STO"
+category = "matrix"
+operands = ["StorageOperation", "MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Apply the selected operation to the addressed matrix element and X, in that order; store the result in the element.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12." }
+
+[[instructions]]
+variant = "RecallMatrixArithmetic"
+mnemonic = "RCL"
+category = "matrix"
+operands = ["StorageOperation", "MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Apply the selected operation to X and the addressed matrix element, in that order; replace X.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x op element"], scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12." }
+
+[[instructions]]
+variant = "ExchangeMatrixElement"
+mnemonic = "XCHG"
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Exchange X with the matrix element addressed by R0 and R1.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "exchange", mode = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "element"], scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12." }
+
+[[instructions]]
+variant = "IsgMatrixElement"
+mnemonic = "ISG"
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Apply ISG loop control to the matrix element addressed by R0 and R1.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", flags = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12." }
+
+[[instructions]]
+variant = "DseMatrixElement"
+mnemonic = "DSE"
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Apply DSE loop control to the matrix element addressed by R0 and R1.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", flags = "preserve", status = "provisional" }
+stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12." }
+
+[[instructions]]
+variant = "StoreMatrixElementUser"
+mnemonic = "STO"
+fixed_tokens = ["USER"]
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Access the addressed matrix element, advance R0 and R1 in row-major order, and skip the next program instruction when the address wraps to (1,1).", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", program_counter = "conditional_skip", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "StoreMatrixElementUserIndirect"
+mnemonic = "STO"
+fixed_tokens = ["USER", "(I)"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Use the matrix descriptor in I; access the addressed element, advance R0 and R1, and skip the next program instruction on wrap to (1,1).", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", program_counter = "conditional_skip", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "RecallMatrixElementUser"
+mnemonic = "RCL"
+fixed_tokens = ["USER"]
+category = "matrix"
+operands = ["MatrixId"]
+programmable = true
+status = "provisional"
+semantics = { summary = "Access the addressed matrix element, advance R0 and R1 in row-major order, and skip the next program instruction when the address wraps to (1,1).", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "element"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "element"] }] }
+
+[[instructions]]
+variant = "RecallMatrixElementUserIndirect"
+mnemonic = "RCL"
+fixed_tokens = ["USER", "(I)"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Use the matrix descriptor in I; access the addressed element, advance R0 and R1, and skip the next program instruction on wrap to (1,1).", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", program_counter = "conditional_skip", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "element"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "element"] }] }
+
+[[instructions]]
+variant = "DimensionMatrixIndex"
+mnemonic = "DIM"
+fixed_tokens = ["I"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Dimension the matrix identified by the descriptor in I using Y and X.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "RecallMatrixDimensionsIndex"
+mnemonic = "RCL"
+fixed_tokens = ["DIM", "I"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Recall dimensions of the matrix identified by the descriptor in I.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["pending", "pending", "rows", "columns"] }
+
+[[instructions]]
+variant = "StoreMatrixElementStackIndirect"
+mnemonic = "STO"
+fixed_tokens = ["G", "(I)"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Store Z at row Y and column X in the matrix identified by the descriptor in I.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["t", "t", "t", "z"] }
+
+[[instructions]]
+variant = "RecallMatrixElementStackIndirect"
+mnemonic = "RCL"
+fixed_tokens = ["G", "(I)"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Recall the element at row Y and column X in the matrix identified by the descriptor in I.", scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
+stack_effect = { scope = "Successful execution; valid matrix operands; Owners Handbook, Section 12.", after = ["t", "t", "z", "element"] }

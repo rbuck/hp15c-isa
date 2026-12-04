@@ -130,6 +130,19 @@ pub enum Instruction {
     MatrixRowNorm,
     MatrixFrobeniusNorm,
     MatrixDeterminant,
+    StoreMatrixArithmetic(StorageOperation, MatrixId),
+    RecallMatrixArithmetic(StorageOperation, MatrixId),
+    ExchangeMatrixElement(MatrixId),
+    IsgMatrixElement(MatrixId),
+    DseMatrixElement(MatrixId),
+    StoreMatrixElementUser(MatrixId),
+    StoreMatrixElementUserIndirect,
+    RecallMatrixElementUser(MatrixId),
+    RecallMatrixElementUserIndirect,
+    DimensionMatrixIndex,
+    RecallMatrixDimensionsIndex,
+    StoreMatrixElementStackIndirect,
+    RecallMatrixElementStackIndirect,
 }
 
 /// Canonical mnemonic identity, independent of operand form.
@@ -456,6 +469,19 @@ impl Instruction {
             Self::MatrixRowNorm => Mnemonic::Matrix,
             Self::MatrixFrobeniusNorm => Mnemonic::Matrix,
             Self::MatrixDeterminant => Mnemonic::Matrix,
+            Self::StoreMatrixArithmetic(..) => Mnemonic::Sto,
+            Self::RecallMatrixArithmetic(..) => Mnemonic::Rcl,
+            Self::ExchangeMatrixElement(..) => Mnemonic::Xchg,
+            Self::IsgMatrixElement(..) => Mnemonic::Isg,
+            Self::DseMatrixElement(..) => Mnemonic::Dse,
+            Self::StoreMatrixElementUser(..) => Mnemonic::Sto,
+            Self::StoreMatrixElementUserIndirect => Mnemonic::Sto,
+            Self::RecallMatrixElementUser(..) => Mnemonic::Rcl,
+            Self::RecallMatrixElementUserIndirect => Mnemonic::Rcl,
+            Self::DimensionMatrixIndex => Mnemonic::Dim,
+            Self::RecallMatrixDimensionsIndex => Mnemonic::Rcl,
+            Self::StoreMatrixElementStackIndirect => Mnemonic::Sto,
+            Self::RecallMatrixElementStackIndirect => Mnemonic::Rcl,
         }
     }
 }
@@ -587,6 +613,23 @@ impl std::fmt::Display for Instruction {
             Self::MatrixRowNorm => f.write_str("MATRIX 7"),
             Self::MatrixFrobeniusNorm => f.write_str("MATRIX 8"),
             Self::MatrixDeterminant => f.write_str("MATRIX 9"),
+            Self::StoreMatrixArithmetic(operand0, operand1) => {
+                write!(f, "STO {} {}", operand0, operand1)
+            }
+            Self::RecallMatrixArithmetic(operand0, operand1) => {
+                write!(f, "RCL {} {}", operand0, operand1)
+            }
+            Self::ExchangeMatrixElement(operand0) => write!(f, "XCHG {}", operand0),
+            Self::IsgMatrixElement(operand0) => write!(f, "ISG {}", operand0),
+            Self::DseMatrixElement(operand0) => write!(f, "DSE {}", operand0),
+            Self::StoreMatrixElementUser(operand0) => write!(f, "STO USER {}", operand0),
+            Self::StoreMatrixElementUserIndirect => f.write_str("STO USER (I)"),
+            Self::RecallMatrixElementUser(operand0) => write!(f, "RCL USER {}", operand0),
+            Self::RecallMatrixElementUserIndirect => f.write_str("RCL USER (I)"),
+            Self::DimensionMatrixIndex => f.write_str("DIM I"),
+            Self::RecallMatrixDimensionsIndex => f.write_str("RCL DIM I"),
+            Self::StoreMatrixElementStackIndirect => f.write_str("STO G (I)"),
+            Self::RecallMatrixElementStackIndirect => f.write_str("RCL G (I)"),
         }
     }
 }
@@ -700,31 +743,61 @@ impl std::str::FromStr for Instruction {
             ["MATRIX", "7"] => Ok(Self::MatrixRowNorm),
             ["MATRIX", "8"] => Ok(Self::MatrixFrobeniusNorm),
             ["MATRIX", "9"] => Ok(Self::MatrixDeterminant),
+            ["STO", "USER", "(I)"] => Ok(Self::StoreMatrixElementUserIndirect),
+            ["RCL", "USER", "(I)"] => Ok(Self::RecallMatrixElementUserIndirect),
+            ["DIM", "I"] => Ok(Self::DimensionMatrixIndex),
+            ["RCL", "DIM", "I"] => Ok(Self::RecallMatrixDimensionsIndex),
+            ["STO", "G", "(I)"] => Ok(Self::StoreMatrixElementStackIndirect),
+            ["RCL", "G", "(I)"] => Ok(Self::RecallMatrixElementStackIndirect),
             [operand0] => Ok(Self::Digit(parse_operand(operand0)?)),
             ["STO", operand0] => {
-                if let Ok(value) = parse_operand::<Register>(operand0) {
-                    return Ok(Self::Store(value));
+                if let (Ok(value0),) = (parse_operand::<Register>(operand0),) {
+                    return Ok(Self::Store(value0));
                 }
-                if let Ok(value) = parse_operand::<MatrixId>(operand0) {
-                    return Ok(Self::StoreMatrixElement(value));
+                if let (Ok(value0),) = (parse_operand::<MatrixId>(operand0),) {
+                    return Ok(Self::StoreMatrixElement(value0));
                 }
                 Err(ParseInstructionError::InvalidSyntax)
             }
             ["RCL", operand0] => {
-                if let Ok(value) = parse_operand::<Register>(operand0) {
-                    return Ok(Self::Recall(value));
+                if let (Ok(value0),) = (parse_operand::<Register>(operand0),) {
+                    return Ok(Self::Recall(value0));
                 }
-                if let Ok(value) = parse_operand::<MatrixId>(operand0) {
-                    return Ok(Self::RecallMatrixElement(value));
+                if let (Ok(value0),) = (parse_operand::<MatrixId>(operand0),) {
+                    return Ok(Self::RecallMatrixElement(value0));
                 }
                 Err(ParseInstructionError::InvalidSyntax)
             }
-            ["XCHG", operand0] => Ok(Self::ExchangeRegister(parse_operand(operand0)?)),
+            ["XCHG", operand0] => {
+                if let (Ok(value0),) = (parse_operand::<Register>(operand0),) {
+                    return Ok(Self::ExchangeRegister(value0));
+                }
+                if let (Ok(value0),) = (parse_operand::<MatrixId>(operand0),) {
+                    return Ok(Self::ExchangeMatrixElement(value0));
+                }
+                Err(ParseInstructionError::InvalidSyntax)
+            }
             ["FIX", operand0] => Ok(Self::Fix(parse_operand(operand0)?)),
             ["SCI", operand0] => Ok(Self::Sci(parse_operand(operand0)?)),
             ["ENG", operand0] => Ok(Self::Eng(parse_operand(operand0)?)),
-            ["ISG", operand0] => Ok(Self::Isg(parse_operand(operand0)?)),
-            ["DSE", operand0] => Ok(Self::Dse(parse_operand(operand0)?)),
+            ["ISG", operand0] => {
+                if let (Ok(value0),) = (parse_operand::<Register>(operand0),) {
+                    return Ok(Self::Isg(value0));
+                }
+                if let (Ok(value0),) = (parse_operand::<MatrixId>(operand0),) {
+                    return Ok(Self::IsgMatrixElement(value0));
+                }
+                Err(ParseInstructionError::InvalidSyntax)
+            }
+            ["DSE", operand0] => {
+                if let (Ok(value0),) = (parse_operand::<Register>(operand0),) {
+                    return Ok(Self::Dse(value0));
+                }
+                if let (Ok(value0),) = (parse_operand::<MatrixId>(operand0),) {
+                    return Ok(Self::DseMatrixElement(value0));
+                }
+                Err(ParseInstructionError::InvalidSyntax)
+            }
             ["SF", operand0] => Ok(Self::SetFlag(parse_operand(operand0)?)),
             ["CF", operand0] => Ok(Self::ClearFlag(parse_operand(operand0)?)),
             ["TF", operand0] => Ok(Self::TestFlag(parse_operand(operand0)?)),
@@ -740,14 +813,40 @@ impl std::str::FromStr for Instruction {
             ["STO", "G", operand0] => Ok(Self::StoreMatrixElementStack(parse_operand(operand0)?)),
             ["RCL", "G", operand0] => Ok(Self::RecallMatrixElementStack(parse_operand(operand0)?)),
             ["STO", "MATRIX", operand0] => Ok(Self::StoreMatrix(parse_operand(operand0)?)),
-            ["STO", operand0, operand1] => Ok(Self::StoreArithmetic(
-                parse_operand(operand0)?,
-                parse_operand(operand1)?,
-            )),
-            ["RCL", operand0, operand1] => Ok(Self::RecallArithmetic(
-                parse_operand(operand0)?,
-                parse_operand(operand1)?,
-            )),
+            ["STO", "USER", operand0] => Ok(Self::StoreMatrixElementUser(parse_operand(operand0)?)),
+            ["RCL", "USER", operand0] => {
+                Ok(Self::RecallMatrixElementUser(parse_operand(operand0)?))
+            }
+            ["STO", operand0, operand1] => {
+                if let (Ok(value0), Ok(value1)) = (
+                    parse_operand::<StorageOperation>(operand0),
+                    parse_operand::<Register>(operand1),
+                ) {
+                    return Ok(Self::StoreArithmetic(value0, value1));
+                }
+                if let (Ok(value0), Ok(value1)) = (
+                    parse_operand::<StorageOperation>(operand0),
+                    parse_operand::<MatrixId>(operand1),
+                ) {
+                    return Ok(Self::StoreMatrixArithmetic(value0, value1));
+                }
+                Err(ParseInstructionError::InvalidSyntax)
+            }
+            ["RCL", operand0, operand1] => {
+                if let (Ok(value0), Ok(value1)) = (
+                    parse_operand::<StorageOperation>(operand0),
+                    parse_operand::<Register>(operand1),
+                ) {
+                    return Ok(Self::RecallArithmetic(value0, value1));
+                }
+                if let (Ok(value0), Ok(value1)) = (
+                    parse_operand::<StorageOperation>(operand0),
+                    parse_operand::<MatrixId>(operand1),
+                ) {
+                    return Ok(Self::RecallMatrixArithmetic(value0, value1));
+                }
+                Err(ParseInstructionError::InvalidSyntax)
+            }
             _ => Err(ParseInstructionError::InvalidSyntax),
         }
     }
@@ -1334,6 +1433,77 @@ mod roundtrip_tests {
         check("MATRIX 7");
         check("MATRIX 8");
         check("MATRIX 9");
+        check("STO + A");
+        check("STO + B");
+        check("STO + C");
+        check("STO + D");
+        check("STO + E");
+        check("STO - A");
+        check("STO - B");
+        check("STO - C");
+        check("STO - D");
+        check("STO - E");
+        check("STO * A");
+        check("STO * B");
+        check("STO * C");
+        check("STO * D");
+        check("STO * E");
+        check("STO / A");
+        check("STO / B");
+        check("STO / C");
+        check("STO / D");
+        check("STO / E");
+        check("RCL + A");
+        check("RCL + B");
+        check("RCL + C");
+        check("RCL + D");
+        check("RCL + E");
+        check("RCL - A");
+        check("RCL - B");
+        check("RCL - C");
+        check("RCL - D");
+        check("RCL - E");
+        check("RCL * A");
+        check("RCL * B");
+        check("RCL * C");
+        check("RCL * D");
+        check("RCL * E");
+        check("RCL / A");
+        check("RCL / B");
+        check("RCL / C");
+        check("RCL / D");
+        check("RCL / E");
+        check("XCHG A");
+        check("XCHG B");
+        check("XCHG C");
+        check("XCHG D");
+        check("XCHG E");
+        check("ISG A");
+        check("ISG B");
+        check("ISG C");
+        check("ISG D");
+        check("ISG E");
+        check("DSE A");
+        check("DSE B");
+        check("DSE C");
+        check("DSE D");
+        check("DSE E");
+        check("STO USER A");
+        check("STO USER B");
+        check("STO USER C");
+        check("STO USER D");
+        check("STO USER E");
+        check("STO USER (I)");
+        check("RCL USER A");
+        check("RCL USER B");
+        check("RCL USER C");
+        check("RCL USER D");
+        check("RCL USER E");
+        check("RCL USER (I)");
+        check("DIM I");
+        check("RCL DIM I");
+        check("STO G (I)");
+        check("RCL G (I)");
     }
 
     fn check(form: &str) {

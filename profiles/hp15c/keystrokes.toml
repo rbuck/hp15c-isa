@@ -2309,3 +2309,239 @@ keys = ["shift_f", "chs", "digit_8"]
 [[mappings]]
 instruction = "MATRIX 9"
 keys = ["shift_f", "chs", "digit_9"]
+
+[[mappings]]
+instruction = "STO + A"
+keys = ["sto", "add", "sqrt"]
+
+[[mappings]]
+instruction = "STO - A"
+keys = ["sto", "subtract", "sqrt"]
+
+[[mappings]]
+instruction = "STO * A"
+keys = ["sto", "multiply", "sqrt"]
+
+[[mappings]]
+instruction = "STO / A"
+keys = ["sto", "divide", "sqrt"]
+
+[[mappings]]
+instruction = "RCL + A"
+keys = ["rcl", "add", "sqrt"]
+
+[[mappings]]
+instruction = "RCL - A"
+keys = ["rcl", "subtract", "sqrt"]
+
+[[mappings]]
+instruction = "RCL * A"
+keys = ["rcl", "multiply", "sqrt"]
+
+[[mappings]]
+instruction = "RCL / A"
+keys = ["rcl", "divide", "sqrt"]
+
+[[mappings]]
+instruction = "XCHG A"
+keys = ["shift_f", "digit_4", "sqrt"]
+
+[[mappings]]
+instruction = "DSE A"
+keys = ["shift_f", "digit_5", "sqrt"]
+
+[[mappings]]
+instruction = "ISG A"
+keys = ["shift_f", "digit_6", "sqrt"]
+
+[[mappings]]
+instruction = "STO + B"
+keys = ["sto", "add", "exp"]
+
+[[mappings]]
+instruction = "STO - B"
+keys = ["sto", "subtract", "exp"]
+
+[[mappings]]
+instruction = "STO * B"
+keys = ["sto", "multiply", "exp"]
+
+[[mappings]]
+instruction = "STO / B"
+keys = ["sto", "divide", "exp"]
+
+[[mappings]]
+instruction = "RCL + B"
+keys = ["rcl", "add", "exp"]
+
+[[mappings]]
+instruction = "RCL - B"
+keys = ["rcl", "subtract", "exp"]
+
+[[mappings]]
+instruction = "RCL * B"
+keys = ["rcl", "multiply", "exp"]
+
+[[mappings]]
+instruction = "RCL / B"
+keys = ["rcl", "divide", "exp"]
+
+[[mappings]]
+instruction = "XCHG B"
+keys = ["shift_f", "digit_4", "exp"]
+
+[[mappings]]
+instruction = "DSE B"
+keys = ["shift_f", "digit_5", "exp"]
+
+[[mappings]]
+instruction = "ISG B"
+keys = ["shift_f", "digit_6", "exp"]
+
+[[mappings]]
+instruction = "STO + C"
+keys = ["sto", "add", "exp10"]
+
+[[mappings]]
+instruction = "STO - C"
+keys = ["sto", "subtract", "exp10"]
+
+[[mappings]]
+instruction = "STO * C"
+keys = ["sto", "multiply", "exp10"]
+
+[[mappings]]
+instruction = "STO / C"
+keys = ["sto", "divide", "exp10"]
+
+[[mappings]]
+instruction = "RCL + C"
+keys = ["rcl", "add", "exp10"]
+
+[[mappings]]
+instruction = "RCL - C"
+keys = ["rcl", "subtract", "exp10"]
+
+[[mappings]]
+instruction = "RCL * C"
+keys = ["rcl", "multiply", "exp10"]
+
+[[mappings]]
+instruction = "RCL / C"
+keys = ["rcl", "divide", "exp10"]
+
+[[mappings]]
+instruction = "XCHG C"
+keys = ["shift_f", "digit_4", "exp10"]
+
+[[mappings]]
+instruction = "DSE C"
+keys = ["shift_f", "digit_5", "exp10"]
+
+[[mappings]]
+instruction = "ISG C"
+keys = ["shift_f", "digit_6", "exp10"]
+
+[[mappings]]
+instruction = "STO + D"
+keys = ["sto", "add", "power"]
+
+[[mappings]]
+instruction = "STO - D"
+keys = ["sto", "subtract", "power"]
+
+[[mappings]]
+instruction = "STO * D"
+keys = ["sto", "multiply", "power"]
+
+[[mappings]]
+instruction = "STO / D"
+keys = ["sto", "divide", "power"]
+
+[[mappings]]
+instruction = "RCL + D"
+keys = ["rcl", "add", "power"]
+
+[[mappings]]
+instruction = "RCL - D"
+keys = ["rcl", "subtract", "power"]
+
+[[mappings]]
+instruction = "RCL * D"
+keys = ["rcl", "multiply", "power"]
+
+[[mappings]]
+instruction = "RCL / D"
+keys = ["rcl", "divide", "power"]
+
+[[mappings]]
+instruction = "XCHG D"
+keys = ["shift_f", "digit_4", "power"]
+
+[[mappings]]
+instruction = "DSE D"
+keys = ["shift_f", "digit_5", "power"]
+
+[[mappings]]
+instruction = "ISG D"
+keys = ["shift_f", "digit_6", "power"]
+
+[[mappings]]
+instruction = "STO + E"
+keys = ["sto", "add", "reciprocal"]
+
+[[mappings]]
+instruction = "STO - E"
+keys = ["sto", "subtract", "reciprocal"]
+
+[[mappings]]
+instruction = "STO * E"
+keys = ["sto", "multiply", "reciprocal"]
+
+[[mappings]]
+instruction = "STO / E"
+keys = ["sto", "divide", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL + E"
+keys = ["rcl", "add", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL - E"
+keys = ["rcl", "subtract", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL * E"
+keys = ["rcl", "multiply", "reciprocal"]
+
+[[mappings]]
+instruction = "RCL / E"
+keys = ["rcl", "divide", "reciprocal"]
+
+[[mappings]]
+instruction = "XCHG E"
+keys = ["shift_f", "digit_4", "reciprocal"]
+
+[[mappings]]
+instruction = "DSE E"
+keys = ["shift_f", "digit_5", "reciprocal"]
+
+[[mappings]]
+instruction = "ISG E"
+keys = ["shift_f", "digit_6", "reciprocal"]
+
+[[mappings]]
+instruction = "DIM I"
+keys = ["shift_f", "sin", "tan"]
+
+[[mappings]]
+instruction = "RCL DIM I"
+keys = ["rcl", "sin", "tan"]
+
+[[mappings]]
+instruction = "STO G (I)"
+keys = ["sto", "shift_g", "cos"]
+
+[[mappings]]
+instruction = "RCL G (I)"
+keys = ["rcl", "shift_g", "cos"]

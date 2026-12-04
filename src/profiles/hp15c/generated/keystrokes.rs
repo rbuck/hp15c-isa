@@ -2386,6 +2386,145 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         Instruction::MatrixRowNorm => Some(&[ShiftF, Chs, Digit7]),
         Instruction::MatrixFrobeniusNorm => Some(&[ShiftF, Chs, Digit8]),
         Instruction::MatrixDeterminant => Some(&[ShiftF, Chs, Digit9]),
+        Instruction::StoreMatrixArithmetic(StorageOperation::Add, MatrixId::A) => {
+            Some(&[Sto, Add, Sqrt])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Subtract, MatrixId::A) => {
+            Some(&[Sto, Subtract, Sqrt])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Multiply, MatrixId::A) => {
+            Some(&[Sto, Multiply, Sqrt])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Divide, MatrixId::A) => {
+            Some(&[Sto, Divide, Sqrt])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Add, MatrixId::A) => {
+            Some(&[Rcl, Add, Sqrt])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Subtract, MatrixId::A) => {
+            Some(&[Rcl, Subtract, Sqrt])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Multiply, MatrixId::A) => {
+            Some(&[Rcl, Multiply, Sqrt])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Divide, MatrixId::A) => {
+            Some(&[Rcl, Divide, Sqrt])
+        }
+        Instruction::ExchangeMatrixElement(MatrixId::A) => Some(&[ShiftF, Digit4, Sqrt]),
+        Instruction::DseMatrixElement(MatrixId::A) => Some(&[ShiftF, Digit5, Sqrt]),
+        Instruction::IsgMatrixElement(MatrixId::A) => Some(&[ShiftF, Digit6, Sqrt]),
+        Instruction::StoreMatrixArithmetic(StorageOperation::Add, MatrixId::B) => {
+            Some(&[Sto, Add, Exp])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Subtract, MatrixId::B) => {
+            Some(&[Sto, Subtract, Exp])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Multiply, MatrixId::B) => {
+            Some(&[Sto, Multiply, Exp])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Divide, MatrixId::B) => {
+            Some(&[Sto, Divide, Exp])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Add, MatrixId::B) => {
+            Some(&[Rcl, Add, Exp])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Subtract, MatrixId::B) => {
+            Some(&[Rcl, Subtract, Exp])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Multiply, MatrixId::B) => {
+            Some(&[Rcl, Multiply, Exp])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Divide, MatrixId::B) => {
+            Some(&[Rcl, Divide, Exp])
+        }
+        Instruction::ExchangeMatrixElement(MatrixId::B) => Some(&[ShiftF, Digit4, Exp]),
+        Instruction::DseMatrixElement(MatrixId::B) => Some(&[ShiftF, Digit5, Exp]),
+        Instruction::IsgMatrixElement(MatrixId::B) => Some(&[ShiftF, Digit6, Exp]),
+        Instruction::StoreMatrixArithmetic(StorageOperation::Add, MatrixId::C) => {
+            Some(&[Sto, Add, Exp10])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Subtract, MatrixId::C) => {
+            Some(&[Sto, Subtract, Exp10])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Multiply, MatrixId::C) => {
+            Some(&[Sto, Multiply, Exp10])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Divide, MatrixId::C) => {
+            Some(&[Sto, Divide, Exp10])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Add, MatrixId::C) => {
+            Some(&[Rcl, Add, Exp10])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Subtract, MatrixId::C) => {
+            Some(&[Rcl, Subtract, Exp10])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Multiply, MatrixId::C) => {
+            Some(&[Rcl, Multiply, Exp10])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Divide, MatrixId::C) => {
+            Some(&[Rcl, Divide, Exp10])
+        }
+        Instruction::ExchangeMatrixElement(MatrixId::C) => Some(&[ShiftF, Digit4, Exp10]),
+        Instruction::DseMatrixElement(MatrixId::C) => Some(&[ShiftF, Digit5, Exp10]),
+        Instruction::IsgMatrixElement(MatrixId::C) => Some(&[ShiftF, Digit6, Exp10]),
+        Instruction::StoreMatrixArithmetic(StorageOperation::Add, MatrixId::D) => {
+            Some(&[Sto, Add, Power])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Subtract, MatrixId::D) => {
+            Some(&[Sto, Subtract, Power])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Multiply, MatrixId::D) => {
+            Some(&[Sto, Multiply, Power])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Divide, MatrixId::D) => {
+            Some(&[Sto, Divide, Power])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Add, MatrixId::D) => {
+            Some(&[Rcl, Add, Power])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Subtract, MatrixId::D) => {
+            Some(&[Rcl, Subtract, Power])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Multiply, MatrixId::D) => {
+            Some(&[Rcl, Multiply, Power])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Divide, MatrixId::D) => {
+            Some(&[Rcl, Divide, Power])
+        }
+        Instruction::ExchangeMatrixElement(MatrixId::D) => Some(&[ShiftF, Digit4, Power]),
+        Instruction::DseMatrixElement(MatrixId::D) => Some(&[ShiftF, Digit5, Power]),
+        Instruction::IsgMatrixElement(MatrixId::D) => Some(&[ShiftF, Digit6, Power]),
+        Instruction::StoreMatrixArithmetic(StorageOperation::Add, MatrixId::E) => {
+            Some(&[Sto, Add, Reciprocal])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Subtract, MatrixId::E) => {
+            Some(&[Sto, Subtract, Reciprocal])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Multiply, MatrixId::E) => {
+            Some(&[Sto, Multiply, Reciprocal])
+        }
+        Instruction::StoreMatrixArithmetic(StorageOperation::Divide, MatrixId::E) => {
+            Some(&[Sto, Divide, Reciprocal])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Add, MatrixId::E) => {
+            Some(&[Rcl, Add, Reciprocal])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Subtract, MatrixId::E) => {
+            Some(&[Rcl, Subtract, Reciprocal])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Multiply, MatrixId::E) => {
+            Some(&[Rcl, Multiply, Reciprocal])
+        }
+        Instruction::RecallMatrixArithmetic(StorageOperation::Divide, MatrixId::E) => {
+            Some(&[Rcl, Divide, Reciprocal])
+        }
+        Instruction::ExchangeMatrixElement(MatrixId::E) => Some(&[ShiftF, Digit4, Reciprocal]),
+        Instruction::DseMatrixElement(MatrixId::E) => Some(&[ShiftF, Digit5, Reciprocal]),
+        Instruction::IsgMatrixElement(MatrixId::E) => Some(&[ShiftF, Digit6, Reciprocal]),
+        Instruction::DimensionMatrixIndex => Some(&[ShiftF, Sin, Tan]),
+        Instruction::RecallMatrixDimensionsIndex => Some(&[Rcl, Sin, Tan]),
+        Instruction::StoreMatrixElementStackIndirect => Some(&[Sto, ShiftG, Cos]),
+        Instruction::RecallMatrixElementStackIndirect => Some(&[Rcl, ShiftG, Cos]),
         _ => None,
     }
 }
@@ -2971,6 +3110,65 @@ mod tests {
         check("MATRIX 7");
         check("MATRIX 8");
         check("MATRIX 9");
+        check("STO + A");
+        check("STO - A");
+        check("STO * A");
+        check("STO / A");
+        check("RCL + A");
+        check("RCL - A");
+        check("RCL * A");
+        check("RCL / A");
+        check("XCHG A");
+        check("DSE A");
+        check("ISG A");
+        check("STO + B");
+        check("STO - B");
+        check("STO * B");
+        check("STO / B");
+        check("RCL + B");
+        check("RCL - B");
+        check("RCL * B");
+        check("RCL / B");
+        check("XCHG B");
+        check("DSE B");
+        check("ISG B");
+        check("STO + C");
+        check("STO - C");
+        check("STO * C");
+        check("STO / C");
+        check("RCL + C");
+        check("RCL - C");
+        check("RCL * C");
+        check("RCL / C");
+        check("XCHG C");
+        check("DSE C");
+        check("ISG C");
+        check("STO + D");
+        check("STO - D");
+        check("STO * D");
+        check("STO / D");
+        check("RCL + D");
+        check("RCL - D");
+        check("RCL * D");
+        check("RCL / D");
+        check("XCHG D");
+        check("DSE D");
+        check("ISG D");
+        check("STO + E");
+        check("STO - E");
+        check("STO * E");
+        check("STO / E");
+        check("RCL + E");
+        check("RCL - E");
+        check("RCL * E");
+        check("RCL / E");
+        check("XCHG E");
+        check("DSE E");
+        check("ISG E");
+        check("DIM I");
+        check("RCL DIM I");
+        check("STO G (I)");
+        check("RCL G (I)");
     }
 
     fn check(form: &str) {

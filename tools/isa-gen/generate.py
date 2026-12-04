@@ -340,10 +340,15 @@ def render_parse(rows):
             lines.append(f"            [{pattern}] => {{")
             for candidate in group:
                 types = candidate["operands"]
-                require(len(types) == 1, "Unsupported overloaded operand arity")
+                values = [f"value{i}" for i in range(len(types))]
+                patterns = ", ".join(f"Ok({v})" for v in values)
+                calls = ", ".join(f"parse_operand::<{t}>({n})" for t, n in zip(types, names))
+                if len(types) == 1:
+                    patterns += ","
+                    calls += ","
                 lines.extend([
-                    f"                if let Ok(value) = parse_operand::<{types[0]}>({names[0]}) {{",
-                    f"                    return Ok(Self::{candidate['variant']}(value));",
+                    f"                if let ({patterns}) = ({calls}) {{",
+                    f"                    return Ok(Self::{candidate['variant']}({', '.join(values)}));",
                     "                }",
                 ])
             lines.extend(["                Err(ParseInstructionError::InvalidSyntax)", "            }"])
