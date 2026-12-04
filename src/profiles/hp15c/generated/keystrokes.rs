@@ -2376,6 +2376,16 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         Instruction::StoreMatrix(MatrixId::E) => Some(&[Sto, Chs, Reciprocal]),
         Instruction::StoreResultMatrix => Some(&[Sto, Eex]),
         Instruction::RecallResultMatrix => Some(&[Rcl, Eex]),
+        Instruction::ClearMatrices => Some(&[ShiftF, Chs, Digit0]),
+        Instruction::ResetMatrixIndices => Some(&[ShiftF, Chs, Digit1]),
+        Instruction::MatrixPartitionToBlock => Some(&[ShiftF, Chs, Digit2]),
+        Instruction::MatrixBlockToPartition => Some(&[ShiftF, Chs, Digit3]),
+        Instruction::TransposeMatrix => Some(&[ShiftF, Chs, Digit4]),
+        Instruction::MatrixTransposeMultiply => Some(&[ShiftF, Chs, Digit5]),
+        Instruction::MatrixResidual => Some(&[ShiftF, Chs, Digit6]),
+        Instruction::MatrixRowNorm => Some(&[ShiftF, Chs, Digit7]),
+        Instruction::MatrixFrobeniusNorm => Some(&[ShiftF, Chs, Digit8]),
+        Instruction::MatrixDeterminant => Some(&[ShiftF, Chs, Digit9]),
         _ => None,
     }
 }
@@ -2951,6 +2961,16 @@ mod tests {
         check("STO MATRIX E");
         check("STO RESULT");
         check("RCL RESULT");
+        check("MATRIX 0");
+        check("MATRIX 1");
+        check("MATRIX 2");
+        check("MATRIX 3");
+        check("MATRIX 4");
+        check("MATRIX 5");
+        check("MATRIX 6");
+        check("MATRIX 7");
+        check("MATRIX 8");
+        check("MATRIX 9");
     }
 
     fn check(form: &str) {

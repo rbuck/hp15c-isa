@@ -2269,3 +2269,43 @@ keys = ["sto", "eex"]
 [[mappings]]
 instruction = "RCL RESULT"
 keys = ["rcl", "eex"]
+
+[[mappings]]
+instruction = "MATRIX 0"
+keys = ["shift_f", "chs", "digit_0"]
+
+[[mappings]]
+instruction = "MATRIX 1"
+keys = ["shift_f", "chs", "digit_1"]
+
+[[mappings]]
+instruction = "MATRIX 2"
+keys = ["shift_f", "chs", "digit_2"]
+
+[[mappings]]
+instruction = "MATRIX 3"
+keys = ["shift_f", "chs", "digit_3"]
+
+[[mappings]]
+instruction = "MATRIX 4"
+keys = ["shift_f", "chs", "digit_4"]
+
+[[mappings]]
+instruction = "MATRIX 5"
+keys = ["shift_f", "chs", "digit_5"]
+
+[[mappings]]
+instruction = "MATRIX 6"
+keys = ["shift_f", "chs", "digit_6"]
+
+[[mappings]]
+instruction = "MATRIX 7"
+keys = ["shift_f", "chs", "digit_7"]
+
+[[mappings]]
+instruction = "MATRIX 8"
+keys = ["shift_f", "chs", "digit_8"]
+
+[[mappings]]
+instruction = "MATRIX 9"
+keys = ["shift_f", "chs", "digit_9"]

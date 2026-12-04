@@ -120,6 +120,16 @@ pub enum Instruction {
     StoreMatrix(MatrixId),
     StoreResultMatrix,
     RecallResultMatrix,
+    ClearMatrices,
+    ResetMatrixIndices,
+    MatrixPartitionToBlock,
+    MatrixBlockToPartition,
+    TransposeMatrix,
+    MatrixTransposeMultiply,
+    MatrixResidual,
+    MatrixRowNorm,
+    MatrixFrobeniusNorm,
+    MatrixDeterminant,
 }
 
 /// Canonical mnemonic identity, independent of operand form.
@@ -169,6 +179,7 @@ pub enum Mnemonic {
     Log10,
     Lreg,
     Lstx,
+    Matrix,
     Mean,
     Mul,
     Pchg,
@@ -267,6 +278,7 @@ impl Mnemonic {
             Self::Log10 => "LOG10",
             Self::Lreg => "LREG",
             Self::Lstx => "LSTX",
+            Self::Matrix => "MATRIX",
             Self::Mean => "MEAN",
             Self::Mul => "MUL",
             Self::Pchg => "PCHG",
@@ -434,6 +446,16 @@ impl Instruction {
             Self::StoreMatrix(..) => Mnemonic::Sto,
             Self::StoreResultMatrix => Mnemonic::Sto,
             Self::RecallResultMatrix => Mnemonic::Rcl,
+            Self::ClearMatrices => Mnemonic::Matrix,
+            Self::ResetMatrixIndices => Mnemonic::Matrix,
+            Self::MatrixPartitionToBlock => Mnemonic::Matrix,
+            Self::MatrixBlockToPartition => Mnemonic::Matrix,
+            Self::TransposeMatrix => Mnemonic::Matrix,
+            Self::MatrixTransposeMultiply => Mnemonic::Matrix,
+            Self::MatrixResidual => Mnemonic::Matrix,
+            Self::MatrixRowNorm => Mnemonic::Matrix,
+            Self::MatrixFrobeniusNorm => Mnemonic::Matrix,
+            Self::MatrixDeterminant => Mnemonic::Matrix,
         }
     }
 }
@@ -555,6 +577,16 @@ impl std::fmt::Display for Instruction {
             Self::StoreMatrix(operand0) => write!(f, "STO MATRIX {}", operand0),
             Self::StoreResultMatrix => f.write_str("STO RESULT"),
             Self::RecallResultMatrix => f.write_str("RCL RESULT"),
+            Self::ClearMatrices => f.write_str("MATRIX 0"),
+            Self::ResetMatrixIndices => f.write_str("MATRIX 1"),
+            Self::MatrixPartitionToBlock => f.write_str("MATRIX 2"),
+            Self::MatrixBlockToPartition => f.write_str("MATRIX 3"),
+            Self::TransposeMatrix => f.write_str("MATRIX 4"),
+            Self::MatrixTransposeMultiply => f.write_str("MATRIX 5"),
+            Self::MatrixResidual => f.write_str("MATRIX 6"),
+            Self::MatrixRowNorm => f.write_str("MATRIX 7"),
+            Self::MatrixFrobeniusNorm => f.write_str("MATRIX 8"),
+            Self::MatrixDeterminant => f.write_str("MATRIX 9"),
         }
     }
 }
@@ -658,6 +690,16 @@ impl std::str::FromStr for Instruction {
             ["PSE"] => Ok(Self::Pause),
             ["STO", "RESULT"] => Ok(Self::StoreResultMatrix),
             ["RCL", "RESULT"] => Ok(Self::RecallResultMatrix),
+            ["MATRIX", "0"] => Ok(Self::ClearMatrices),
+            ["MATRIX", "1"] => Ok(Self::ResetMatrixIndices),
+            ["MATRIX", "2"] => Ok(Self::MatrixPartitionToBlock),
+            ["MATRIX", "3"] => Ok(Self::MatrixBlockToPartition),
+            ["MATRIX", "4"] => Ok(Self::TransposeMatrix),
+            ["MATRIX", "5"] => Ok(Self::MatrixTransposeMultiply),
+            ["MATRIX", "6"] => Ok(Self::MatrixResidual),
+            ["MATRIX", "7"] => Ok(Self::MatrixRowNorm),
+            ["MATRIX", "8"] => Ok(Self::MatrixFrobeniusNorm),
+            ["MATRIX", "9"] => Ok(Self::MatrixDeterminant),
             [operand0] => Ok(Self::Digit(parse_operand(operand0)?)),
             ["STO", operand0] => {
                 if let Ok(value) = parse_operand::<Register>(operand0) {
@@ -1282,6 +1324,16 @@ mod roundtrip_tests {
         check("STO MATRIX E");
         check("STO RESULT");
         check("RCL RESULT");
+        check("MATRIX 0");
+        check("MATRIX 1");
+        check("MATRIX 2");
+        check("MATRIX 3");
+        check("MATRIX 4");
+        check("MATRIX 5");
+        check("MATRIX 6");
+        check("MATRIX 7");
+        check("MATRIX 8");
+        check("MATRIX 9");
     }
 
     fn check(form: &str) {

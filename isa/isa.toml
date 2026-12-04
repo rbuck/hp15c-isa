@@ -1332,3 +1332,123 @@ status = "provisional"
 semantics = { summary = "Recall the designated result matrix descriptor into X.", scope = "Successful real-mode execution; Owners Handbook, Section 12; programmed USER variants specified separately in a future increment.", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", status = "provisional" }
 stack_effect = { scope = "Successful real-mode execution; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "descriptor"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "descriptor"] }] }
+
+[[instructions]]
+variant = "ClearMatrices"
+mnemonic = "MATRIX"
+fixed_tokens = ["0"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Release all matrix elements by setting every matrix dimension to zero.", scope = "Successful real-mode execution; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; Owners Handbook, Section 12.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "ResetMatrixIndices"
+mnemonic = "MATRIX"
+fixed_tokens = ["1"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Set R0 and R1 to one.", scope = "Successful real-mode execution; Owners Handbook, Section 12.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "write", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; Owners Handbook, Section 12.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "MatrixPartitionToBlock"
+mnemonic = "MATRIX"
+fixed_tokens = ["2"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Convert the partitioned complex representation to its real block representation in place.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "MatrixBlockToPartition"
+mnemonic = "MATRIX"
+fixed_tokens = ["3"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Convert the real block representation to partitioned complex form in place.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "TransposeMatrix"
+mnemonic = "MATRIX"
+fixed_tokens = ["4"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Transpose the matrix identified by X in place.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["t", "z", "y", "x"] }
+
+[[instructions]]
+variant = "MatrixTransposeMultiply"
+mnemonic = "MATRIX"
+fixed_tokens = ["5"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Store transpose(Y) times X in the designated result matrix. The destination must differ from both inputs.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["pending", "pending", "pending", "result_descriptor"] }
+
+[[instructions]]
+variant = "MatrixResidual"
+mnemonic = "MATRIX"
+fixed_tokens = ["6"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Replace result matrix R with R - YX. R must differ from both input matrices.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["pending", "pending", "pending", "result_descriptor"] }
+
+[[instructions]]
+variant = "MatrixRowNorm"
+mnemonic = "MATRIX"
+fixed_tokens = ["7"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Return the maximum absolute row sum for descriptor X. In a program, scalar X causes a skip instead. Save original X in LAST X in either case.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established. Diagram applies to descriptor X only; scalar branch is not represented.", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "pending", storage = "read", status = "provisional", program_counter = "conditional_skip" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established. Diagram applies to descriptor X only; scalar branch is not represented.", after = ["t", "z", "y", "row_norm"] }
+
+[[instructions]]
+variant = "MatrixFrobeniusNorm"
+mnemonic = "MATRIX"
+fixed_tokens = ["8"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Return the square root of the sum of squared elements for descriptor X. In a program, scalar X causes a skip instead. Save original X in LAST X in either case.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established. Diagram applies to descriptor X only; scalar branch is not represented.", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "pending", storage = "read", status = "provisional", program_counter = "conditional_skip" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established. Diagram applies to descriptor X only; scalar branch is not represented.", after = ["t", "z", "y", "frobenius_norm"] }
+
+[[instructions]]
+variant = "MatrixDeterminant"
+mnemonic = "MATRIX"
+fixed_tokens = ["9"]
+category = "matrix"
+operands = []
+programmable = true
+status = "provisional"
+semantics = { summary = "Return the determinant of matrix X and store its LU decomposition in the result matrix.", scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", status = "provisional" }
+side_effects = { last_x = "pending", stack_lift = "pending", storage = "read_write", status = "provisional" }
+stack_effect = { scope = "Successful descriptor operation in real mode; Owners Handbook, Section 12. Upper stack displacement and side effects remain provisional where not established.", after = ["t", "z", "y", "determinant"] }
