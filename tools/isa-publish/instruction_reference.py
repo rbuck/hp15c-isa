@@ -38,9 +38,15 @@ def entries(rows, keys, mappings, output):
             (output / filename).write_text(svg, encoding="utf-8")
             entry["art"] = filename
         if "stack_effect" in row:
-            filename = f'stack-{row["variant"]}.svg'
-            (output / filename).write_text(stack_svg(row["stack_effect"], row.get("side_effects")), encoding="utf-8")
-            entry["stack_art"] = filename
+            effect = row["stack_effect"]
+            entry["stack_diagrams"] = []
+            for i, case in enumerate(effect.get("cases", [effect])):
+                filename = f'stack-{row["variant"]}-{i}.svg'
+                (output / filename).write_text(stack_svg(case, row.get("side_effects")), encoding="utf-8")
+                entry["stack_diagrams"].append({
+                    "art": filename,
+                    "condition": case.get("when", "").replace("_", " "),
+                })
         result.append(entry)
     return result
 
@@ -59,9 +65,12 @@ def render_entries(entries, build):
             art = ('<figure class="key-sequence">' + (build / e["art"]).read_text(encoding="utf-8")
                    + f'<figcaption>Example: <code>{escape(example["instruction"])}</code></figcaption></figure>')
         stack = ""
-        if "stack_art" in e:
-            stack = ('<figure class="stack-diagram">' + (build / e["stack_art"]).read_text(encoding="utf-8")
-                     + f'<figcaption>{escape(e["stack_effect"]["scope"])}</figcaption></figure>')
+        for diagram in e.get("stack_diagrams", []):
+            condition = diagram["condition"]
+            stack += ('<figure class="stack-diagram">'
+                      + (f'<h5>Incoming {escape(condition)}</h5>' if condition else '')
+                      + (build / diagram["art"]).read_text(encoding="utf-8")
+                      + f'<figcaption>{escape(e["stack_effect"]["scope"])}</figcaption></figure>')
         semantics = '<p class="pending">Operational semantics: pending specification.</p>'
         if "semantics" in e:
             definition = e["semantics"]

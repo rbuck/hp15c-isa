@@ -45,6 +45,26 @@ def load_catalog():
         require(type(row["programmable"]) is bool, variant)
         for field in ("category", "status"):
             require(isinstance(row[field], str) and bool(row[field]), f"{variant}: {field}")
+        if "stack_effect" in row:
+            effect = row["stack_effect"]
+            require(isinstance(effect, dict) and set(effect) in (
+                {"scope", "after"}, {"scope", "cases"}), f"{variant}: invalid stack effect")
+            require(isinstance(effect["scope"], str) and effect["scope"].strip(),
+                    f"{variant}: missing stack scope")
+            cases = effect.get("cases")
+            if "cases" in effect:
+                require(isinstance(cases, list) and len(cases) == 2 and all(
+                    isinstance(case, dict) and set(case) == {"when", "after"} for case in cases),
+                    f"{variant}: invalid stack cases")
+                require([case["when"] for case in cases] == ["stack_lift_enabled", "stack_lift_disabled"],
+                        f"{variant}: stack cases must cover both incoming lift states")
+            else:
+                cases = [effect]
+            for case in cases:
+                after = case["after"]
+                require(isinstance(after, list) and len(after) == 4 and all(
+                    isinstance(value, str) and value.strip() for value in after),
+                    f"{variant}: expected four stack expressions")
         if "side_effects" in row:
             effects = row["side_effects"]
             require(isinstance(effects, dict) and set(effects) in ({"last_x", "stack_lift", "storage", "status"}, {"last_x", "stack_lift", "storage", "status", "mode"}),

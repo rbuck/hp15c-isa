@@ -78,12 +78,14 @@ One entry per instruction variant. Historical mappings are provisional; illustra
     ] else [
       _Operational semantics: pending specification._
     ]
-    #if "stack_art" in entry [
-      #image("build/" + entry.stack_art, width: 3.5in)
-      #linebreak()
-      #text(size: 9pt, entry.stack_effect.scope)
-      #linebreak()
-
+    #if "stack_diagrams" in entry [
+      #for diagram in entry.stack_diagrams [
+        #if diagram.condition != "" [*Incoming #diagram.condition* #linebreak()]
+        #image("build/" + diagram.art, width: 3.5in)
+        #linebreak()
+        #text(size: 9pt, entry.stack_effect.scope)
+        #linebreak()
+      ]
     ] else [
       _Stack effects: pending specification._
     ]

@@ -4,6 +4,8 @@ import re
 
 
 def math_text(value):
+    if value == "last_x":
+        return "LAST X"
     value = escape(value.translate(str.maketrans({'-': '\u2212', '*': '\u00d7', '/': '\u00f7'})))
     return re.sub(r'\^([a-zA-Z]|\d+)', r'<tspan baseline-shift="super" font-size="70%">\1</tspan>', value)
 

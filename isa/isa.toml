@@ -113,6 +113,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Recall the saved LAST X value into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "preserve", mode = "preserve", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; numeric entry complete; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "last_x"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "last_x"] }] }
 
 [[instructions]]
 variant = "EnterComplex"
@@ -150,6 +151,7 @@ programmable = true
 status = "provisional"
 semantics = { summary = "Recall the selected register into X, lifting the stack if stack lift is enabled.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
 side_effects = { last_x = "pending", stack_lift = "pending", storage = "read", mode = "preserve", status = "provisional" }
+stack_effect = { scope = "Successful real-mode execution; numeric entry complete; valid operands", cases = [{ when = "stack_lift_enabled", after = ["z", "y", "x", "r"] }, { when = "stack_lift_disabled", after = ["t", "z", "y", "r"] }] }
 
 [[instructions]]
 variant = "ClearRegisters"
