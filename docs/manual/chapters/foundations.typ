@@ -6,6 +6,8 @@
 
 The ISA specifies observable numerical behavior, not the historical processor or firmware. Compatibility with native HP-15C programs takes precedence over implementation convenience. Extensions must be distinguished from the historical instruction vocabulary. The computational engine, keyboard profile, assembler and presentation layer have separate responsibilities. The machine-readable catalog is the source of instruction identities and operand domains; generated interfaces and reference tables must agree with it.
 
+#figure(image("../figures/architecture.svg", width: 100%), caption: [Instruction representation and execution.])
+
 == Computational model
 
 The machine evaluates Reverse Polish Notation using four operational registers, T, Z, Y and X. Instructions obtain implicit operands from the stack and explicit operands from the instruction stream. Addressable storage, flags, operating modes and program control state supplement the stack. Complex values and matrix descriptors extend the numerical model without introducing an unbounded operand stack. Execution is a transition from one architectural state to another.

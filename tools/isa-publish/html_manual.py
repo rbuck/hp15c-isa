@@ -13,6 +13,7 @@ def render(manual, catalog):
     navigation = []
     content = []
     serial = 0
+    figure_serial = 0
     paragraph = []
     items = []
 
@@ -25,7 +26,7 @@ def render(manual, catalog):
             items.clear()
 
     def chapter(path):
-        nonlocal serial
+        nonlocal serial, figure_serial
         for line in path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line:
@@ -41,6 +42,11 @@ def render(manual, catalog):
                 title = escape(match[2])
                 navigation.append(f'<a class="level-{level}" href="#{anchor}">{title}</a>')
                 content.append(f'<h{level+1} id="{anchor}">{title}</h{level+1}>')
+            elif match := re.fullmatch(r'#figure\(image\("\.\./figures/([a-z-]+\.svg)", width: 100%\), caption: \[(.+)\]\)', line):
+                flush()
+                figure_serial += 1
+                artwork = (manual / "figures" / match[1]).read_text(encoding="utf-8")
+                content.append(f'<figure class="architecture-figure" style="margin: 1.5em auto; max-width: 560px">{artwork}<figcaption>Figure {figure_serial}. {escape(match[2])}</figcaption></figure>')
             elif line == "_Pending specification._":
                 flush()
                 content.append('<p class="pending">Pending specification.</p>')

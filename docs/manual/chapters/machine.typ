@@ -4,13 +4,23 @@
 
 The historical numerical model uses decimal arithmetic with ten displayed significant digits. Internal working precision and rounding are distinct from display formatting. The engine must preserve the distinction between numerical values and their displayed representation. FIX, SCI and ENG select display formats; rounding instructions and numerical integration may depend on the selected precision. Exact intermediate rounding, exponent boundaries and exceptional results require conformance testing.
 
+#figure(image("../figures/decimal-value.svg", width: 100%), caption: [Logical decimal value representation.])
+
 == Operational stack
 
 The operational stack is ordered T, Z, Y, X from top to bottom in reference diagrams. X is the current operand; Y is the second operand for binary arithmetic. A typical binary operation replaces X with the result, moves Z into Y and T into Z, and retains T. Stack lift moves X into Y, Y into Z and Z into T, discarding the old T. Whether entry or recall lifts the stack depends on the stack-lift state. LAST X is separate from the four operational registers. Complex mode adds corresponding imaginary components; matrix descriptors may occupy stack positions. Instruction-specific transformations take precedence over these general rules.
 
+#figure(image("../figures/stack-transitions.svg", width: 100%), caption: [Stack lift and binary-operation drop from the same initial state.])
+
+#figure(image("../figures/complex-stack.svg", width: 100%), caption: [Corresponding real and imaginary stack components.])
+
 == Storage architecture
 
 Data registers are addressed directly or through the index register I. Register allocation shares finite memory with programs and numerical workspaces. The historical architecture uses seven-byte register units; exact allocation boundaries remain subject to verification. Complex mode requires additional storage. Five named matrices, A through E, hold real elements in shared memory. The provisional matrix specification defines one-based element addressing through R0 and R1, stack-addressed access, persistent result matrix selection and row-major sequential access. Matrix descriptors identify current matrix contents rather than duplicating them. Allocation and aliasing constraints are operation dependent.
+
+#figure(image("../figures/shared-memory.svg", width: 100%), caption: [Conceptual shared allocation pool; regions are not drawn to scale.])
+
+#figure(image("../figures/matrix-addressing.svg", width: 100%), caption: [Matrix identity and one-based element addressing.])
 
 == Execution state
 
@@ -19,6 +29,8 @@ Architectural state includes the operational stack, LAST X, storage registers, n
 == Control flow
 
 Programs consist of ordered typed instructions. Labels identify branch and subroutine targets. GTO transfers control; GSB establishes a return location; RTN returns from a subroutine. Conditional tests and loop-control operations may skip the next instruction. SOLVE and INTEGRATE invoke a labeled numerical subroutine repeatedly, supplying trial arguments through the stack. Their numerical algorithms and some side effects remain provisional.
+
+#figure(image("../figures/conditional-execution.svg", width: 100%), caption: [Conditional execution and skipping one instruction.])
 
 == Execution profiles
 
