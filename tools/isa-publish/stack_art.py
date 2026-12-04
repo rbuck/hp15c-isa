@@ -21,8 +21,8 @@ def stack_svg(effect, side_effects=None):
     for i, (name, old, new) in enumerate(zip("TZYX", before, after)):
         y = 39 + i * 45
         for x, value, label_x in ((42, old, 27), (254, new, 393)):
-            computed = x == 254 and value not in before
-            fill = "#dbe8f4" if computed else "#f1f1f1"
+            changed = x == 254 and old != new and new != "pending"
+            fill = "#dbe8f4" if changed else "#f1f1f1"
             parts.append(f'<rect x="{x}" y="{y}" width="124" height="38" rx="3" fill="{fill}" stroke="#999999" stroke-width="1.3"/>')
             parts.append(f'<text x="{label_x}" y="{y+25}" fill="#444444" font-size="15" text-anchor="middle">{name}</text>')
             parts.append(f'<text x="{x+62}" y="{y+25}" fill="#222222" font-size="18" text-anchor="middle">{math_text(value)}</text>')
