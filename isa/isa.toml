@@ -68,6 +68,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Rotate the stack downward, moving X into T, Y into X, Z into Y and T into Z.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "preserve", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["x", "t", "z", "y"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -78,6 +80,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Rotate the stack upward, moving T into X, X into Y, Y into Z and Z into T.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "preserve", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["z", "y", "x", "t"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -88,6 +92,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Exchange the contents of X and Y, leaving Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "preserve", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["t", "z", "x", "y"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -250,6 +256,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Replace X with the sum of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["t", "t", "z", "y + x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -262,6 +270,8 @@ status = "provisional"
 keyboard = ["subtract"]
 keycodes = [30]
 semantics = { summary = "Subtract the original X value from the original Y value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["t", "t", "z", "y - x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -272,6 +282,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Replace X with the product of the original Y and X values and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["t", "t", "z", "y * x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -282,6 +294,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Divide the original Y value by the original X value and drop the stack.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = ["Division by zero when the original X is zero."]
 stack_effect = { after = ["t", "t", "z", "y / x"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]
@@ -292,6 +306,8 @@ operands = []
 programmable = true
 status = "provisional"
 semantics = { summary = "Replace X with its square, leaving Y, Z and T unchanged.", scope = "Successful real-mode execution; numeric entry complete", status = "provisional" }
+side_effects = { last_x = "save_x", stack_lift = "enable", storage = "preserve", status = "provisional" }
+exceptions = []
 stack_effect = { after = ["t", "z", "y", "x^2"], scope = "Successful real-mode execution; numeric entry complete" }
 
 [[instructions]]

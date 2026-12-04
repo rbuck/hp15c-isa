@@ -39,7 +39,7 @@ def entries(rows, keys, mappings, output):
             entry["art"] = filename
         if "stack_effect" in row:
             filename = f'stack-{row["variant"]}.svg'
-            (output / filename).write_text(stack_svg(row["stack_effect"]), encoding="utf-8")
+            (output / filename).write_text(stack_svg(row["stack_effect"], row.get("side_effects")), encoding="utf-8")
             entry["stack_art"] = filename
         result.append(entry)
     return result
@@ -69,6 +69,16 @@ def render_entries(entries, build):
                          f'<p>{escape(definition["summary"])}</p>'
                          f'<p class="pending">{escape(definition["scope"])}; '
                          f'{escape(definition["status"])}.</p></section>')
+        effects = '<p class="pending">Architectural side effects: pending specification.</p>'
+        if "side_effects" in e:
+            d = e["side_effects"]
+            effects = '<h5>Architectural side effects</h5><dl class="instruction-properties">' + ''.join(
+                f'<dt>{label}</dt><dd>{escape(d[key].replace("_", " "))}</dd>'
+                for key, label in (("last_x", "LAST X"), ("stack_lift", "Stack lift"),
+                                   ("storage", "Storage registers"), ("status", "Status"))) + '</dl>'
+        exceptions = '<h5>Exceptional conditions</h5>'
+        exceptions += ''.join(f'<p>{escape(item)}</p>' for item in e.get("exceptions", []))
+        exceptions += '<p class="pending">Complete exception behavior: pending specification.</p>'
         sections.append(f'''<article class="instruction-entry" id="instruction-{variant}">
 <h4><code>{syntax}</code> <a class="entry-link" href="#instruction-{variant}" aria-label="Link to {variant}">#</a></h4><p class="operation">{variant} / {category}</p>
 {art}<dl class="instruction-properties"><dt>Rust identity</dt><dd><code>{variant}</code></dd>
@@ -76,7 +86,9 @@ def render_entries(entries, build):
 <dt>Status</dt><dd>{escape(e["status"])}</dd><dt>Canonical forms</dt><dd>{len(e["forms"])}</dd></dl>
 {semantics}
 {stack}
-<p class="pending"> {"remaining stack behavior, " if stack else "stack effects, "}exceptions and programming examples: pending specification.</p>
+{effects}
+{exceptions}
+<p class="pending">Programming examples: pending specification.</p>
 </article>''')
     return ''.join(sections)
 

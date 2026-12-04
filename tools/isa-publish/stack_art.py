@@ -8,7 +8,7 @@ def math_text(value):
     return re.sub(r'\^(\d+)', r'<tspan baseline-shift="super" font-size="70%">\1</tspan>', value)
 
 
-def stack_svg(effect):
+def stack_svg(effect, side_effects=None):
     before = ["t", "z", "y", "x"]
     after = effect["after"]
     if len(after) != 4 or not all(isinstance(v, str) and v for v in after):
@@ -24,4 +24,7 @@ def stack_svg(effect):
             parts.append(f'<rect x="{x}" y="{y}" width="124" height="38" rx="3" fill="{fill}" stroke="#999999" stroke-width="1.3"/>')
             parts.append(f'<text x="{label_x}" y="{y+25}" fill="#444444" font-size="15" text-anchor="middle">{name}</text>')
             parts.append(f'<text x="{x+62}" y="{y+25}" fill="#222222" font-size="18" text-anchor="middle">{math_text(value)}</text>')
+    if (side_effects or {}).get("last_x") == "save_x":
+        parts[0] = parts[0].replace("420 238", "420 260")
+        parts.append('<text x="210" y="244" fill="#444444" font-size="15" text-anchor="middle">LAST X &#8592; x</text>')
     return ''.join(parts) + '</svg>'

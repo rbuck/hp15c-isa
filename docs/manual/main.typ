@@ -83,10 +83,26 @@ One entry per instruction variant. Historical mappings are provisional; illustra
       #linebreak()
       #text(size: 9pt, entry.stack_effect.scope)
       #linebreak()
-      _Remaining stack behavior, exceptions and examples: pending specification._
+
     ] else [
-      _Stack effects, exceptions and programming examples: pending specification._
+      _Stack effects: pending specification._
     ]
+    #if "side_effects" in entry [
+      *Architectural side effects*
+      #table(columns: (auto, 1fr), stroke: none,
+        [LAST X], [#entry.side_effects.last_x.replace("_", " ")],
+        [Stack lift], [#entry.side_effects.stack_lift],
+        [Storage registers], [#entry.side_effects.storage],
+        [Status], [#entry.side_effects.status],
+      )
+    ] else [
+      _Architectural side effects: pending specification._
+    ]
+    *Exceptional conditions*
+    #if "exceptions" in entry [
+      #for condition in entry.exceptions [#condition #linebreak()]
+    ]
+    _Complete exception behavior and programming examples: pending specification._
   ]
 ]
 
