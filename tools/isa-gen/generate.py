@@ -48,9 +48,17 @@ def load_catalog():
         if "stack_effect" in row:
             effect = row["stack_effect"]
             require(isinstance(effect, dict) and set(effect) in (
-                {"scope", "after"}, {"scope", "cases"}), f"{variant}: invalid stack effect")
+                {"scope", "after"}, {"scope", "cases"},
+                {"scope", "after", "imaginary_after", "imaginary_initialization"}), f"{variant}: invalid stack effect")
             require(isinstance(effect["scope"], str) and effect["scope"].strip(),
                     f"{variant}: missing stack scope")
+            if "imaginary_after" in effect:
+                imaginary = effect["imaginary_after"]
+                require(isinstance(imaginary, list) and len(imaginary) == 4 and all(
+                    isinstance(value, str) and value.strip() for value in imaginary),
+                    f"{variant}: expected four imaginary stack expressions")
+                require(effect["imaginary_initialization"] in ("zero_if_inactive", "preserve"),
+                        f"{variant}: invalid imaginary initialization")
             cases = effect.get("cases")
             if "cases" in effect:
                 require(isinstance(cases, list) and len(cases) == 2 and all(
@@ -147,7 +155,7 @@ def audit_transformations(rows):
             missing.append(variant)
         if effect:
             cases = effect.get("cases", [effect])
-            if any("pending" in case["after"] for case in cases):
+            if any("pending" in case["after"] for case in cases) or "pending" in effect.get("imaginary_after", []):
                 pending.append(variant)
         if entry and any(case["next"] in ("pending", "conditional") or
                          case["stack"] == "pending" for case in entry["cases"]):
