@@ -54,3 +54,10 @@ p, li { max-width: 78ch; }
 .stack-diagram { margin: 1rem 0; }
 .stack-diagram svg { width: 100%; max-width: 360px; height: auto; display: block; }
 .stack-diagram figcaption { font-size: .85rem; color: var(--muted, #64748b); }
+
+/* Reference tables need explicit spacing and alignment. */
+.instruction-entry table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.45; margin: .75rem 0 1.25rem; }
+.instruction-entry th, .instruction-entry td { padding: .5rem .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.instruction-entry th { background: #f5f7fa; font-weight: 650; }
+.instruction-entry td:last-child { width: 48%; }
+@media (max-width: 760px) { .instruction-entry th, .instruction-entry td { padding: .35rem; } }
