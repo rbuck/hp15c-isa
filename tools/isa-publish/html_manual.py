@@ -46,7 +46,7 @@ def render(manual, catalog):
                 flush()
                 figure_serial += 1
                 artwork = (manual / "figures" / match[1]).read_text(encoding="utf-8")
-                content.append(f'<figure class="architecture-figure" style="margin: 1.5em auto; max-width: 560px">{artwork}<figcaption>Figure {figure_serial}. {escape(match[2])}</figcaption></figure>')
+                content.append(f'<figure class="architecture-figure">{artwork}<figcaption>Figure {figure_serial}. {escape(match[2])}</figcaption></figure>')
             elif line == "_Pending specification._":
                 flush()
                 content.append('<p class="pending">Pending specification.</p>')

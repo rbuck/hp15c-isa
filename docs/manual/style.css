@@ -17,6 +17,10 @@ h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin: 12px 0; lette
 h2 { font-size: 28px; margin-top: 56px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 h3 { font-size: 21px; margin-top: 32px; } h4 { font-size: 17px; }
 p, li { max-width: 78ch; }
+.architecture-figure { width: 100%; max-width: 78ch; margin: 1.5em 0; text-align: center; }
+.architecture-figure svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.architecture-figure figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
+
 .pending { color: var(--muted); font-style: italic; }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
 .metrics div { border: 1px solid var(--line); border-radius: 6px; padding: 16px; font-size: 13px; }
