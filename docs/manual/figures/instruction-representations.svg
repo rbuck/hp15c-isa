@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#222">
+<rect x="20" y="10" width="230" height="40" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="135.0" y="35.0">Canonical text: ADD</text>
+<rect x="310" y="10" width="230" height="40" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="425.0" y="35.0">Physical key sequence</text>
+<rect x="165" y="90" width="230" height="40" rx="4" fill="#dbe8f4" stroke="#999"/>
+<text x="280.0" y="115.0">Typed instruction</text>
+<rect x="20" y="180" width="230" height="40" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="135.0" y="205.0">Displayed keycode</text>
+<rect x="310" y="180" width="230" height="40" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="425.0" y="205.0">Native stored bytes</text>
+<path d="M135 50 V70 H280 V90 M275 84 L280 90 L285 84 M425 50 V70 H280 M280 130 V155 H135 V180 M130 174 L135 180 L140 174 M280 155 H425 V180 M420 174 L425 180 L430 174" stroke="#666" stroke-width="1.5" fill="none"/>
+</svg>

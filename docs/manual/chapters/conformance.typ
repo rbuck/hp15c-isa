@@ -14,11 +14,11 @@ Numerical tests should distinguish exact decimal operations from approximate tra
 
 == Alphabetical instruction index
 
-The generated instruction reference supplies the current canonical vocabulary. A dedicated alphabetical index remains to be generated.
+The HTML edition provides a searchable alphabetical instruction index linked to the generated reference entries. The PDF edition provides the generated instruction reference; a dedicated alphabetical page index remains outstanding.
 
 == Functional instruction index
 
-The catalog assigns instructions to functional categories. A dedicated grouped index remains to be generated.
+The HTML instruction index can be filtered by functional category. Categories describe instruction families rather than native opcode ranges. A dedicated grouped PDF index remains outstanding.
 
 == Physical keyboard mappings
 
@@ -27,6 +27,10 @@ The historical keyboard profile and generated instruction entries supply the cur
 == Native instruction encoding tables
 
 Native encoding tables remain incomplete. Displayed keycodes, instruction lengths and stored bytes must be verified separately before claiming binary interoperability.
+
+#figure(image("../figures/native-program-stream.svg", width: 100%), caption: [Schematic native instruction boundaries; no byte values or lengths are asserted.])
+
+For each verified native form, record the canonical instruction, historical listing code, native byte sequence, byte length, applicable context and evidence source. Unknown encodings must remain unknown rather than being inferred from physical key positions. Round-trip tests should compare native bytes after decoding and re-encoding, independently of semantic execution tests.
 
 == Architectural revision history
 

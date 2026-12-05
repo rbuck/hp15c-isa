@@ -14,7 +14,11 @@ The keyboard profile maps canonical instructions to ordered physical key identit
 
 == Instruction encodings
 
-Three representations are distinct: the typed instruction, the historical displayed keycode and the native stored instruction bytes. Canonical text provides a portable representation independent of these encodings. Historical byte lengths and encoding tables remain provisional until verified against primary documentation and native listings.
+Three representations are distinct: the typed instruction, the historical displayed keycode and the native stored instruction bytes. Canonical text provides a portable representation independent of these encodings. Historical byte lengths and encoding tables remain provisional until verified against primary documentation and native listings. The following diagram separates input decoding, canonical parsing, displayed listings and native storage. The typed instruction is the shared semantic identity; its Rust representation is not a serialized native opcode.
+
+#figure(image("../figures/instruction-representations.svg", width: 100%), caption: [Instruction representation boundaries.])
+
+Physical key count, displayed keycode component count and native byte length are independent quantities. A verified mapping in one representation does not establish the others. Native decoding also requires the correct instruction boundaries and any applicable historical context.
 
 == Operational semantics
 
