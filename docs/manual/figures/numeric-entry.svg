@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 235" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#222">
+<rect x="15" y="20" width="145" height="38" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="87.5" y="44.0" font-size="15">Inactive</text>
+<rect x="207" y="20" width="145" height="38" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="279.5" y="44.0" font-size="15">Mantissa</text>
+<rect x="400" y="20" width="145" height="38" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="472.5" y="44.0" font-size="15">Exponent</text>
+<path d="M160 39 L207 39 M199.9 42.7 L207 39 L199.9 35.3" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M352 39 L400 39 M392.9 42.7 L400 39 L392.9 35.3" stroke="#666" stroke-width="1.5" fill="none"/>
+<text x="183" y="13" font-size="12">Digit / .</text>
+<text x="376" y="13" font-size="12">EEX*</text>
+<path d="M472 58 L472 85 M468.3 77.9 L472 85 L475.7 77.9" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M279 58 L279 85 M275.3 77.9 L279 85 L282.7 77.9" stroke="#666" stroke-width="1.5" fill="none"/>
+<rect x="207" y="85" width="145" height="40" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="279.5" y="110.0" font-size="15">Edit mantissa</text>
+<rect x="400" y="85" width="145" height="40" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="472.5" y="110.0" font-size="15">Edit exponent</text>
+<text x="279" y="145" font-size="13">Digit, ., CHS, BSP</text>
+<text x="472" y="145" font-size="13">Digit, CHS, BSP</text>
+<path d="M400 110 L352 110 M359.1 106.3 L352 110 L359.1 113.7" stroke="#666" stroke-width="1.5" fill="none"/>
+<text x="376" y="99" font-size="12">BSP*</text>
+<text x="280" y="180" font-size="14">EEX*: eligible mantissa only; otherwise remain in mantissa.</text>
+<text x="280" y="201" font-size="14">BSP*: return when no exponent digits remain to delete.</text>
+<text x="280" y="222" font-size="14">Inactive EEX behavior remains unresolved.</text>
+</svg>

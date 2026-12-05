@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 184" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#222">
+<text x="280" y="18" font-size="15">Same stored value: 12345.6789</text>
+<text x="62" y="54" font-size="15">FIX 2</text>
+<rect x="120" y="30" width="220" height="36" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="230.0" y="53.0" font-size="15">12345.68</text>
+<text x="450" y="54" font-size="13">Two fractional digits</text>
+<text x="62" y="102" font-size="15">SCI 2</text>
+<rect x="120" y="78" width="220" height="36" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="230.0" y="101.0" font-size="15">1.23 E04</text>
+<text x="450" y="102" font-size="13">Normalized significand</text>
+<text x="62" y="150" font-size="15">ENG 2</text>
+<rect x="120" y="126" width="220" height="36" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="230.0" y="149.0" font-size="15">12.3 E03</text>
+<text x="450" y="150" font-size="13">Exponent multiple of three</text>
+</svg>

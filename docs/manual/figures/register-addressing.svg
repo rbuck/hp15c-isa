@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 212" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#222">
+<rect x="15" y="15" width="155" height="36" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="92.5" y="38.0" font-size="15">RCL 3</text>
+<rect x="15" y="79" width="155" height="36" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="92.5" y="102.0" font-size="15">RCL (I)</text>
+<rect x="207" y="79" width="145" height="36" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="279.5" y="102.0" font-size="15">I = 3</text>
+<rect x="400" y="15" width="145" height="36" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="472.5" y="38.0" font-size="15">R3</text>
+<path d="M170 33 L400 33 M392.9 36.7 L400 33 L392.9 29.3" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M170 97 L207 97 M199.9 100.7 L207 97 L199.9 93.3" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M352 97 L400 51 M397.4 58.6 L400 51 L392.3 53.2" stroke="#666" stroke-width="1.5" fill="none"/>
+<rect x="15" y="143" width="155" height="36" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="92.5" y="166.0" font-size="15">RCL I</text>
+<rect x="207" y="143" width="145" height="36" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="279.5" y="166.0" font-size="15">I = 3</text>
+<path d="M170 161 L207 161 M199.9 164.7 L207 161 L199.9 157.3" stroke="#666" stroke-width="1.5" fill="none"/>
+<text x="280" y="202" font-size="14">Direct I access returns I itself, not the selected register.</text>
+</svg>

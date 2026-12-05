@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#222">
+<rect x="25" y="15" width="240" height="36" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="145.0" y="38.0" font-size="15">Lift enabled</text>
+<rect x="295" y="15" width="240" height="36" rx="4" fill="#f2f2f2" stroke="#929292"/><text x="415.0" y="38.0" font-size="15">Lift disabled</text>
+<path d="M145 51 L145 85 M141.3 77.9 L145 85 L148.7 77.9" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M415 51 L415 85 M411.3 77.9 L415 85 L418.7 77.9" stroke="#666" stroke-width="1.5" fill="none"/>
+<rect x="25" y="85" width="240" height="40" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="145.0" y="110.0" font-size="15">Lift, then replace X</text>
+<rect x="295" y="85" width="240" height="40" rx="4" fill="#dbe8f4" stroke="#929292"/><text x="415.0" y="110.0" font-size="15">Replace X only</text>
+<text x="280" y="73" font-size="13">New entry or recall</text>
+<text x="280" y="151" font-size="15">ENTER and CLX disable subsequent lift.</text>
+<text x="280" y="174" font-size="15">ADD and RDN enable subsequent lift.</text>
+<text x="280" y="194" font-size="13">See individual instructions for other transitions.</text>
+</svg>
