@@ -35,3 +35,18 @@ For each verified native form, record the canonical instruction, historical list
 == Architectural revision history
 
 The current draft establishes the typed instruction catalog, canonical assembly vocabulary, historical keyboard profile and provisional computational semantics. Subsequent revisions will reconcile engine implementation and conformance evidence before a stable ISA release.
+
+== Provisional specification status
+
+This edition is an architectural draft, not a frozen ISA 1.0 specification. The typed instruction catalog, canonical vocabulary, keyboard profile and reference documentation establish the baseline for engine integration. Structural completeness does not imply verified execution semantics.
+
+The following work remains before a stable release:
+
+- Integrate the public ISA crate into the private engine and exercise typed instruction dispatch.
+- Resolve outstanding state transformations using implementation and conformance evidence.
+- Verify numerical behavior, exceptional conditions, complex and matrix operations, and iterative operations against independent references.
+- Complete context-dependent keyboard mappings and verify native instruction encodings separately from displayed keycodes.
+- Reconcile the catalog, generated code and manual with the resulting evidence.
+- Complete PDF indexes and review both publication formats for layout and cross-reference consistency.
+
+Hardware-dependent verification is not a prerequisite for beginning engine integration. Unverified behavior must remain explicitly provisional. A stable release requires a separate review of the remaining compatibility claims.
