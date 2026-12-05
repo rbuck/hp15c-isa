@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#222">
+<path d="M55 190 L505 190" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M140 215 L140 20" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M140 190 L380 65" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M380 65 L380 190" stroke="#666" stroke-width="1.5" fill="none"/>
+<path d="M140 65 L380 65" stroke="#666" stroke-width="1.5" fill="none"/>
+<circle cx="380" cy="65" r="4" fill="#285b82"/>
+<text x="410" y="55">z = a + jb</text>
+<text x="260" y="211">a</text>
+<text x="121" y="70">b</text>
+<text x="478" y="211">Real</text>
+<text x="140" y="15">Imaginary</text>
+<text x="250" y="110">|z|</text>
+
+</svg>

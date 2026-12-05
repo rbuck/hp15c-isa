@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#222">
+<text x="90" y="22">Y</text>
+<rect x="35" y="36" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="62.5" y="62">1</text>
+<rect x="90" y="36" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="117.5" y="62">2</text>
+<rect x="35" y="78" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="62.5" y="104">3</text>
+<rect x="90" y="78" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="117.5" y="104">4</text>
+<text x="270" y="22">X</text>
+<rect x="215" y="36" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="242.5" y="62">5</text>
+<rect x="270" y="36" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="297.5" y="62">6</text>
+<rect x="215" y="78" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="242.5" y="104">7</text>
+<rect x="270" y="78" width="55" height="42" rx="3" fill="#f2f2f2" stroke="#929292"/>
+<text x="297.5" y="104">8</text>
+<text x="450" y="22">R</text>
+<rect x="395" y="36" width="55" height="42" rx="3" fill="#dbe8f4" stroke="#929292"/>
+<text x="422.5" y="62">19</text>
+<rect x="450" y="36" width="55" height="42" rx="3" fill="#dbe8f4" stroke="#929292"/>
+<text x="477.5" y="62">22</text>
+<rect x="395" y="78" width="55" height="42" rx="3" fill="#dbe8f4" stroke="#929292"/>
+<text x="422.5" y="104">43</text>
+<rect x="450" y="78" width="55" height="42" rx="3" fill="#dbe8f4" stroke="#929292"/>
+<text x="477.5" y="104">50</text>
+<text x="180" y="84">x</text>
+<text x="360" y="84">=</text>
+<text x="280" y="155">R(1,1) = 1 x 5 + 2 x 7 = 19</text>
+
+</svg>

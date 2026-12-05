@@ -22,6 +22,10 @@ Stack lift is a separate state from numeric entry. ENTER duplicates X and disabl
 
 #figure(image("../figures/complex-stack.svg", width: 100%), caption: [Corresponding real and imaginary stack components.])
 
+A complex value z = a + jb has real component a and imaginary component b. Its magnitude is the distance from the origin in the complex plane.
+
+#figure(image("../figures/complex-plane.svg", width: 100%), caption: [Complex value in the Cartesian plane.])
+
 == Storage architecture
 
 Data registers are addressed directly or through the index register I. Register allocation shares finite memory with programs and numerical workspaces. The historical architecture uses seven-byte register units; exact allocation boundaries remain subject to verification. Complex mode requires additional storage. Five named matrices, A through E, hold real elements in shared memory. The provisional matrix specification defines one-based element addressing through R0 and R1, stack-addressed access, persistent result matrix selection and row-major sequential access. Matrix descriptors identify current matrix contents rather than duplicating them. Allocation and aliasing constraints are operation dependent.
@@ -33,6 +37,10 @@ Direct operands identify a register explicitly. I denotes the index register its
 #figure(image("../figures/register-addressing.svg", width: 100%), caption: [Direct and indirect register recall with I equal to 3.])
 
 #figure(image("../figures/matrix-addressing.svg", width: 100%), caption: [Matrix identity and one-based element addressing.])
+
+Matrix multiplication combines rows of Y with columns of X. In this example both inputs are two by two; the designated result matrix R is distinct from both inputs.
+
+#figure(image("../figures/matrix-product.svg", width: 100%), caption: [Worked matrix multiplication example.])
 
 == Execution state
 
@@ -47,6 +55,14 @@ The numeric entry diagram summarizes the provisional entry transitions. Digit en
 Programs consist of ordered typed instructions. Labels identify branch and subroutine targets. GTO transfers control; GSB establishes a return location; RTN returns from a subroutine. Conditional tests and loop-control operations may skip the next instruction. SOLVE and INTEGRATE invoke a labeled numerical subroutine repeatedly, supplying trial arguments through the stack. Their numerical algorithms and some side effects remain provisional.
 
 #figure(image("../figures/conditional-execution.svg", width: 100%), caption: [Conditional execution and skipping one instruction.])
+
+SOLVE searches for a zero of a labeled real function. For example, initial estimates 1 and 2 bracket the positive root of x squared minus 2. The figure illustrates the mathematical problem, not the historical iteration sequence.
+
+#figure(image("../figures/solve-root.svg", width: 100%), caption: [Root finding for a simple quadratic function.])
+
+INTEGRATE approximates the definite integral of a labeled function over the limits supplied in Y and X. For x squared on the interval from 0 to 1, the exact mathematical integral is 1/3. The shaded region illustrates the integral, not a particular quadrature algorithm.
+
+#figure(image("../figures/integrate-area.svg", width: 100%), caption: [Definite integral over a finite interval.])
 
 == Execution profiles
 
