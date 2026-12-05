@@ -1,4 +1,4 @@
-use crate::{Digit, DisplayPrecision, FlagSelector, Label, MatrixId, Register, StorageOperation};
+use crate::{Digit, FlagSelector, FormatPrecision, Label, MatrixId, Register, StorageOperation};
 
 pub(crate) trait ParseOperand: Sized {
     fn parse_operand(token: &str) -> Option<Self>;
@@ -13,7 +13,7 @@ impl ParseOperand for Digit {
     }
 }
 
-impl ParseOperand for DisplayPrecision {
+impl ParseOperand for FormatPrecision {
     fn parse_operand(token: &str) -> Option<Self> {
         Self::new(Digit::parse_operand(token)?.value())
     }

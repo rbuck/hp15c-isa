@@ -1,5 +1,5 @@
 use hp15c_isa::{
-    Digit, DisplayPrecision, FlagSelector, Instruction, Label, Register, StorageOperation,
+    Digit, FlagSelector, FormatPrecision, Instruction, Label, Register, StorageOperation,
 };
 
 #[test]
@@ -23,7 +23,7 @@ fn canonical_instruction_formatting() {
         (Instruction::CallIndex, "GSB I"),
         (Instruction::TestXEqZero, "TEQ X, 0"),
         (Instruction::TestXEqY, "TEQ X, Y"),
-        (Instruction::Fix(DisplayPrecision::new(5).unwrap()), "FIX 5"),
+        (Instruction::Fix(FormatPrecision::new(5).unwrap()), "FIX 5"),
         (Instruction::SetFlag(FlagSelector::Index), "SF I"),
     ];
     for (instruction, expected) in cases {

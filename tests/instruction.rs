@@ -1,5 +1,5 @@
 use hp15c_isa::{
-    Digit, DisplayPrecision, FlagSelector, Instruction, Label, Register, StorageOperation,
+    Digit, FlagSelector, FormatPrecision, Instruction, Label, Register, StorageOperation,
 };
 
 #[test]
@@ -17,6 +17,6 @@ fn public_instruction_types() {
         Instruction::SetFlag(FlagSelector::Index),
         Instruction::ClearFlag(FlagSelector::Index)
     );
-    let precision = DisplayPrecision::new(4).unwrap();
+    let precision = FormatPrecision::new(4).unwrap();
     assert_ne!(Instruction::Fix(precision), Instruction::Sci(precision));
 }

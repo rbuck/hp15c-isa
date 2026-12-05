@@ -1,4 +1,4 @@
-use crate::{Digit, DisplayPrecision, FlagSelector, Label, MatrixId, Register, StorageOperation};
+use crate::{Digit, FlagSelector, FormatPrecision, Label, MatrixId, Register, StorageOperation};
 use std::fmt::{self, Display, Formatter};
 
 impl Display for Digit {
@@ -7,7 +7,7 @@ impl Display for Digit {
     }
 }
 
-impl Display for DisplayPrecision {
+impl Display for FormatPrecision {
     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
         write!(f, "{}", self.value())
     }

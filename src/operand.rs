@@ -51,13 +51,13 @@ pub enum StorageOperation {
     Divide,
 }
 
-/// A validated architectural display precision.
+/// A validated architectural format precision.
 ///
 /// All three display modes accept operands from 0 to 9.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct DisplayPrecision(u8);
+pub struct FormatPrecision(u8);
 
-impl DisplayPrecision {
+impl FormatPrecision {
     pub const MIN: Self = Self(0);
     pub const MAX: Self = Self(9);
 
@@ -93,7 +93,7 @@ mod tests {
                 (value <= 9).then_some(value)
             );
             assert_eq!(
-                DisplayPrecision::new(value).map(DisplayPrecision::value),
+                FormatPrecision::new(value).map(FormatPrecision::value),
                 (value <= 9).then_some(value)
             );
         }

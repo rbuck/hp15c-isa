@@ -303,7 +303,7 @@ stack_effect = { after = ["t", "z", "y", "r"], scope = "Successful real-mode exe
 variant = "Fix"
 mnemonic = "FIX"
 category = "display"
-operands = ["DisplayPrecision"]
+operands = ["FormatPrecision"]
 programmable = true
 status = "provisional"
 semantics = { summary = "Select fixed-point display with the specified number of decimal places.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
@@ -314,7 +314,7 @@ stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode exe
 variant = "Sci"
 mnemonic = "SCI"
 category = "display"
-operands = ["DisplayPrecision"]
+operands = ["FormatPrecision"]
 programmable = true
 status = "provisional"
 semantics = { summary = "Select scientific display with the specified number of digits after the leading digit.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }
@@ -325,7 +325,7 @@ stack_effect = { after = ["t", "z", "y", "x"], scope = "Successful real-mode exe
 variant = "Eng"
 mnemonic = "ENG"
 category = "display"
-operands = ["DisplayPrecision"]
+operands = ["FormatPrecision"]
 programmable = true
 status = "provisional"
 semantics = { summary = "Select engineering display with an exponent divisible by three and the specified precision.", scope = "Successful real-mode execution; numeric entry complete; valid operands", status = "provisional" }

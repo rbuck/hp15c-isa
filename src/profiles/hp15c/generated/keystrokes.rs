@@ -2,7 +2,7 @@
 
 use super::PhysicalKey;
 use crate::{
-    Digit, DisplayPrecision, FlagSelector, Instruction, Label, MatrixId, Register, StorageOperation,
+    Digit, FlagSelector, FormatPrecision, Instruction, Label, MatrixId, Register, StorageOperation,
 };
 
 /// Provisional historical key sequence for an instruction.
@@ -150,94 +150,94 @@ pub fn keystrokes(instruction: Instruction) -> Option<&'static [PhysicalKey]> {
         value if value == Instruction::Recall(Register::Decimal(Digit::new(9).unwrap())) => {
             Some(&[Rcl, DecimalPoint, Digit9])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(0).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(0).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit0])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(0).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(0).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit0])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(0).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(0).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit0])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(1).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(1).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit1])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(1).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(1).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit1])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(1).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(1).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit1])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(2).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(2).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit2])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(2).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(2).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit2])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(2).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(2).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit2])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(3).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(3).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit3])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(3).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(3).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit3])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(3).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(3).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit3])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(4).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(4).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit4])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(4).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(4).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit4])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(4).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(4).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit4])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(5).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(5).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit5])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(5).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(5).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit5])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(5).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(5).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit5])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(6).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(6).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit6])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(6).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(6).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit6])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(6).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(6).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit6])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(7).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(7).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit7])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(7).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(7).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit7])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(7).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(7).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit7])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(8).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(8).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit8])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(8).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(8).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit8])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(8).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(8).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit8])
         }
-        value if value == Instruction::Fix(DisplayPrecision::new(9).unwrap()) => {
+        value if value == Instruction::Fix(FormatPrecision::new(9).unwrap()) => {
             Some(&[ShiftF, Digit7, Digit9])
         }
-        value if value == Instruction::Sci(DisplayPrecision::new(9).unwrap()) => {
+        value if value == Instruction::Sci(FormatPrecision::new(9).unwrap()) => {
             Some(&[ShiftF, Digit8, Digit9])
         }
-        value if value == Instruction::Eng(DisplayPrecision::new(9).unwrap()) => {
+        value if value == Instruction::Eng(FormatPrecision::new(9).unwrap()) => {
             Some(&[ShiftF, Digit9, Digit9])
         }
         Instruction::TestXNeZero => Some(&[ShiftG, Subtract, Digit0]),

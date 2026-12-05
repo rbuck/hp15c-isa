@@ -8,6 +8,6 @@ pub mod profiles;
 
 pub use instruction::{Instruction, Mnemonic};
 pub use operand::{
-    Digit, DisplayPrecision, FlagSelector, Label, MatrixId, Register, StorageOperation,
+    Digit, FlagSelector, FormatPrecision, Label, MatrixId, Register, StorageOperation,
 };
 pub use parse_error::ParseInstructionError;
