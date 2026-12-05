@@ -551,6 +551,24 @@ def format_rust(source):
     return result.stdout
 
 
+def audit_side_effects(rows):
+    unresolved = set()
+    print("Architectural side effects (instruction variants):")
+    for field in ("last_x", "stack_lift", "storage", "mode", "program_counter", "flags"):
+        missing = sorted(row["variant"] for row in rows
+                         if field not in row.get("side_effects", {}))
+        pending = sorted(row["variant"] for row in rows
+                         if row.get("side_effects", {}).get(field) == "pending")
+        unresolved.update(missing + pending)
+        print(f"  {field}: {len(missing)} missing, {len(pending)} pending")
+        for variant in missing:
+            print(f"    Missing: {variant}")
+        for variant in pending:
+            print(f"    Pending: {variant}")
+    print(f"Variants with unresolved side effects: {len(unresolved)}/{len(rows)}")
+    return unresolved
+
+
 def audit_architecture(rows, keys, mappings):
     forms = list(canonical_forms(rows))
     require(len(forms) == len(set(forms)), "Duplicate canonical forms")
@@ -569,21 +587,28 @@ def audit_architecture(rows, keys, mappings):
     print(f"Unmapped canonical forms: {len(missing)}")
     for form in missing:
         print(f"  {form}")
-    audit_transformations(rows)
+    unresolved = audit_side_effects(rows)
+    pending = audit_transformations(rows)
+    print("Native encoding verification: not tracked by the current catalog")
+    return unresolved or pending
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--audit-architecture", action="store_true")
+    parser.add_argument("--require-resolved-architecture", action="store_true",
+                        help="Require resolved side effects and stack transformations")
     parser.add_argument("--audit-transformations", action="store_true")
     parser.add_argument("--require-resolved-transformations", action="store_true")
     args = parser.parse_args()
     try:
         rows = load_catalog()
-        if args.audit_architecture:
+        if args.audit_architecture or args.require_resolved_architecture:
             keys = load_keyboard()
-            audit_architecture(rows, keys, load_keystrokes(rows, keys))
+            unresolved = audit_architecture(rows, keys, load_keystrokes(rows, keys))
+            if args.require_resolved_architecture:
+                require(not unresolved, "Unresolved architectural properties")
             return
         if args.audit_transformations or args.require_resolved_transformations:
             pending = audit_transformations(rows)
