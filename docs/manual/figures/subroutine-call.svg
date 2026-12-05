@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 238" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#222">
+<text x="130" y="20" font-size="16">Caller</text>
+<text x="430" y="20" font-size="16">Subroutine</text>
+<rect x="40" y="35" width="180" height="38" rx="4" fill="#dbe8f4" stroke="#999"/>
+<text x="130.0" y="59.0" font-size="16">GSB A</text>
+<rect x="40" y="150" width="180" height="38" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="130.0" y="174.0" font-size="16">Next instruction</text>
+<rect x="340" y="35" width="180" height="38" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="430.0" y="59.0" font-size="16">LBL A</text>
+<rect x="340" y="90" width="180" height="38" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="430.0" y="114.0" font-size="16">Body</text>
+<rect x="340" y="150" width="180" height="38" rx="4" fill="#dbe8f4" stroke="#999"/>
+<text x="430.0" y="174.0" font-size="16">RTN</text>
+<path d="M220 54 H340 M333 50 L340 54 L333 58 M430 73 V90 M426 83 L430 90 L434 83 M430 128 V150 M426 143 L430 150 L434 143 M340 169 H220 M227 165 L220 169 L227 173" stroke="#666" stroke-width="1.5" fill="none"/>
+<text x="280" y="44" font-size="14">Call</text>
+<text x="280" y="159" font-size="14">Return</text>
+<text x="280" y="220" font-size="16">GSB saves the continuation; RTN restores it.</text>
+</svg>

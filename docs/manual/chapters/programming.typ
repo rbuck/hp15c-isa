@@ -28,7 +28,23 @@ A portable program is an ordered sequence of typed instructions. Canonical text 
 
 == Calling conventions
 
-Subroutines communicate through the operational stack and explicitly addressed storage. Callers and callees must agree on inputs, outputs and modified state. There is no general-purpose automatic local-variable frame. Numerical subroutines used by SOLVE and INTEGRATE receive trial arguments through the stack and return a function value in X.
+Subroutines communicate through the operational stack and explicitly addressed storage. Callers and callees must agree on inputs, outputs and modified state. There is no general-purpose automatic local-variable frame. A subroutine call saves a continuation address separately from the operational stack. RTN resumes execution at that continuation when a saved return address is available.
+
+#figure(image("../figures/subroutine-call.svg", width: 100%), caption: [Subroutine call and return.])
+
+Nested calls save independent continuation addresses in last-in, first-out order. The diagram shows two nested calls, not the maximum supported depth. Return-stack overflow and return without a saved address are separate execution conditions.
+
+#figure(image("../figures/nested-returns.svg", width: 100%), caption: [Logical return stack during nested calls.])
+
+=== Worked example: square a value
+
+A caller executes `GSB A` with X equal to 3. The subroutine is `LBL A`, `ENTER`, `MUL`, `RTN`. ENTER duplicates X into Y; MUL consumes the two operands and leaves 9 in X. LAST X records the previous X value of 3. The initial values of T, Z, Y and LAST X are chosen as zero for this example. The caller must arrange its continuation so that execution does not inadvertently fall through into the subroutine body.
+
+#figure(image("../figures/subroutine-stack-trace.svg", width: 100%), caption: [Worked scalar stack trace. Blue cells indicate changed values.])
+
+The trace shows architectural values rather than native program addresses or storage bytes. It is a worked mathematical example, not a hardware conformance measurement.
+
+ Numerical subroutines used by SOLVE and INTEGRATE receive trial arguments through the stack and return a function value in X.
 
 == Computational interfaces
 

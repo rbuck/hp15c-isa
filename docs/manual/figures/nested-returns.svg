@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#222">
+<text x="58" y="20" font-size="14">Caller</text>
+<rect x="8" y="36" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="58.0" y="59.0" font-size="16">-</text>
+<rect x="8" y="78" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="58.0" y="101.0" font-size="16">-</text>
+<text x="169" y="20" font-size="14">Call A</text>
+<rect x="119" y="36" width="100" height="36" rx="4" fill="#dbe8f4" stroke="#999"/>
+<text x="169.0" y="59.0" font-size="16">Caller</text>
+<rect x="119" y="78" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="169.0" y="101.0" font-size="16">-</text>
+<text x="280" y="20" font-size="14">Call B</text>
+<rect x="230" y="36" width="100" height="36" rx="4" fill="#dbe8f4" stroke="#999"/>
+<text x="280.0" y="59.0" font-size="16">A</text>
+<rect x="230" y="78" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="280.0" y="101.0" font-size="16">Caller</text>
+<text x="391" y="20" font-size="14">Return B</text>
+<rect x="341" y="36" width="100" height="36" rx="4" fill="#dbe8f4" stroke="#999"/>
+<text x="391.0" y="59.0" font-size="16">Caller</text>
+<rect x="341" y="78" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="391.0" y="101.0" font-size="16">-</text>
+<text x="502" y="20" font-size="14">Return A</text>
+<rect x="452" y="36" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="502.0" y="59.0" font-size="16">-</text>
+<rect x="452" y="78" width="100" height="36" rx="4" fill="#f2f2f2" stroke="#999"/>
+<text x="502.0" y="101.0" font-size="16">-</text>
+<text x="280" y="140" font-size="15">Top row: next saved continuation</text>
+<text x="280" y="164" font-size="15">Return addresses are separate from T, Z, Y and X.</text>
+</svg>
