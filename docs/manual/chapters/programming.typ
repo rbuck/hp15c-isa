@@ -20,7 +20,7 @@ The same mnemonic can identify distinct typed instruction forms. A register oper
 
 The canonical text `STO USER A` identifies programmed sequential matrix access. The USER token is not an independent physical key in this instruction sequence. The keyboard profile must account for program entry context when translating this form.
 
-The .rpn file convention does not yet define a complete source-file grammar for comments, directives or numeric literals. Those assembler-level conventions remain separate from the single-instruction parser.
+The iQ-15C engine program parser uses semicolons for comments, for example `ADD ; Add the two operands`. Comments are removed before canonical instruction parsing. The ISA single-instruction parser does not accept comments. A complete source-file grammar, including directives and numeric literals, remains outside the scope of the ISA.
 
 == Program representation
 
