@@ -13,9 +13,9 @@ row = 1
 column = 1
 row_span = 1
 keycode = 11
-primary = "\u221ax"
-shift_f = "A"
-shift_g = "x\u00b2"
+primary = "sqrt"
+shift_f = "label_a"
+shift_g = "square"
 
 [[keys]]
 id = "exp"
@@ -23,9 +23,9 @@ row = 1
 column = 2
 row_span = 1
 keycode = 12
-primary = "e\u02e3"
-shift_f = "B"
-shift_g = "LN"
+primary = "exp"
+shift_f = "label_b"
+shift_g = "ln"
 
 [[keys]]
 id = "exp10"
@@ -33,9 +33,9 @@ row = 1
 column = 3
 row_span = 1
 keycode = 13
-primary = "10\u02e3"
-shift_f = "C"
-shift_g = "LOG"
+primary = "pow10"
+shift_f = "label_c"
+shift_g = "log"
 
 [[keys]]
 id = "power"
@@ -43,9 +43,9 @@ row = 1
 column = 4
 row_span = 1
 keycode = 14
-primary = "y\u02e3"
-shift_f = "D"
-shift_g = "%"
+primary = "power"
+shift_f = "label_d"
+shift_g = "percent"
 
 [[keys]]
 id = "reciprocal"
@@ -53,9 +53,9 @@ row = 1
 column = 5
 row_span = 1
 keycode = 15
-primary = "1/x"
-shift_f = "E"
-shift_g = "\u0394%"
+primary = "reciprocal"
+shift_f = "label_e"
+shift_g = "percent_change"
 
 [[keys]]
 id = "chs"
@@ -63,9 +63,9 @@ row = 1
 column = 6
 row_span = 1
 keycode = 16
-primary = "CHS"
-shift_f = "MATRIX"
-shift_g = "ABS"
+primary = "chs"
+shift_f = "matrix"
+shift_g = "abs"
 
 [[keys]]
 id = "digit_7"
@@ -73,9 +73,9 @@ row = 1
 column = 7
 row_span = 1
 keycode = 7
-primary = "7"
-shift_f = "FIX"
-shift_g = "DEG"
+primary = "digit_7"
+shift_f = "fix"
+shift_g = "deg"
 
 [[keys]]
 id = "digit_8"
@@ -83,9 +83,9 @@ row = 1
 column = 8
 row_span = 1
 keycode = 8
-primary = "8"
-shift_f = "SCI"
-shift_g = "RAD"
+primary = "digit_8"
+shift_f = "sci"
+shift_g = "rad"
 
 [[keys]]
 id = "digit_9"
@@ -93,9 +93,9 @@ row = 1
 column = 9
 row_span = 1
 keycode = 9
-primary = "9"
-shift_f = "ENG"
-shift_g = "GRD"
+primary = "digit_9"
+shift_f = "eng"
+shift_g = "grd"
 
 [[keys]]
 id = "divide"
@@ -103,10 +103,10 @@ row = 1
 column = 10
 row_span = 1
 keycode = 10
-primary = "\u00f7"
-shift_f = "SOLVE"
-shift_g = "x\u2264y"
 ascii = "/"
+primary = "divide"
+shift_f = "solve"
+shift_g = "x_le_y"
 
 [[keys]]
 id = "sst"
@@ -114,9 +114,9 @@ row = 2
 column = 1
 row_span = 1
 keycode = 21
-primary = "SST"
-shift_f = "LBL"
-shift_g = "BST"
+primary = "sst"
+shift_f = "lbl"
+shift_g = "bst"
 
 [[keys]]
 id = "gto"
@@ -124,9 +124,9 @@ row = 2
 column = 2
 row_span = 1
 keycode = 22
-primary = "GTO"
-shift_f = "HYP"
-shift_g = "HYP\u207b\u00b9"
+primary = "gto"
+shift_f = "hyp"
+shift_g = "hyp_inverse"
 
 [[keys]]
 id = "sin"
@@ -134,9 +134,9 @@ row = 2
 column = 3
 row_span = 1
 keycode = 23
-primary = "SIN"
-shift_f = "DIM"
-shift_g = "SIN\u207b\u00b9"
+primary = "sin"
+shift_f = "dim"
+shift_g = "sin_inverse"
 
 [[keys]]
 id = "cos"
@@ -144,9 +144,9 @@ row = 2
 column = 4
 row_span = 1
 keycode = 24
-primary = "COS"
-shift_f = "(i)"
-shift_g = "COS\u207b\u00b9"
+primary = "cos"
+shift_f = "indirect"
+shift_g = "cos_inverse"
 
 [[keys]]
 id = "tan"
@@ -154,9 +154,9 @@ row = 2
 column = 5
 row_span = 1
 keycode = 25
-primary = "TAN"
-shift_g = "TAN\u207b\u00b9"
-shift_f = "I"
+primary = "tan"
+shift_f = "index"
+shift_g = "tan_inverse"
 
 [[keys]]
 id = "eex"
@@ -164,9 +164,9 @@ row = 2
 column = 6
 row_span = 1
 keycode = 26
-primary = "EEX"
-shift_f = "RESULT"
-shift_g = "\u03c0"
+primary = "eex"
+shift_f = "result"
+shift_g = "pi"
 
 [[keys]]
 id = "digit_4"
@@ -174,9 +174,9 @@ row = 2
 column = 7
 row_span = 1
 keycode = 4
-primary = "4"
-shift_g = "SF"
-shift_f = "x\u2194"
+primary = "digit_4"
+shift_f = "swap_index"
+shift_g = "sf"
 
 [[keys]]
 id = "digit_5"
@@ -184,9 +184,9 @@ row = 2
 column = 8
 row_span = 1
 keycode = 5
-primary = "5"
-shift_f = "DSE"
-shift_g = "CF"
+primary = "digit_5"
+shift_f = "dse"
+shift_g = "cf"
 
 [[keys]]
 id = "digit_6"
@@ -194,9 +194,9 @@ row = 2
 column = 9
 row_span = 1
 keycode = 6
-primary = "6"
-shift_f = "ISG"
-shift_g = "F?"
+primary = "digit_6"
+shift_f = "isg"
+shift_g = "flag_test"
 
 [[keys]]
 id = "multiply"
@@ -204,10 +204,10 @@ row = 2
 column = 10
 row_span = 1
 keycode = 20
-primary = "\u00d7"
-shift_g = "x=0"
 ascii = "*"
-shift_f = "\u222b"
+primary = "multiply"
+shift_f = "integral"
+shift_g = "x_eq_zero"
 
 [[keys]]
 id = "run_stop"
@@ -215,9 +215,9 @@ row = 3
 column = 1
 row_span = 1
 keycode = 31
-primary = "R/S"
-shift_f = "PSE"
-shift_g = "P/R"
+primary = "run_stop"
+shift_f = "pse"
+shift_g = "program_run"
 
 [[keys]]
 id = "gsb"
@@ -225,9 +225,9 @@ row = 3
 column = 2
 row_span = 1
 keycode = 32
-primary = "GSB"
-shift_g = "RTN"
-shift_f = "\u03a3"
+primary = "gsb"
+shift_f = "sigma"
+shift_g = "rtn"
 
 [[keys]]
 id = "roll_down"
@@ -235,9 +235,9 @@ row = 3
 column = 3
 row_span = 1
 keycode = 33
-primary = "R\u2193"
-shift_f = "PRGM"
-shift_g = "R\u2191"
+primary = "roll_down"
+shift_f = "prgm"
+shift_g = "roll_up"
 
 [[keys]]
 id = "exchange_xy"
@@ -245,9 +245,9 @@ row = 3
 column = 4
 row_span = 1
 keycode = 34
-primary = "x\u2194y"
-shift_f = "REG"
-shift_g = "RND"
+primary = "swap_xy"
+shift_f = "reg"
+shift_g = "rnd"
 
 [[keys]]
 id = "backspace"
@@ -255,9 +255,9 @@ row = 3
 column = 5
 row_span = 1
 keycode = 35
-primary = "\u2190"
-shift_f = "PREFIX"
-shift_g = "CLx"
+primary = "backspace"
+shift_f = "prefix"
+shift_g = "clx"
 
 [[keys]]
 id = "enter"
@@ -265,9 +265,9 @@ row = 3
 column = 6
 row_span = 2
 keycode = 36
-primary = "ENTER"
-shift_f = "RAN#"
-shift_g = "LSTx"
+primary = "enter"
+shift_f = "random"
+shift_g = "last_x"
 
 [[keys]]
 id = "digit_1"
@@ -275,9 +275,9 @@ row = 3
 column = 7
 row_span = 1
 keycode = 1
-primary = "1"
-shift_f = "\u2192R"
-shift_g = "\u2192P"
+primary = "digit_1"
+shift_f = "to_rectangular"
+shift_g = "to_polar"
 
 [[keys]]
 id = "digit_2"
@@ -285,9 +285,9 @@ row = 3
 column = 8
 row_span = 1
 keycode = 2
-primary = "2"
-shift_f = "\u2192H.MS"
-shift_g = "\u2192H"
+primary = "digit_2"
+shift_f = "to_hms"
+shift_g = "to_hours"
 
 [[keys]]
 id = "digit_3"
@@ -295,9 +295,9 @@ row = 3
 column = 9
 row_span = 1
 keycode = 3
-primary = "3"
-shift_f = "\u2192RAD"
-shift_g = "\u2192DEG"
+primary = "digit_3"
+shift_f = "to_rad"
+shift_g = "to_deg"
 
 [[keys]]
 id = "subtract"
@@ -305,10 +305,10 @@ row = 3
 column = 10
 row_span = 1
 keycode = 30
-primary = "\u2212"
-shift_f = "Re\u2194Im"
-shift_g = "TEST"
 ascii = "-"
+primary = "subtract"
+shift_f = "swap_complex"
+shift_g = "test"
 
 [[keys]]
 id = "on"
@@ -316,7 +316,7 @@ row = 4
 column = 1
 row_span = 1
 keycode = 41
-primary = "ON"
+primary = "on"
 
 [[keys]]
 id = "shift_f"
@@ -324,7 +324,7 @@ row = 4
 column = 2
 row_span = 1
 keycode = 42
-primary = "f"
+primary = "shift_f"
 
 [[keys]]
 id = "shift_g"
@@ -332,7 +332,7 @@ row = 4
 column = 3
 row_span = 1
 keycode = 43
-primary = "g"
+primary = "shift_g"
 
 [[keys]]
 id = "sto"
@@ -340,9 +340,9 @@ row = 4
 column = 4
 row_span = 1
 keycode = 44
-primary = "STO"
-shift_f = "FRAC"
-shift_g = "INT"
+primary = "sto"
+shift_f = "frac"
+shift_g = "int"
 
 [[keys]]
 id = "rcl"
@@ -350,9 +350,9 @@ row = 4
 column = 5
 row_span = 1
 keycode = 45
-primary = "RCL"
-shift_f = "USER"
-shift_g = "MEM"
+primary = "rcl"
+shift_f = "user"
+shift_g = "mem"
 
 [[keys]]
 id = "digit_0"
@@ -360,9 +360,9 @@ row = 4
 column = 7
 row_span = 1
 keycode = 0
-primary = "0"
-shift_f = "x!"
-shift_g = "x\u0305"
+primary = "digit_0"
+shift_f = "factorial"
+shift_g = "mean"
 
 [[keys]]
 id = "decimal_point"
@@ -370,9 +370,9 @@ row = 4
 column = 8
 row_span = 1
 keycode = 48
-primary = "."
-shift_f = "y,r"
-shift_g = "s"
+primary = "decimal"
+shift_f = "y_r"
+shift_g = "stddev"
 
 [[keys]]
 id = "sigma_add"
@@ -380,9 +380,9 @@ row = 4
 column = 9
 row_span = 1
 keycode = 49
-primary = "\u03a3+"
-shift_f = "L.R."
-shift_g = "\u03a3\u2212"
+primary = "sigma_plus"
+shift_f = "linear_regression"
+shift_g = "sigma_minus"
 
 [[keys]]
 id = "add"
@@ -390,7 +390,7 @@ row = 4
 column = 10
 row_span = 1
 keycode = 40
-primary = "+"
 ascii = "+"
-shift_f = "Py,x"
-shift_g = "Cy,x"
+primary = "add"
+shift_f = "permutation"
+shift_g = "combination"

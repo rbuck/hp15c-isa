@@ -9,3 +9,8 @@ pub use keyboard::PhysicalKey;
 mod keystrokes;
 
 pub use keystrokes::keystrokes;
+
+#[path = "generated/assets.rs"]
+mod assets;
+
+pub use assets::{KEYCAPS, Legend, MARKINGS, SYMBOLS};

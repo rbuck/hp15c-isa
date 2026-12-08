@@ -6,6 +6,10 @@ import json
 from pathlib import Path
 import subprocess
 import tomllib
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from asset_inventory import keyboard as asset_keyboard, inventory, html as legend_html
 
 from html_manual import render
 from keyboard_art import keyboard_svg
@@ -22,7 +26,7 @@ def load(path):
 
 def generate():
     isa = load("isa/isa.toml")
-    keyboard = load("profiles/hp15c/keyboard.toml")
+    keyboard = asset_keyboard()
     keystrokes = load("profiles/hp15c/keystrokes.toml")
     data = {
         "isa": isa["isa"],
@@ -38,6 +42,16 @@ def generate():
         keyboard_svg(keyboard["keys"], keyboard["keyboard"]["rows"],
                      keyboard["keyboard"]["columns"]), encoding="utf-8"
     )
+    symbols, caps, markings = inventory()
+    from html import escape
+    sections = []
+    for title, values in (("Symbols", {k: escape(v) for k, v in symbols.items()}),
+                          ("Keycaps", {k: legend_html(v) for k, v in caps.items()}),
+                          ("Markings", {k: escape(v["text"]) for k, v in markings.items()})):
+        sections.append(f"<h2>{title}</h2><dl>" + "".join(f"<dt>{escape(k)}</dt><dd>{v}</dd>" for k, v in values.items()) + "</dl>")
+    (target.parent / "assets.html").write_text(
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>HP-15C assets</title><h1>HP-15C asset reference</h1>"
+        + (target.parent / "keyboard.svg").read_text(encoding="utf-8") + "".join(sections) + "</html>", encoding="utf-8")
     data["instructions"] = entries(isa["instructions"], keyboard["keys"],
                                    keystrokes["mappings"], target.parent)
     target.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")

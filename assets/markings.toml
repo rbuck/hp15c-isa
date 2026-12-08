@@ -5,7 +5,7 @@ source = "https://archived.hpcalc.org/greendyk/hp15c/304-contents.html"
 # Text and covered keys are inferred from the keyboard layout.
 [markings.clear]
 text = "CLEAR"
-keys = ["gsb", "roll_down", "swap_xy", "backspace"]
+keys = ["gsb", "roll_down", "exchange_xy", "backspace"]
 source_class = "hp-body-clear-pic"
 
 [markings.brand]
