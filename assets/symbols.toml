@@ -1,0 +1,20 @@
+schema_version = 1
+source = "https://archived.hpcalc.org/greendyk/hp15c/304-contents.html"
+
+[symbols]
+radical = "√"
+delta = "Δ"
+sigma = "Σ"
+pi = "π"
+integral = "∫"
+multiply = "×"
+divide = "÷"
+minus = "−"
+less_equal = "≤"
+arrow_left = "←"
+arrow_right = "→"
+arrow_up = "↑"
+arrow_down = "↓"
+arrow_bidirectional = "↔"
+middle_dot = "·"
+x_bar = "x̄"

@@ -1,0 +1,12 @@
+schema_version = 1
+source = "https://archived.hpcalc.org/greendyk/hp15c/304-contents.html"
+
+# The HTML represents this grouping as a CSS graphic.
+# Text and covered keys are inferred from the keyboard layout.
+[markings.clear]
+text = "CLEAR"
+keys = ["gsb", "roll_down", "swap_xy", "backspace"]
+source_class = "hp-body-clear-pic"
+
+[markings.brand]
+text = "HEWLETT·PACKARD"

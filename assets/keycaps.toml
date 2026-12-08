@@ -1,0 +1,186 @@
+schema_version = 1
+source = "https://archived.hpcalc.org/greendyk/hp15c/304-contents.html"
+
+# Text shorthand or structured typographical parts.
+[keycaps]
+label_a = "A"
+label_b = "B"
+ln = "LN"
+label_c = "C"
+log = "LOG"
+label_d = "D"
+percent = "%"
+reciprocal = "1/x"
+label_e = "E"
+chs = "CHS"
+matrix = "MATRIX"
+abs = "ABS"
+digit_7 = "7"
+fix = "FIX"
+deg = "DEG"
+digit_8 = "8"
+sci = "SCI"
+rad = "RAD"
+digit_9 = "9"
+eng = "ENG"
+grd = "GRD"
+solve = "SOLVE"
+sst = "SST"
+lbl = "LBL"
+bst = "BST"
+gto = "GTO"
+hyp = "HYP"
+sin = "SIN"
+dim = "DIM"
+cos = "COS"
+indirect = "(i)"
+tan = "TAN"
+index = "I"
+eex = "EEX"
+result = "RESULT"
+digit_4 = "4"
+sf = "SF"
+digit_5 = "5"
+dse = "DSE"
+cf = "CF"
+digit_6 = "6"
+isg = "ISG"
+flag_test = "F?"
+x_eq_zero = "x=0"
+run_stop = "R/S"
+pse = "PSE"
+program_run = "P/R"
+gsb = "GSB"
+rtn = "RTN"
+prgm = "PRGM"
+reg = "REG"
+rnd = "RND"
+prefix = "PREFIX"
+clx = "CLx"
+enter = "ENTER"
+random = "RAN#"
+last_x = "LSTx"
+digit_1 = "1"
+digit_2 = "2"
+digit_3 = "3"
+test = "TEST"
+on = "ON"
+shift_f = "f"
+shift_g = "g"
+sto = "STO"
+frac = "FRAC"
+int = "INT"
+rcl = "RCL"
+user = "USER"
+mem = "MEM"
+digit_0 = "0"
+factorial = "x!"
+y_r = "y,r"
+stddev = "s"
+linear_regression = "L.R."
+add = "+"
+
+[keycaps.sqrt]
+parts = [{ symbol = "radical" }, { text = "x" }]
+
+[keycaps.exp]
+parts = [{ text = "e" }, { superscript = "x" }]
+
+[keycaps.pow10]
+parts = [{ text = "10" }, { superscript = "x" }]
+
+[keycaps.power]
+parts = [{ text = "y" }, { superscript = "x" }]
+
+[keycaps.square]
+parts = [{ text = "x" }, { superscript = "2" }]
+
+[keycaps.percent_change]
+parts = [{ symbol = "delta" }, { text = "%" }]
+
+[keycaps.x_le_y]
+parts = [{ text = "x" }, { symbol = "less_equal" }, { text = "y" }]
+
+[keycaps.swap_index]
+parts = [{ text = "x" }, { symbol = "arrow_bidirectional" }]
+
+[keycaps.swap_xy]
+parts = [{ text = "x" }, { symbol = "arrow_bidirectional" }, { text = "y" }]
+
+[keycaps.swap_complex]
+parts = [{ text = "RE" }, { symbol = "arrow_bidirectional" }, { text = "Im" }]
+
+[keycaps.roll_down]
+parts = [{ text = "R" }, { symbol = "arrow_down" }]
+
+[keycaps.roll_up]
+parts = [{ text = "R" }, { symbol = "arrow_up" }]
+
+[keycaps.backspace]
+parts = [{ symbol = "arrow_left" }]
+
+[keycaps.decimal]
+parts = [{ symbol = "middle_dot" }]
+
+[keycaps.mean]
+parts = [{ symbol = "x_bar" }]
+
+[keycaps.subtract]
+parts = [{ symbol = "minus" }]
+
+[keycaps.sigma_plus]
+parts = [{ symbol = "sigma" }, { text = "+" }]
+
+[keycaps.sigma_minus]
+parts = [{ symbol = "sigma" }, { symbol = "minus" }]
+
+[keycaps.permutation]
+parts = [{ text = "P" }, { subscript = "y,x" }]
+
+[keycaps.combination]
+parts = [{ text = "C" }, { subscript = "y,x" }]
+
+[keycaps.pi]
+parts = [{ symbol = "pi" }]
+
+[keycaps.sigma]
+parts = [{ symbol = "sigma" }]
+
+[keycaps.integral]
+parts = [{ symbol = "integral" }]
+
+[keycaps.multiply]
+parts = [{ symbol = "multiply" }]
+
+[keycaps.divide]
+parts = [{ symbol = "divide" }]
+
+[keycaps.hyp_inverse]
+parts = [{ text = "HYP" }, { superscript = "−1" }]
+
+[keycaps.sin_inverse]
+parts = [{ text = "SIN" }, { superscript = "−1" }]
+
+[keycaps.cos_inverse]
+parts = [{ text = "COS" }, { superscript = "−1" }]
+
+[keycaps.tan_inverse]
+parts = [{ text = "TAN" }, { superscript = "−1" }]
+
+[keycaps.to_rectangular]
+parts = [{ symbol = "arrow_right" }, { text = "R" }]
+
+[keycaps.to_polar]
+parts = [{ symbol = "arrow_right" }, { text = "P" }]
+
+[keycaps.to_hms]
+parts = [{ symbol = "arrow_right" }, { text = "H.MS" }]
+
+[keycaps.to_hours]
+parts = [{ symbol = "arrow_right" }, { text = "H" }]
+
+[keycaps.to_rad]
+parts = [{ symbol = "arrow_right" }, { text = "RAD" }]
+
+[keycaps.to_deg]
+parts = [{ symbol = "arrow_right" }, { text = "DEG" }]
