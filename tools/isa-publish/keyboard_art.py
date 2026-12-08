@@ -10,14 +10,16 @@ def key_art(key, x=0, y=0, width=72, height=66):
     lower = svg(key.get('shift_g_parts', []))
     fill = {'shift_f': '#d5a43b', 'shift_g': '#4384ae'}.get(key['id'], '#292827')
     ink = '#171717' if key['id'] in ('shift_f', 'shift_g') else '#ffffff'
-    size = 13 if len(key['primary']) > 4 else 17
+    is_enter = key['id'] == 'enter'
+    size = 13 if is_enter else 14
+    baseline = height / 2 + (5 if is_enter else 8)
     return f'''<g transform="translate({x} {y})">
 <title>{escape(key['id'])}: {escape(key['primary'])}</title>
 <text x="{width/2}" y="12" fill="#edc16b" font-size="11">{upper}</text>
 <rect x="2" y="17" width="{width-4}" height="{height-19}" rx="5" fill="#101010"/>
 <rect x="4" y="19" width="{width-8}" height="{height-24}" rx="4" fill="{fill}" stroke="#64605a"/>
 <path d="M9 24 H{width-9}" stroke="#ffffff" stroke-opacity=".23"/>
-<text x="{width/2}" y="{height/2+5}" font-size="{size}" fill="{ink}">{primary}</text>
+<text x="{width/2}" y="{baseline}" font-size="{size}" fill="{ink}">{primary}</text>
 <text x="{width/2}" y="{height-11}" font-size="11" fill="#8fc9f1">{lower}</text>
 </g>'''
 
