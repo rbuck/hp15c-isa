@@ -8,6 +8,12 @@ Architectural conformance requires agreement with specified instruction identiti
 
 Historical compatibility requires native program behavior, keyboard interpretation, storage constraints, control flow and numerical results to agree with the HP-15C within established tolerances. Documentation, published program fixtures and physical calculator observations provide complementary evidence. Historical encoding verification remains outstanding.
 
+=== Program execution and composition
+
+Native execution conformance shall cover sequential execution across labels, GTO without a saved continuation, GSB with a saved continuation, explicit RTN and automatic RTN both with and without a pending caller.
+
+CPM integration conformance shall additionally cover intentional internal fall-through, isolation of independent images, preservation of authored returns, conditional skips over authored returns, subroutine returns at materialized boundaries, installation into nonempty resident memory, successive installations, exact capacity accounting and rejection without mutation when capacity is insufficient. These are integration requirements, not restrictions on native program editing.
+
 == Numerical accuracy and tolerances
 
 Numerical tests should distinguish exact decimal operations from approximate transcendental and iterative operations. Expected values should be independently established. Tolerances must be justified per operation and precision; no universal tolerance is asserted by this draft.

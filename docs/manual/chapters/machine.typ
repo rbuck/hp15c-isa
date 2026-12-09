@@ -52,7 +52,11 @@ The numeric entry diagram summarizes the provisional entry transitions. Digit en
 
 == Control flow
 
-Programs consist of ordered typed instructions. Labels identify branch and subroutine targets. GTO transfers control; GSB establishes a return location; RTN returns from a subroutine. Conditional tests and loop-control operations may skip the next instruction. SOLVE and INTEGRATE invoke a labeled numerical subroutine repeatedly, supplying trial arguments through the stack. Their numerical algorithms and some side effects remain provisional.
+Program memory is a continuous ordered instruction sequence. Labels identify branch and subroutine targets, not execution boundaries. Encountering LBL during sequential execution does not alter control flow. Execution may intentionally continue across any number of labels. GTO transfers control without saving a return location; GSB saves a continuation and transfers control to a label. RTN resumes the most recently saved continuation, or terminates program execution when no return address remains.
+
+The end of occupied program memory provides an automatic RTN. This return is not an authored instruction and has the return semantics of RTN, rather than those of a resumable R/S stop. An explicit RTN may therefore be omitted at the end of an independently entered program. Appending instructions displaces this automatic boundary. These native rules are described in the HP-15C Owner's Handbook, under Program Boundaries and Subroutines.
+
+Conditional tests and loop-control operations may skip the next instruction. SOLVE and INTEGRATE invoke a labeled numerical subroutine repeatedly, supplying trial arguments through the stack. Their numerical algorithms and some side effects remain provisional.
 
 #figure(image("../figures/conditional-execution.svg", width: 100%), caption: [Conditional execution and skipping one instruction.])
 

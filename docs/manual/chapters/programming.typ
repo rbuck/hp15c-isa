@@ -26,6 +26,26 @@ The iQ-15C engine program parser uses semicolons for comments, for example `ADD 
 
 A portable program is an ordered sequence of typed instructions. Canonical text supports inspection and interchange. Native HP-15C listings and binary encodings are separate representations requiring explicit translation. Program addresses and labels must not be conflated.
 
+=== Intentional fall-through
+
+A program image may contain multiple routines and entry points. For example, the ordered sequence LBL A, SQR, LBL B, SQRT, LBL C, ABS, RTN provides three entry points sharing a common suffix. Entry at A executes SQR, SQRT and ABS; entry at B executes SQRT and ABS; entry at C executes ABS. No additional subroutine call is required. This is legitimate native programming, not an error to be corrected by a linker.
+
+=== Program image composition and boundary preservation
+
+The following requirements apply to iQ-15C computational package management (CPM), not to ordinary native program editing. Independently authored program images are presumed not to coordinate sequential execution across their boundaries. A dependency relationship does not imply physical adjacency, ordering or permission for cross-image fall-through.
+
+- CPM shall materialize a native RTN at each displaced automatic end-of-program-memory boundary when concatenating independent images.
+- CPM shall likewise preserve the displaced boundary of nonempty resident program memory when installing a nonempty linked image.
+- CPM shall preserve authored instructions and sequential execution within an image. Labels, exported symbols and inferred routine boundaries shall not cause return insertion.
+- Authors wishing to coordinate fall-through between routines or logically distinct programs shall express them in a single program image.
+- Materialized returns shall be included in native program memory accounting and installed atomically with the linked instructions. The final image retains the native automatic RTN.
+
+For example, independently authored images LBL A, SQR and LBL B, SQRT are linked as LBL A, SQR, RTN, LBL B, SQRT. Entry at A cannot fall through into B. If A is invoked by GSB, the materialized RTN returns to its caller rather than stopping execution unconditionally.
+
+The boundary return is inserted even when the preceding image ends with an explicit RTN: a conditional instruction may skip the authored return. This policy does not establish equivalence for otherwise undefined or unverified end-of-memory behavior, nor does it resolve unrelated address or label relocation constraints.
+
+Separate-fragment composition contracts and semantics-preserving boundary optimizations are deferred. No runtime package boundary is introduced into the native execution engine.
+
 == Calling conventions
 
 Subroutines communicate through the operational stack and explicitly addressed storage. Callers and callees must agree on inputs, outputs and modified state. There is no general-purpose automatic local-variable frame. A subroutine call saves a continuation address separately from the operational stack. RTN resumes execution at that continuation when a saved return address is available.

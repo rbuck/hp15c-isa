@@ -24,6 +24,13 @@ Physical key count, displayed keycode component count and native byte length are
 
 Operational semantics describe successful execution within a stated scope. Scalar, complex and matrix operands can select different behavior for the same instruction. The catalog records these distinctions where specified. A scalar stack diagram must not be interpreted as a complete description of complex or matrix execution.
 
+=== Labels, branches and returns
+
+- LBL identifies a location in program memory. Sequential execution continues past it; it creates no scope, stack frame or execution boundary.
+- GTO transfers control to its resolved destination without saving a continuation.
+- GSB transfers control to its resolved destination and saves a continuation. GTO and GSB use the same label domain.
+- RTN resumes a saved continuation or terminates execution if none remains. Reaching the automatic RTN at the end of occupied program memory has the same return semantics.
+
 == Stack transformation diagrams
 
 Stack diagrams show the four registers in T, Z, Y, X order before and after execution. Lowercase t, z, y and x denote original values. Blue cells identify changed destinations, including transfers; neutral cells identify preserved or unresolved destinations. Conditional transformations distinguish stack-lift states or other documented conditions. Imaginary components are shown separately where specified. LAST X effects are distinct from the operational stack.
