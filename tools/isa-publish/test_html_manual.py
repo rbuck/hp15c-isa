@@ -1,12 +1,12 @@
 import json
-from pathlib import Path
+import shutil
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
-import shutil
 
 import publish
-from html_manual import render_inline, render
+from html_manual import render, render_inline
 
 
 class InlineTests(unittest.TestCase):
@@ -61,9 +61,9 @@ class InlineTests(unittest.TestCase):
                  patch.object(publish.sys, 'argv', ['publish.py']), \
                  patch.object(publish.subprocess, 'run') as compile_pdf:
                 publish.main()
-                publication = manual / 'build/publication'
+                publication = manual / 'build'
                 self.assertTrue((publication / 'index.html').is_file())
-                self.assertEqual(list(publication.iterdir()), [publication / 'index.html'])
+                self.assertFalse((publication / 'publication').exists())
                 self.assertEqual(compile_pdf.call_args.args[0][-1],
                                  str(publication / 'manual.pdf'))
 
