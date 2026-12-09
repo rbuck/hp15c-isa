@@ -37,3 +37,8 @@ and numeric literal expansion belong to downstream implementations.
 
 Under initial development. The instruction set specification is not
 yet frozen.
+
+## License
+
+Licensed under the MIT License. See [LICENSE](LICENSE)
+for details.

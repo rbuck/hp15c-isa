@@ -1,5 +1,7 @@
 /target
 .vscode/
 __pycache__/
-*.tgz
+
 *.patch
+*.tgz
+*.zip
