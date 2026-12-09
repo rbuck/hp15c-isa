@@ -1,6 +1,6 @@
 [package]
 name = "hp15c-isa"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 description = "Instruction set architecture definitions and tooling for the HP-15C programmable scientific calculator"
 license = "MIT"
