@@ -1,0 +1,67 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_call:
+    inputs:
+      publish:
+        description: Publish documentation to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@v4
+
+      - name: Build documentation
+        run: |
+          # Invoke the existing documentation build here.
+          # Generate HTML and PDF into _site/.
+
+      - name: Verify documentation
+        run: test -s _site/index.html
+
+      - name: Setup Pages
+        if: inputs.publish
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
