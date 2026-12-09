@@ -31,7 +31,7 @@
 
 == Physical keyboard layout
 
-#figure(image("build/keyboard.svg", width: 100%), caption: [Generated from the provisional physical keyboard catalog. Schematic, not a facsimile.])
+#figure(image("build/images/keyboard.svg", width: 100%), caption: [Generated from the provisional physical keyboard catalog. Schematic, not a facsimile.])
 
 == Specification inventory
 

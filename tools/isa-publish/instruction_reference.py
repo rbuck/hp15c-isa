@@ -9,6 +9,7 @@ from stack_art import stack_svg
 
 
 def entries(rows, keys, mappings, output):
+    (output / "images").mkdir(parents=True, exist_ok=True)
     generator = runpy.run_path(str(Path(__file__).resolve().parents[1] / "isa-gen/generate.py"))
     rows = generator["load_catalog"]()
     forms = generator["canonical_forms"]
@@ -34,14 +35,14 @@ def entries(rows, keys, mappings, output):
                    f'font-family="sans-serif" text-anchor="middle" role="img" '
                    f'aria-label="{escape(", ".join(sequence))}">'
                    f'<rect width="{width}" height="74" rx="6" fill="#302a24"/>{art}</svg>')
-            filename = f'keys-{row["variant"]}.svg'
+            filename = f'images/keys-{row["variant"]}.svg'
             (output / filename).write_text(svg, encoding="utf-8")
             entry["art"] = filename
         if "stack_effect" in row:
             effect = row["stack_effect"]
             entry["stack_diagrams"] = []
             for i, case in enumerate(effect.get("cases", [effect])):
-                filename = f'stack-{row["variant"]}-{i}.svg'
+                filename = f'images/stack-{row["variant"]}-{i}.svg'
                 (output / filename).write_text(stack_svg(case, row.get("side_effects")), encoding="utf-8")
                 entry["stack_diagrams"].append({
                     "art": filename,

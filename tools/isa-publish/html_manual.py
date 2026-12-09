@@ -9,6 +9,23 @@ from instruction_reference import INDEX_SCRIPT, render_entries, render_index
 PARTS = ("foundations", "machine", "reference", "programming", "conformance")
 
 
+# Match complete, nonempty inline spans. Code is opaque; punctuation is allowed.
+INLINE = re.compile(r"`([^`\n]+)`|(?<!\w)\*([^*\n]+)\*(?!\w)|(?<!\w)_([^_\n]+)_(?!\w)")
+
+
+def render_inline(text):
+    """Render the supported inline subset, escaping every source fragment."""
+    parts = []
+    end = 0
+    for match in INLINE.finditer(text):
+        parts.append(escape(text[end:match.start()]))
+        tag = ("code", "strong", "em")[match.lastindex - 1]
+        parts.append(f"<{tag}>{escape(match[match.lastindex])}</{tag}>")
+        end = match.end()
+    parts.append(escape(text[end:]))
+    return "".join(parts)
+
+
 def render(manual, catalog):
     navigation = []
     content = []
@@ -19,10 +36,10 @@ def render(manual, catalog):
 
     def flush():
         if paragraph:
-            content.append("<p>" + escape(" ".join(paragraph)) + "</p>")
+            content.append("<p>" + render_inline(" ".join(paragraph)) + "</p>")
             paragraph.clear()
         if items:
-            content.append("<ul>" + "".join(f"<li>{escape(i)}</li>" for i in items) + "</ul>")
+            content.append("<ul>" + "".join(f"<li>{render_inline(i)}</li>" for i in items) + "</ul>")
             items.clear()
 
     def chapter(path):
@@ -39,14 +56,14 @@ def render(manual, catalog):
                 serial += 1
                 level = len(match[1])
                 anchor = f"section-{serial}"
-                title = escape(match[2])
+                title = render_inline(match[2])
                 navigation.append(f'<a class="level-{level}" href="#{anchor}">{title}</a>')
                 content.append(f'<h{level+1} id="{anchor}">{title}</h{level+1}>')
             elif match := re.fullmatch(r'#figure\(image\("\.\./figures/([a-z-]+\.svg)", width: 100%\), caption: \[(.+)\]\)', line):
                 flush()
                 figure_serial += 1
                 artwork = (manual / "figures" / match[1]).read_text(encoding="utf-8")
-                content.append(f'<figure class="architecture-figure">{artwork}<figcaption>Figure {figure_serial}. {escape(match[2])}</figcaption></figure>')
+                content.append(f'<figure class="architecture-figure">{artwork}<figcaption>Figure {figure_serial}. {render_inline(match[2])}</figcaption></figure>')
             elif line == "_Pending specification._":
                 flush()
                 content.append('<p class="pending">Pending specification.</p>')
@@ -67,7 +84,7 @@ def render(manual, catalog):
         if part == "reference":
             navigation.append('<a class="level-2" href="#keyboard-art">Physical keyboard layout</a>')
             content.append('<h3 id="keyboard-art">Physical keyboard layout</h3>')
-            content.append('<figure class="keyboard-art">' + (manual / "build/keyboard.svg").read_text(encoding="utf-8") + '<figcaption>Generated from the provisional physical keyboard catalog. Schematic, not a facsimile.</figcaption></figure>')
+            content.append('<figure class="keyboard-art">' + (manual / "build/images/keyboard.svg").read_text(encoding="utf-8") + '<figcaption>Generated from the provisional physical keyboard catalog. Schematic, not a facsimile.</figcaption></figure>')
             navigation.append('<a class="level-2" href="#inventory">Specification inventory</a>')
             content.append('<h3 id="inventory">Specification inventory</h3>')
             content.append('<p>Catalog coverage is not a claim of historical conformance.</p>')

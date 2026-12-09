@@ -35,3 +35,16 @@ HTML is self-contained and requires no Typst installation or network access.
 Both editions share chapter sources. The HTML renderer supports the current
 restricted chapter markup (headings, paragraphs, lists, includes and pending
 markers); extend it explicitly as richer reference components are introduced.
+
+Inline chapter markup supports non-nested bold (`*term:*`), emphasis
+(`_text_`) and code (backticks). Punctuation inside spans is supported.
+Generated SVGs are stored in `docs/manual/build/images/`; catalog paths
+are relative to `build/`. HTML continues to embed SVGs.
+Identical legacy SVG copies in the build root are removed on regeneration;
+modified or unrelated files are preserved.
+
+Run publishing regression tests with:
+
+```sh
+python -m unittest discover -s tools/isa-publish -v
+```
