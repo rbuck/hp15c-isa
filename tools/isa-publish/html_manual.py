@@ -1,8 +1,8 @@
 """Render the shared, restricted chapter markup as an offline HTML manual."""
 
+import re
 from html import escape
 from pathlib import Path
-import re
 
 from instruction_reference import INDEX_SCRIPT, render_entries, render_index
 
