@@ -14,6 +14,10 @@ Native execution conformance shall cover sequential execution across labels, GTO
 
 CPM integration conformance shall additionally cover intentional internal fall-through, isolation of independent images, preservation of authored returns, conditional skips over authored returns, subroutine returns at materialized boundaries, installation into nonempty resident memory, successive installations, exact capacity accounting and rejection without mutation when capacity is insufficient. These are integration requirements, not restrictions on native program editing.
 
+=== Label definition conformance
+
+Native execution conformance shall cover duplicate label definitions, forward label search and wraparound. CPM package validation shall accept unique definitions and repeated references, reject duplicate private and exported definitions in both relocatable and non-relocatable packages, and retain rejection of undefined exports. Linker conformance shall cover independent packages using identical original label identifiers with valid resource allocation and relocation. CPM validation shall not restrict native program editing or direct installation outside CPM.
+
 == Numerical accuracy and tolerances
 
 Numerical tests should distinguish exact decimal operations from approximate transcendental and iterative operations. Expected values should be independently established. Tolerances must be justified per operation and precision; no universal tolerance is asserted by this draft.

@@ -26,6 +26,16 @@ The iQ-15C engine program parser uses semicolons for comments, for example `ADD 
 
 A portable program is an ordered sequence of typed instructions. Canonical text supports inspection and interchange. Native HP-15C listings and binary encodings are separate representations requiring explicit translation. Program addresses and labels must not be conflated.
 
+=== Label definitions and package validity
+
+Native HP-15C program memory permits repeated definitions of the same label. Symbolic label resolution searches forward from the current program position and wraps around program memory as necessary. The HP-15C Owner's Handbook, sections 6 and 7, describes this behavior and recommends avoiding identical program labels.
+
+CPM imposes a stronger authoring requirement: each label identifier shall be defined at most once within an individual package program image. This requirement applies to private and exported labels alike, whether the package is relocatable or non-relocatable. An exported label shall have exactly one definition. Repeated references to a label are permitted.
+
+Duplicate label definitions shall be rejected during package validation. Identical label identifiers in independently authored packages are not duplicate definitions within an image; their allocation and any necessary relocation belong to the linker, subject to native resource constraints.
+
+This is a CPM package invariant, not an ISA syntax or machine invariant. Native keyboard programming and direct construction and installation of typed instruction sequences outside CPM retain original HP-15C label semantics. Authors using those interfaces are responsible for position-dependent label resolution.
+
 === Intentional fall-through
 
 A program image may contain multiple routines and entry points. For example, the ordered sequence LBL A, SQR, LBL B, SQRT, LBL C, ABS, RTN provides three entry points sharing a common suffix. Entry at A executes SQR, SQRT and ABS; entry at B executes SQRT and ABS; entry at C executes ABS. No additional subroutine call is required. This is legitimate native programming, not an error to be corrected by a linker.
