@@ -49,6 +49,24 @@ class InlineTests(unittest.TestCase):
                 self.assertFalse(legacy.exists())
                 self.assertEqual(unrelated.read_text(), 'keep')
 
+    def test_publication_layout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manual = Path(directory) / 'manual'
+            shutil.copytree(publish.MANUAL, manual, ignore=shutil.ignore_patterns('build'))
+            with patch.object(publish, 'MANUAL', manual):
+                target = publish.generate()
+            with patch.object(publish, 'MANUAL', manual), \
+                 patch.object(publish, 'generate', return_value=target), \
+                 patch.object(publish, 'ROOT', Path(directory)), \
+                 patch.object(publish.sys, 'argv', ['publish.py']), \
+                 patch.object(publish.subprocess, 'run') as compile_pdf:
+                publish.main()
+                publication = manual / 'build/publication'
+                self.assertTrue((publication / 'index.html').is_file())
+                self.assertEqual(list(publication.iterdir()), [publication / 'index.html'])
+                self.assertEqual(compile_pdf.call_args.args[0][-1],
+                                 str(publication / 'manual.pdf'))
+
 
 if __name__ == '__main__':
     unittest.main()

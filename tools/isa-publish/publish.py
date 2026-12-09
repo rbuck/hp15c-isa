@@ -1,19 +1,19 @@
-#!/usr/bin/env python
 """Build the architecture reference manual from the ISA catalogs."""
 
 import argparse
 import json
-from pathlib import Path
 import subprocess
-import tomllib
 import sys
+import tomllib
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from asset_inventory import keyboard as asset_keyboard, inventory, html as legend_html
-
+from asset_inventory import html as legend_html
+from asset_inventory import inventory
+from asset_inventory import keyboard as asset_keyboard
 from html_manual import render
-from keyboard_art import keyboard_svg
 from instruction_reference import entries
+from keyboard_art import keyboard_svg
 
 ROOT = Path(__file__).resolve().parents[2]
 MANUAL = ROOT / "docs/manual"
@@ -73,16 +73,19 @@ def main():
     try:
         target = generate()
         print(f"Generated {target.relative_to(ROOT)}")
+        build = target.parent
         if not args.generate_only and args.format in ("html", "all"):
-            html = target.parent / "manual.html"
+            html = build / "index.html"
             html.write_text(render(MANUAL, json.loads(target.read_text(encoding="utf-8"))), encoding="utf-8")
             print(f"Generated {html.relative_to(ROOT)}")
         if not args.generate_only and args.format in ("pdf", "all"):
+            pdf = build / "manual.pdf"
             subprocess.run(
                 ["typst", "compile", "--root", str(MANUAL),
-                 str(MANUAL / "main.typ"), str(MANUAL / "build/manual.pdf")],
+                 str(MANUAL / "main.typ"), str(pdf)],
                 check=True,
             )
+            print(f"Generated {pdf.relative_to(ROOT)}")
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"isa-publish: {error}\n")
 

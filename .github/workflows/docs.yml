@@ -1,15 +1,7 @@
 name: Documentation
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
   workflow_call:
-    inputs:
-      publish:
-        description: Publish documentation to GitHub Pages
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -17,35 +9,40 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
 
     steps:
       - uses: actions/checkout@v6
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Install Typst
         uses: typst-community/setup-typst@v4
 
+      - name: Test documentation publisher
+        run: python -m unittest discover -s tools/isa-publish -v
+
       - name: Build documentation
-        run: |
-          # Invoke the existing documentation build here.
-          # Generate HTML and PDF into _site/.
+        run: python tools/isa-publish/publish.py
 
       - name: Verify documentation
-        run: test -s _site/index.html
+        run: |
+          test -s docs/manual/build/index.html
+          test -s docs/manual/build/manual.pdf
 
       - name: Setup Pages
-        if: inputs.publish
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        if: inputs.publish
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: docs/manual/build
 
   deploy:
-    if: inputs.publish
     needs: build
     runs-on: ubuntu-latest
 

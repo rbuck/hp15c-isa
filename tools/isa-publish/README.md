@@ -18,7 +18,7 @@ python tools/isa-publish/publish.py
 ```
 
 The first command generates the catalog summary without requiring Typst.
-The second also compiles `docs/manual/build/manual.pdf`.
+The second also compiles `docs/manual/build/publication/manual.pdf`.
 Generated data and PDFs are ignored by Git. The Typst source is maintained
 in `docs/manual/`. The manual includes the approved preamble and five architectural parts.
 Pending sections are explicitly marked until their specification is available.
@@ -27,9 +27,11 @@ Pending sections are explicitly marked until their specification is available.
 
 ```sh
 python tools/isa-publish/publish.py --format html
-open docs/manual/build/manual.html
+open docs/manual/build/publication/index.html
 ```
 
+The final publication files are written directly to `docs/manual/build/publication/`,
+separate from generated catalog data and illustrations.
 The default builds HTML and PDF. Use `--format pdf` for PDF only.
 HTML is self-contained and requires no Typst installation or network access.
 Both editions share chapter sources. The HTML renderer supports the current
